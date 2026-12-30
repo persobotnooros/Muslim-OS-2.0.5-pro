@@ -63,6 +63,8 @@ import { NotesTab } from './components/NotesTab';
 import { SyncedSectionNotes } from './components/SyncedSectionNotes';
 import { NearestMosqueTab } from './components/NearestMosqueTab';
 import QuranTab from './components/QuranTab';
+import VoluntaryFastingCard from './components/VoluntaryFastingCard';
+import { VoluntaryFastingItem } from './utils/fastingUtils';
 import {
   LANGUAGES,
   LANGUAGE_META_MAP,
@@ -268,6 +270,26 @@ export default function App() {
           : n
       )
     );
+  };
+
+  const handleSyncFastingAlertToNotes = (item: VoluntaryFastingItem, active: boolean) => {
+    if (active) {
+      const exists = notes.some(
+        n => !n.completed && n.reminderDate === item.targetDate && n.linkedSections.includes('fasting')
+      );
+      if (!exists) {
+        const text = isArabic
+          ? `${item.titleAr} (${item.dateLabelAr}) — سنة مؤكدة وموعد سحور`
+          : `${item.titleEn} (${item.dateLabelEn}) — Sunnah fast and Suhoor`;
+        handleAddNote(text, ['fasting', 'dashboard'], item.targetDate);
+      }
+    } else {
+      setNotes(prev =>
+        prev.filter(
+          n => !(n.reminderDate === item.targetDate && n.linkedSections.includes('fasting'))
+        )
+      );
+    }
   };
 
   const incrementTasbih = () => {
@@ -836,6 +858,14 @@ export default function App() {
               </div>
             </div>
 
+            {/* Voluntary Fasting Days with Countdown & Alert Activation */}
+            <VoluntaryFastingCard
+              isArabic={isArabic}
+              darkMode={darkMode}
+              onOpenFastingTab={() => setActiveTab('fasting')}
+              onSyncNoteReminder={handleSyncFastingAlertToNotes}
+            />
+
             {/* Synced Active Reminders from Notes */}
             <SyncedSectionNotes
               sectionId="dashboard"
@@ -1126,6 +1156,13 @@ export default function App() {
               onDeleteNote={handleDeleteNote}
               onQuickAdd={handleQuickAddNote}
               onOpenNotesTab={() => setActiveTab('notes')}
+            />
+
+            {/* Voluntary Fasting Schedule with Countdowns and Reminder Controls */}
+            <VoluntaryFastingCard
+              isArabic={isArabic}
+              darkMode={darkMode}
+              onSyncNoteReminder={handleSyncFastingAlertToNotes}
             />
 
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md`}>
