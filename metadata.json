@@ -1,0 +1,10 @@
+{
+  "name": "Remix MUSLIM OS",
+  "description": "Your complete Islamic life operating system featuring Prayer times, Quran platform, Madhhab engine, Zakat \u0026 Inheritance calculators, Adhkar, Tasbih, and Muslim AI.",
+  "requestFramePermissions": [
+    "geolocation"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

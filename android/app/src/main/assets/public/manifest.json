@@ -1,0 +1,31 @@
+{
+  "name": "MUSLIM OS — Complete Islamic Life Operating System",
+  "short_name": "MUSLIM OS",
+  "description": "Your complete Islamic life operating system featuring Prayer times, Quran platform, Madhhab engine, Zakat & Inheritance calculators, Adhkar, Tasbih, and Muslim AI.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#022c22",
+  "theme_color": "#064e3b",
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
