@@ -2,6 +2,9 @@ export type AppSectionId =
   | 'dashboard'
   | 'prayer'
   | 'quran'
+  | 'tajweed'
+  | 'nahw'
+  | 'fiqh'
   | 'adhkar'
   | 'fasting'
   | 'finance'
@@ -10,6 +13,9 @@ export type AppSectionId =
 export type NoteCategory =
   | 'fasting'
   | 'quran'
+  | 'tajweed'
+  | 'nahw'
+  | 'fiqh'
   | 'prayer'
   | 'adhkar'
   | 'finance'
@@ -105,6 +111,33 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'الحديث والمعرفة',
     syncTitleEn: 'Synced Study & Hadith Notes',
     syncTitleAr: 'ملاحظات وتذكيرات طلب العلم والحديث',
+  },
+  {
+    id: 'tajweed',
+    labelEn: 'Tajweed (Ayman Suwayd)',
+    labelAr: 'التجويد المفصل (أيمن سويد)',
+    shortEn: 'Tajweed',
+    shortAr: 'التجويد',
+    syncTitleEn: 'Synced Tajweed Study Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات التجويد المفصل',
+  },
+  {
+    id: 'nahw',
+    labelEn: 'Arabic Grammar (Al-Ajurrumiyyah)',
+    labelAr: 'النحو العربي (الآجرومية)',
+    shortEn: 'Grammar',
+    shortAr: 'النحو',
+    syncTitleEn: 'Synced Nahw & I’rab Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات النحو والإعراب',
+  },
+  {
+    id: 'fiqh',
+    labelEn: 'Madhhab Fiqh',
+    labelAr: 'الفقه المذهبي المقارن',
+    shortEn: 'Fiqh',
+    shortAr: 'الفقه',
+    syncTitleEn: 'Synced Comparative Fiqh Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات الفقه المذهبي',
   },
 ];
 
@@ -323,6 +356,71 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
     ],
   },
   {
+    section: 'tajweed',
+    keywords: [
+      'تجويد',
+      'مخارج',
+      'مخرج',
+      'صفات الحروف',
+      'غنه',
+      'مدود',
+      'قلقله',
+      'ادغام',
+      'اخفاء',
+      'اظهار',
+      'اقلاب',
+      'ايمن سويد',
+      'tajweed',
+      'tajwid',
+      'makharij',
+      'ghunnah',
+      'qalqalah',
+      'idgham',
+      'suwayd',
+    ],
+  },
+  {
+    section: 'nahw',
+    keywords: [
+      'نحو',
+      'اعراب',
+      'اجروميه',
+      'مرفوع',
+      'منصوب',
+      'مجرور',
+      'مجزوم',
+      'مبتدا',
+      'خبر',
+      'فاعل',
+      'nahw',
+      'grammar',
+      'ajurrumiyyah',
+      'irab',
+    ],
+  },
+  {
+    section: 'fiqh',
+    keywords: [
+      'فقه',
+      'مذهب',
+      'حنفي',
+      'مالكي',
+      'شافعي',
+      'حنبلي',
+      'جعفري',
+      'وضوء',
+      'طهاره',
+      'قنوت',
+      'fiqh',
+      'madhhab',
+      'hanafi',
+      'maliki',
+      'shafii',
+      'hanbali',
+      'jafari',
+    ],
+  },
+  {
     section: 'knowledge',
     keywords: [
       'حديث',
@@ -331,10 +429,8 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'دروس',
       'محاضره',
       'كتاب',
-      'فقه',
       'تفسير',
       'سيره',
-      'مذهب',
       'عقيده',
       'علم شرعي',
       'طلب علم',
@@ -344,13 +440,11 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'lesson',
       'lecture',
       'book',
-      'fiqh',
       'tafsir',
       'seerah',
       'sira',
       'study',
       'learn',
-      'madhhab',
       'scholar',
       'bukhari',
       'muslim',

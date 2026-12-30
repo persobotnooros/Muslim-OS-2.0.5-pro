@@ -33,10 +33,12 @@ import {
   Navigation,
   ArrowRightLeft,
   Loader2,
+  Mic,
+  PenTool,
+  Scale,
 } from 'lucide-react';
 import {
   MADHHABS,
-  CITIES,
   SAMPLE_ADHKAR,
   ISLAMIC_OCCASIONS,
   DHIKR_OPTIONS,
@@ -45,10 +47,15 @@ import {
   DAILY_HABIT_ITEMS,
 } from './data/islamicData';
 import {
+  ALL_ISLAMIC_CITIES,
   findClosestIslamicCity,
+  groupCitiesByCountry,
   requestGpsCoordinates,
 } from './data/islamicCountries';
 import ShamelaHadithTab from './components/ShamelaHadithTab';
+import TajweedTab from './components/TajweedTab';
+import NahwTab from './components/NahwTab';
+import FiqhTab from './components/FiqhTab';
 import DualHijriCalendar from './components/DualHijriCalendar';
 import DateConverterModal from './components/DateConverterModal';
 import InteractiveQiblaCompass from './components/InteractiveQiblaCompass';
@@ -89,10 +96,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'nahw' | 'fiqh' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'nahw', 'fiqh', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -130,7 +137,10 @@ export default function App() {
   const isRtl = isRtlLang(lang);
   const langMeta = LANGUAGE_META_MAP[lang];
   const t = TRANSLATIONS[lang];
-  const selectedCity = CITIES.find((c) => c.name === cityName) || CITIES[0];
+  const selectedCity = ALL_ISLAMIC_CITIES.find((c) => c.name === cityName) || ALL_ISLAMIC_CITIES[0];
+  const countryGroups = React.useMemo(() => groupCitiesByCountry(ALL_ISLAMIC_CITIES), []);
+  const selectedCountryGroup =
+    countryGroups.find((g) => g.countryEn === selectedCity.countryEn) || countryGroups[0];
   const activeCoords = gpsCoords || { lat: selectedCity.lat, lng: selectedCity.lng };
   const selectedMadhhab = MADHHABS.find((m) => m.id === madhhab) || MADHHABS[0];
   const selectedCityLabel = isArabic ? selectedCity.nameAr : selectedCity.name;
@@ -671,14 +681,22 @@ export default function App() {
               <Globe className="w-4 h-4 text-amber-400 shrink-0" />
               <select
                 aria-label={t.selectCity}
-                value={cityName}
+                value={selectedCity.name}
                 onChange={(e) => handleSelectManualCity(e.target.value)}
-                className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer max-w-[160px] truncate"
+                className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer max-w-[175px] truncate"
               >
-                {CITIES.map(c => (
-                  <option key={c.name} value={c.name} className="bg-emerald-900 text-amber-100">
-                    {isArabic ? c.nameAr : c.name}
-                  </option>
+                {countryGroups.map((grp) => (
+                  <optgroup
+                    key={grp.countryEn}
+                    label={isArabic ? grp.countryAr : grp.countryEn}
+                    className="bg-emerald-950 text-amber-300 font-bold"
+                  >
+                    {grp.cities.map((c) => (
+                      <option key={c.id} value={c.name} className="bg-emerald-900 text-amber-100 font-normal">
+                        {isArabic ? c.nameAr : c.name}
+                      </option>
+                    ))}
+                  </optgroup>
                 ))}
               </select>
               <button
@@ -747,6 +765,9 @@ export default function App() {
             { id: 'dashboard', label: t.nav.dashboard, icon: Sparkles },
             { id: 'prayer', label: t.nav.prayer, icon: Clock },
             { id: 'quran', label: t.nav.quran, icon: BookOpen },
+            { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
+            { id: 'nahw', label: t.nav.nahw, icon: PenTool },
+            { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
             { id: 'finance', label: t.nav.finance, icon: Calculator },
@@ -1483,6 +1504,47 @@ export default function App() {
           </div>
         )}
 
+        {/* ================= TAJWEED (AYMAN SUWAYD) TAB ================= */}
+        {activeTab === 'tajweed' && (
+          <TajweedTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= ARABIC GRAMMAR (AL-AJURRUMIYYAH) TAB ================= */}
+        {activeTab === 'nahw' && (
+          <NahwTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= COMPARATIVE MADHHAB FIQH TAB ================= */}
+        {activeTab === 'fiqh' && (
+          <FiqhTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            madhhab={madhhab}
+            onChangeMadhhab={setMadhhab}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
         {/* ================= KNOWLEDGE & HADITH TAB ================= */}
         {activeTab === 'knowledge' && (
           <ShamelaHadithTab
@@ -1685,9 +1747,11 @@ export default function App() {
                   </p>
                 </div>
 
-                <div>
-                  <div className="flex items-center justify-between gap-2 mb-1">
-                    <label className={`text-xs font-semibold ${darkMode ? 'text-gray-200' : 'text-emerald-900'}`}>{t.settings.cityLabel}</label>
+                <div className="space-y-3">
+                  <div className="flex items-center justify-between gap-2">
+                    <label htmlFor="settings-country" className={`text-xs font-semibold ${darkMode ? 'text-gray-200' : 'text-emerald-900'}`}>
+                      {t.settings.cityLabel}
+                    </label>
                     <button
                       type="button"
                       onClick={handleDetectGpsLocation}
@@ -1699,20 +1763,52 @@ export default function App() {
                       }`}
                     >
                       {gpsLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Navigation className="w-3 h-3" />}
-                      <span>{isArabic ? 'تحديد البلد عبر GPS' : 'Detect via GPS'}</span>
+                      <span>{isArabic ? 'تحديد البلد والمدينة عبر GPS' : 'Detect Country & City via GPS'}</span>
                     </button>
                   </div>
-                  <select
-                    value={cityName}
-                    onChange={(e) => handleSelectManualCity(e.target.value)}
-                    className="w-full mt-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
-                  >
-                    {CITIES.map(c => (
-                      <option key={c.name} value={c.name}>
-                        {isArabic ? c.nameAr : c.name}
-                      </option>
-                    ))}
-                  </select>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                      <label htmlFor="settings-country" className={`block text-[11px] mb-1 opacity-80 ${darkMode ? 'text-emerald-200' : 'text-emerald-900'}`}>
+                        {isArabic ? 'الدولة الإسلامية' : 'Country'}
+                      </label>
+                      <select
+                        id="settings-country"
+                        value={selectedCountryGroup.countryEn}
+                        onChange={(e) => {
+                          const grp = countryGroups.find((g) => g.countryEn === e.target.value);
+                          if (grp && grp.cities[0]) {
+                            handleSelectManualCity(grp.cities[0].name);
+                          }
+                        }}
+                        className="w-full px-3 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      >
+                        {countryGroups.map((grp) => (
+                          <option key={grp.countryEn} value={grp.countryEn}>
+                            {isArabic ? `${grp.countryAr} (${grp.cities.length} مدن)` : `${grp.countryEn} (${grp.cities.length} cities)`}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label htmlFor="settings-city" className={`block text-[11px] mb-1 opacity-80 ${darkMode ? 'text-emerald-200' : 'text-emerald-900'}`}>
+                        {isArabic ? 'المدينة' : 'City'}
+                      </label>
+                      <select
+                        id="settings-city"
+                        value={selectedCity.name}
+                        onChange={(e) => handleSelectManualCity(e.target.value)}
+                        className="w-full px-3 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      >
+                        {selectedCountryGroup.cities.map((c) => (
+                          <option key={c.id} value={c.name}>
+                            {isArabic ? c.nameAr : c.name}
+                          </option>
+                        ))}
+                      </select>
+                    </div>
+                  </div>
                 </div>
 
                 <form onSubmit={handleSaveApiBaseUrl} className="space-y-2 pt-2 border-t border-emerald-500/20">

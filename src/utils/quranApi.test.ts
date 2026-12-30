@@ -2,11 +2,16 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   BISMILLAH_TEXT,
+  QURAN_RIWAYAHS,
+  RIWAYAH_RECITERS,
+  buildEveryAyahUrl,
+  buildSurahAudioUrl,
   curateAndSortTafsirs,
   filterSurahs,
   filterTafsirs,
   formatSurahTitleAr,
   formatTafsirParagraphs,
+  getReciterById,
   isTafsirRtl,
   normalizePageNumber,
   stripBomAndBismillah,
@@ -103,4 +108,26 @@ test('formatSurahTitleAr avoids duplicating the word سورة', () => {
   assert.equal(formatSurahTitleAr('سُورَةُ ٱلْفَاتِحَةِ'), 'سُورَةُ ٱلْفَاتِحَةِ');
   assert.equal(formatSurahTitleAr('سورة الكهف'), 'سورة الكهف');
   assert.equal(formatSurahTitleAr('الكهف'), 'سورة الكهف');
+});
+
+test('every Qiraah/Riwayah has at least one reciter with complete 114-surah audio URL builder', () => {
+  for (const rw of QURAN_RIWAYAHS) {
+    const reciters = RIWAYAH_RECITERS.filter((r) => r.riwayahId === rw.id);
+    assert.ok(reciters.length >= 1, `Missing reciters for Riwayah ${rw.id}`);
+    for (const rec of reciters) {
+      const surah1 = buildSurahAudioUrl(rec, 1);
+      const surah114 = buildSurahAudioUrl(rec, 114);
+      assert.ok(surah1.startsWith('https://') && surah1.endsWith('/001.mp3'), `Invalid URL: ${surah1}`);
+      assert.ok(surah114.startsWith('https://') && surah114.endsWith('/114.mp3'), `Invalid URL: ${surah114}`);
+    }
+  }
+});
+
+test('buildEveryAyahUrl and legacy reciter ID mapping resolve valid audio URLs', () => {
+  const warshAyah = buildEveryAyahUrl('https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/', 2, 255);
+  assert.equal(warshAyah, 'https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/002255.mp3');
+
+  assert.equal(getReciterById('ar.omaralkazabri').id, 'warsh.omar_kazabri');
+  assert.equal(getReciterById('ar.muhammadalaalimaldokali').id, 'qalun.dokali');
+  assert.equal(getReciterById('ar.muftahalsaltany').id, 'duri.saltani');
 });

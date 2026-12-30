@@ -355,21 +355,40 @@ export function formatSurahTitleAr(rawName: string): string {
 const surahListCache: { data: QuranSurahMeta[] | null } = { data: null };
 const surahContentCache = new Map<number, QuranSurahContent>();
 const pageContentCache = new Map<number, QuranPageContent>();
+export type QuranRiwayahId =
+  | 'hafs'
+  | 'warsh'
+  | 'qalun'
+  | 'duri'
+  | 'susi'
+  | 'shubah'
+  | 'ibn_kathir'
+  | 'khalaf'
+  | 'ibn_amir'
+  | 'kisai'
+  | 'yaqub';
+
 export interface RiwayahReciter {
   id: string;
   nameAr: string;
   nameEn: string;
-  riwayahId: 'hafs' | 'warsh' | 'qalun' | 'duri' | 'shubah';
+  riwayahId: QuranRiwayahId;
   riwayahNameAr: string;
   riwayahNameEn: string;
   qiraahAr: string;
   qiraahEn: string;
   subtextAr: string;
   subtextEn: string;
+  /** Guaranteed complete 114-Surah HTTPS directory (001.mp3 .. 114.mp3) */
+  surahServerUrl: string;
+  /** Optional AlQuran Cloud ayah-by-ayah edition identifier (verified audio support) */
+  ayahAudioEdition?: string;
+  /** Optional EveryAyah per-ayah HTTPS directory (SSSAAA.mp3) */
+  everyAyahBaseUrl?: string;
 }
 
 export interface QuranRiwayahMeta {
-  id: 'hafs' | 'warsh' | 'qalun' | 'duri' | 'shubah';
+  id: QuranRiwayahId;
   nameAr: string;
   nameEn: string;
   qiraahAr: string;
@@ -385,8 +404,8 @@ export const QURAN_RIWAYAHS: QuranRiwayahMeta[] = [
     nameEn: "Hafs 'an 'Asim",
     qiraahAr: 'قراءة عاصم بن أبي النَّجود الكوفي',
     qiraahEn: 'Recitation of Asim of Kufa',
-    descriptionAr: 'الرواية الأكثر انتشاراً وشهرة في العالم الإسلامي والمشارق.',
-    descriptionEn: 'The most widespread recitation across the Muslim world today.',
+    descriptionAr: 'الرواية الأكثر انتشاراً وشهرة في العالم الإسلامي والمشارق (114 سورة + تلاوة آية بآية).',
+    descriptionEn: 'The most widespread recitation across the Muslim world (all 114 Surahs + verse-by-verse).',
   },
   {
     id: 'warsh',
@@ -394,8 +413,8 @@ export const QURAN_RIWAYAHS: QuranRiwayahMeta[] = [
     nameEn: "Warsh 'an Nafi'",
     qiraahAr: 'قراءة نافع بن عبد الرحمن المدني',
     qiraahEn: "Recitation of Nafi' of Medina",
-    descriptionAr: 'الرواية السائدة في دول المغرب العربي (تونس، الجزائر، المغرب، موريتانيا) وغرب إفريقيا.',
-    descriptionEn: 'Prevalent across the Maghreb (Morocco, Algeria, Mauritania) and West Africa.',
+    descriptionAr: 'الرواية السائدة في دول المغرب العربي وغرب إفريقيا (114 سورة + تلاوة آية بآية).',
+    descriptionEn: 'Prevalent across the Maghreb and West Africa (all 114 Surahs + verse-by-verse).',
   },
   {
     id: 'qalun',
@@ -403,8 +422,8 @@ export const QURAN_RIWAYAHS: QuranRiwayahMeta[] = [
     nameEn: "Qalun 'an Nafi'",
     qiraahAr: 'قراءة نافع بن عبد الرحمن المدني',
     qiraahEn: "Recitation of Nafi' of Medina",
-    descriptionAr: 'الرواية المشهورة المعتمدة في تونس وليبيا وأجزاء من تشاد وإفريقيا.',
-    descriptionEn: 'Widely recited and taught in Tunisia, Libya, and North Africa.',
+    descriptionAr: 'الرواية المعتمدة في تونس وليبيا وأجزاء من إفريقيا (114 سورة كاملة).',
+    descriptionEn: 'Widely recited and taught in Tunisia, Libya, and North Africa (all 114 Surahs).',
   },
   {
     id: 'duri',
@@ -412,8 +431,17 @@ export const QURAN_RIWAYAHS: QuranRiwayahMeta[] = [
     nameEn: "Al-Duri 'an Abi 'Amr",
     qiraahAr: 'قراءة أبي عمرو بن العلاء البصري',
     qiraahEn: "Recitation of Abu 'Amr of Basra",
-    descriptionAr: 'الرواية المنتشرة في السودان والصومال وشرق إفريقيا وحضرموت.',
-    descriptionEn: 'Common in Sudan, Somalia, East Africa, and Yemen.',
+    descriptionAr: 'الرواية المنتشرة في السودان والصومال وشرق إفريقيا وحضرموت (114 سورة كاملة).',
+    descriptionEn: 'Common in Sudan, Somalia, East Africa, and Yemen (all 114 Surahs).',
+  },
+  {
+    id: 'susi',
+    nameAr: 'السوسي عن أبي عمرو',
+    nameEn: "Al-Susi 'an Abi 'Amr",
+    qiraahAr: 'قراءة أبي عمرو بن العلاء البصري',
+    qiraahEn: "Recitation of Abu 'Amr of Basra",
+    descriptionAr: 'الرواية الثانية عن الإمام أبي عمرو البصري وتتميز بالإدغام الكبير (114 سورة كاملة).',
+    descriptionEn: "Second transmission of Abu 'Amr al-Basri known for major assimilation rules (all 114 Surahs).",
   },
   {
     id: 'shubah',
@@ -421,12 +449,58 @@ export const QURAN_RIWAYAHS: QuranRiwayahMeta[] = [
     nameEn: "Shu'bah 'an 'Asim",
     qiraahAr: 'قراءة عاصم بن أبي النَّجود الكوفي',
     qiraahEn: 'Recitation of Asim of Kufa',
-    descriptionAr: 'الرواية الثانية عن الإمام عاصم، تحظى بعناية كبار الحفاظ والمدارس القرآنية.',
-    descriptionEn: 'The second primary transmission of Imam Asim studied by specialized Qurra.',
+    descriptionAr: 'الرواية الثانية عن الإمام عاصم الكوفي (114 سورة كاملة).',
+    descriptionEn: 'The second primary transmission of Imam Asim of Kufa (all 114 Surahs).',
+  },
+  {
+    id: 'ibn_kathir',
+    nameAr: 'البزي وقنبل عن ابن كثير',
+    nameEn: 'Ibn Kathir (Al-Bazzi & Qunbul)',
+    qiraahAr: 'قراءة عبد الله بن كثير المكي',
+    qiraahEn: 'Recitation of Ibn Kathir of Mecca',
+    descriptionAr: 'قراءة أهل مكة المكرمة بروايتي البزي وقنبل (114 سورة كاملة).',
+    descriptionEn: 'Meccan canonical Qiraah via Al-Bazzi and Qunbul (all 114 Surahs).',
+  },
+  {
+    id: 'khalaf',
+    nameAr: 'خلف وخلاد عن حمزة',
+    nameEn: "Hamzah (Khalaf & Khallad)",
+    qiraahAr: 'قراءة حمزة بن حبيب الزيات الكوفي',
+    qiraahEn: 'Recitation of Hamzah al-Kufi',
+    descriptionAr: 'قراءة الإمام حمزة الكوفي بروايتي خلف وخلاد (114 سورة كاملة).',
+    descriptionEn: 'Canonical Qiraah of Hamzah al-Kufi via Khalaf & Khallad (all 114 Surahs).',
+  },
+  {
+    id: 'ibn_amir',
+    nameAr: 'هشام وابن ذكوان عن ابن عامر',
+    nameEn: "Ibn 'Amir (Hisham & Ibn Dhakwan)",
+    qiraahAr: 'قراءة عبد الله بن عامر الشامي',
+    qiraahEn: "Recitation of Ibn 'Amir of Damascus",
+    descriptionAr: 'قراءة أهل الشام بروايتي هشام وابن ذكوان (114 سورة كاملة).',
+    descriptionEn: "Levantine canonical Qiraah of Ibn 'Amir al-Shami (all 114 Surahs).",
+  },
+  {
+    id: 'kisai',
+    nameAr: 'أبو الحارث والدوري عن الكسائي',
+    nameEn: 'Al-Kisai (Abu al-Harith & Al-Duri)',
+    qiraahAr: 'قراءة علي بن حمزة الكسائي الكوفي',
+    qiraahEn: 'Recitation of Imam Al-Kisai',
+    descriptionAr: 'قراءة الإمام الكسائي سابع القراء السبعة بالإمالة (114 سورة كاملة).',
+    descriptionEn: 'Seventh canonical Qiraah via Abu al-Harith & Al-Duri (all 114 Surahs).',
+  },
+  {
+    id: 'yaqub',
+    nameAr: 'رويس وروح عن يعقوب الحضرمي',
+    nameEn: "Ya'qub al-Hadrami",
+    qiraahAr: 'قراءة يعقوب بن إسحاق الحضرمي البصري',
+    qiraahEn: "Recitation of Ya'qub al-Basri",
+    descriptionAr: 'أحد القراء العشرة المشهورين في القراءات المتواترة (114 سورة كاملة).',
+    descriptionEn: "Canonical Ten Qira'at transmission of Imam Ya'qub al-Hadrami (all 114 Surahs).",
   },
 ];
 
 export const RIWAYAH_RECITERS: RiwayahReciter[] = [
+  // HAFS 'AN 'ASIM
   {
     id: 'ar.alafasy',
     nameAr: 'مشاري راشد العفاسي',
@@ -436,8 +510,10 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Hafs 'an 'Asim",
     qiraahAr: 'قراءة عاصم الكوفي',
     qiraahEn: 'Asim al-Kufi',
-    subtextAr: 'مرتل متقن - الكويت',
-    subtextEn: 'Murattal - Kuwait',
+    subtextAr: 'مرتل متقن - الكويت • 114 سورة + آية بآية',
+    subtextEn: 'Murattal - Kuwait • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/mishary-alafasy/r1/',
+    ayahAudioEdition: 'ar.alafasy',
   },
   {
     id: 'ar.husary',
@@ -448,8 +524,10 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Hafs 'an 'Asim",
     qiraahAr: 'قراءة عاصم الكوفي',
     qiraahEn: 'Asim al-Kufi',
-    subtextAr: 'شيخ عموم المقارئ المصرية - أصل الترتيل المتقن',
-    subtextEn: 'Dean of Egyptian Reciters - Benchmark Tajwid',
+    subtextAr: 'شيخ عموم المقارئ المصرية • 114 سورة + آية بآية',
+    subtextEn: 'Dean of Egyptian Reciters • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r1/',
+    ayahAudioEdition: 'ar.husary',
   },
   {
     id: 'ar.abdulbasitmurattal',
@@ -460,8 +538,10 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Hafs 'an 'Asim",
     qiraahAr: 'قراءة عاصم الكوفي',
     qiraahEn: 'Asim al-Kufi',
-    subtextAr: 'الصوت الذهبي - مصر',
-    subtextEn: 'Golden Voice - Egypt',
+    subtextAr: 'الصوت الذهبي - مصر • 114 سورة + آية بآية',
+    subtextEn: 'Golden Voice - Egypt • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r3/',
+    ayahAudioEdition: 'ar.abdulbasitmurattal',
   },
   {
     id: 'ar.minshawi',
@@ -472,8 +552,10 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Hafs 'an 'Asim",
     qiraahAr: 'قراءة عاصم الكوفي',
     qiraahEn: 'Asim al-Kufi',
-    subtextAr: 'الصوت الخاشع الباكي - مصر',
-    subtextEn: 'Moving & Reverent - Egypt',
+    subtextAr: 'الصوت الخاشع الباكي - مصر • 114 سورة + آية بآية',
+    subtextEn: 'Moving & Reverent - Egypt • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muhammad-minshawi/r1/',
+    ayahAudioEdition: 'ar.minshawi',
   },
   {
     id: 'ar.hudhaify',
@@ -484,11 +566,56 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Hafs 'an 'Asim",
     qiraahAr: 'قراءة عاصم الكوفي',
     qiraahEn: 'Asim al-Kufi',
-    subtextAr: 'إمام وخطيب المسجد النبوي الشريف',
-    subtextEn: "Imam of the Prophet's Mosque",
+    subtextAr: 'إمام المسجد النبوي الشريف • 114 سورة + آية بآية',
+    subtextEn: "Imam of the Prophet's Mosque • 114 Surahs + Ayah",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r1/',
+    ayahAudioEdition: 'ar.hudhaify',
   },
   {
-    id: 'ar.omaralkazabri',
+    id: 'ar.mahermuaiqly',
+    nameAr: 'ماهر المعيقلي',
+    nameEn: 'Maher Al-Muaiqly',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'إمام المسجد الحرام - مكة • 114 سورة + آية بآية',
+    subtextEn: 'Imam of Grand Mosque Mecca • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/maher-muaiqly/r1/',
+    ayahAudioEdition: 'ar.mahermuaiqly',
+  },
+  {
+    id: 'ar.abdurrahmaansudais',
+    nameAr: 'عبد الرحمن السديس',
+    nameEn: 'Abdur-Rahman As-Sudais',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'إمام الحرم المكي • 114 سورة + آية بآية',
+    subtextEn: 'Imam of Masjid Al-Haram • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulrahman-sudais/r1/',
+    ayahAudioEdition: 'ar.abdurrahmaansudais',
+  },
+  {
+    id: 'ar.yasser_dosari',
+    nameAr: 'ياسر الدوسري',
+    nameEn: 'Yasser Al-Dosari',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'إمام المسجد الحرام • 114 سورة كاملة',
+    subtextEn: 'Imam of Masjid Al-Haram • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/yasser-dosari/r1/',
+  },
+
+  // WARSH 'AN NAFI'
+  {
+    id: 'warsh.omar_kazabri',
     nameAr: 'عمر القزابري',
     nameEn: 'Omar Al-Qazabri',
     riwayahId: 'warsh',
@@ -496,11 +623,12 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Warsh 'an Nafi'",
     qiraahAr: 'قراءة نافع المدني',
     qiraahEn: "Nafi' al-Madani",
-    subtextAr: 'إمام مسجد الحسن الثاني بالدار البيضاء - المغرب',
-    subtextEn: 'Imam of Hassan II Mosque - Morocco',
+    subtextAr: 'إمام مسجد الحسن الثاني - المغرب • 114 سورة كاملة',
+    subtextEn: 'Imam of Hassan II Mosque - Morocco • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/omar-kazabri/r1/',
   },
   {
-    id: 'ar.yassenaljazairi',
+    id: 'warsh.yassen_jazairi',
     nameAr: 'ياسين الجزائري',
     nameEn: 'Yassen Al-Jazairi',
     riwayahId: 'warsh',
@@ -508,46 +636,389 @@ export const RIWAYAH_RECITERS: RiwayahReciter[] = [
     riwayahNameEn: "Warsh 'an Nafi'",
     qiraahAr: 'قراءة نافع المدني',
     qiraahEn: "Nafi' al-Madani",
-    subtextAr: 'ترتيل جزائري مغاربي متقن برواية ورش من طريق الأزرق',
-    subtextEn: 'Algerian transmission via Al-Azraq',
+    subtextAr: 'برواية ورش من طريق الأزرق • 114 سورة + آية بآية',
+    subtextEn: 'Warsh via Al-Azraq - Algeria • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/yassen-jazairi/r1/',
+    everyAyahBaseUrl: 'https://everyayah.com/data/warsh/warsh_yassin_al_jazaery_64kbps/',
   },
   {
-    id: 'ar.muhammadalaalimaldokali',
-    nameAr: 'محمد العالم الدوكالي',
-    nameEn: 'Muhammad Al-Alim Al-Dokali',
+    id: 'warsh.laayoun_kouchi',
+    nameAr: 'العيون الكوشي',
+    nameEn: 'Al-Ayoun Al-Kouchi',
+    riwayahId: 'warsh',
+    riwayahNameAr: 'ورش عن نافع',
+    riwayahNameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'تلاوة مغربية خاشعة برواية ورش • 114 سورة كاملة',
+    subtextEn: 'Moroccan Warsh Recitation • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/laayoun-kouchi/r1/',
+  },
+  {
+    id: 'warsh.abdulbasit',
+    nameAr: 'عبد الباسط عبد الصمد (ورش)',
+    nameEn: 'Abdulbasit Abdulsamad (Warsh)',
+    riwayahId: 'warsh',
+    riwayahNameAr: 'ورش عن نافع',
+    riwayahNameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'مصحف مرتل برواية ورش • 114 سورة + آية بآية',
+    subtextEn: 'Warsh Murattal • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulbasit-abdulsamad/r2/',
+    everyAyahBaseUrl: 'https://everyayah.com/data/warsh/warsh_Abdul_Basit_128kbps/',
+  },
+  {
+    id: 'warsh.husary',
+    nameAr: 'محمود خليل الحصري (ورش)',
+    nameEn: 'Al-Husary (Warsh)',
+    riwayahId: 'warsh',
+    riwayahNameAr: 'ورش عن نافع',
+    riwayahNameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'تلاوة مضبوطة برواية ورش عن نافع • 114 سورة كاملة',
+    subtextEn: 'Precision Warsh Recitation • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r3/',
+  },
+  {
+    id: 'warsh.ibrahim_dosari',
+    nameAr: 'إبراهيم الدوسري (ورش)',
+    nameEn: 'Ibrahim Al-Dosari (Warsh)',
+    riwayahId: 'warsh',
+    riwayahNameAr: 'ورش عن نافع',
+    riwayahNameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'مرتل برواية ورش • 114 سورة + آية بآية',
+    subtextEn: 'Warsh Murattal • 114 Surahs + Ayah',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ibrahim-dosari/r1/',
+    everyAyahBaseUrl: 'https://everyayah.com/data/warsh/warsh_ibrahim_aldosary_128kbps/',
+  },
+
+  // QALUN 'AN NAFI'
+  {
+    id: 'qalun.dokali',
+    nameAr: 'الدوكالي محمد العالم',
+    nameEn: 'Al-Dokali Muhammad Al-Alim',
     riwayahId: 'qalun',
     riwayahNameAr: 'قالون عن نافع',
     riwayahNameEn: "Qalun 'an Nafi'",
     qiraahAr: 'قراءة نافع المدني',
     qiraahEn: "Nafi' al-Madani",
-    subtextAr: 'أشهر مصحف مرتل مسجل برواية قالون عن نافع',
-    subtextEn: 'The most renowned recorded Qalun recitation',
+    subtextAr: 'أشهر مصحف مرتل برواية قالون • 114 سورة كاملة',
+    subtextEn: 'Renowned Qalun Recitation - Libya • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/dokali-alim/r1/',
   },
   {
-    id: 'ar.muftahalsaltany',
-    nameAr: 'مفتاح السلطني',
-    nameEn: 'Muftah Al-Saltany',
+    id: 'qalun.hudhaify',
+    nameAr: 'علي بن عبد الرحمن الحذيفي (قالون)',
+    nameEn: 'Al-Hudhaify (Qalun)',
+    riwayahId: 'qalun',
+    riwayahNameAr: 'قالون عن نافع',
+    riwayahNameEn: "Qalun 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'برواية قالون عن نافع المدني • 114 سورة كاملة',
+    subtextEn: "Qalun 'an Nafi' - Medina • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r2/',
+  },
+  {
+    id: 'qalun.husary',
+    nameAr: 'محمود خليل الحصري (قالون)',
+    nameEn: 'Al-Husary (Qalun)',
+    riwayahId: 'qalun',
+    riwayahNameAr: 'قالون عن نافع',
+    riwayahNameEn: "Qalun 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'تلاوة تعليمية متقنة برواية قالون • 114 سورة كاملة',
+    subtextEn: 'Classical Qalun Precision • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r5/',
+  },
+  {
+    id: 'qalun.tarabulsi',
+    nameAr: 'أحمد الطرابلسي (قالون)',
+    nameEn: 'Ahmad Al-Tarabulsi (Qalun)',
+    riwayahId: 'qalun',
+    riwayahNameAr: 'قالون عن نافع',
+    riwayahNameEn: "Qalun 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'مرتل برواية قالون • 114 سورة كاملة',
+    subtextEn: 'Qalun Murattal • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ahmad-tarabulsi/r1/',
+  },
+
+  // AL-DURI 'AN ABI 'AMR
+  {
+    id: 'duri.husary',
+    nameAr: 'محمود خليل الحصري (الدوري)',
+    nameEn: 'Al-Husary (Al-Duri)',
     riwayahId: 'duri',
     riwayahNameAr: 'الدوري عن أبي عمرو',
     riwayahNameEn: "Al-Duri 'an Abi 'Amr",
     qiraahAr: 'قراءة أبي عمرو البصري',
     qiraahEn: "Abu 'Amr al-Basri",
-    subtextAr: 'تلاوة مجودة برواية الدوري عن أبي عمرو البصري',
-    subtextEn: 'Renowned recitation according to Al-Duri',
+    subtextAr: 'المصحف المرتل برواية الدوري • 114 سورة كاملة',
+    subtextEn: 'Al-Duri Murattal • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/mahmoud-husary/r4/',
   },
   {
-    id: 'ar.husarymujawwad',
-    nameAr: 'محمود خليل الحصري (المجود)',
-    nameEn: 'Al-Husary (Mujawwad - Classical)',
+    id: 'duri.saltani',
+    nameAr: 'مفتاح السلطني (الدوري)',
+    nameEn: 'Muftah Al-Saltany (Al-Duri)',
+    riwayahId: 'duri',
+    riwayahNameAr: 'الدوري عن أبي عمرو',
+    riwayahNameEn: "Al-Duri 'an Abi 'Amr",
+    qiraahAr: 'قراءة أبي عمرو البصري',
+    qiraahEn: "Abu 'Amr al-Basri",
+    subtextAr: 'تلاوة متقنة برواية الدوري • 114 سورة كاملة',
+    subtextEn: 'Al-Duri Transmission • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muftah-saltani/r1/',
+  },
+  {
+    id: 'duri.noreen',
+    nameAr: 'نورين محمد صديق (الدوري)',
+    nameEn: 'Noreen Muhammad Siddiq (Al-Duri)',
+    riwayahId: 'duri',
+    riwayahNameAr: 'الدوري عن أبي عمرو',
+    riwayahNameEn: "Al-Duri 'an Abi 'Amr",
+    qiraahAr: 'قراءة أبي عمرو البصري',
+    qiraahEn: "Abu 'Amr al-Basri",
+    subtextAr: 'الصوت السوداني الخاشع - الدوري • 114 سورة كاملة',
+    subtextEn: 'Sudanese Recitation - Al-Duri • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/noreen-siddiq/r1/',
+  },
+
+  // AL-SUSI 'AN ABI 'AMR
+  {
+    id: 'susi.sufi',
+    nameAr: 'عبد الرشيد صوفي (السوسي)',
+    nameEn: 'Abdulrasheed Sufi (Al-Susi)',
+    riwayahId: 'susi',
+    riwayahNameAr: 'السوسي عن أبي عمرو',
+    riwayahNameEn: "Al-Susi 'an Abi 'Amr",
+    qiraahAr: 'قراءة أبي عمرو البصري',
+    qiraahEn: "Abu 'Amr al-Basri",
+    subtextAr: 'المصحف المرتل برواية السوسي • 114 سورة كاملة',
+    subtextEn: 'Al-Susi Murattal • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r2/',
+  },
+
+  // SHU'BAH 'AN 'ASIM
+  {
+    id: 'shubah.hudhaify',
+    nameAr: 'علي بن عبد الرحمن الحذيفي (شعبة)',
+    nameEn: "Al-Hudhaify (Shu'bah)",
     riwayahId: 'shubah',
     riwayahNameAr: 'شعبة عن عاصم',
     riwayahNameEn: "Shu'bah 'an 'Asim",
     qiraahAr: 'قراءة عاصم الكوفي',
     qiraahEn: 'Asim al-Kufi',
-    subtextAr: 'تلاوة تعليمية مجودة عالية الدقة والضبط',
-    subtextEn: 'Classical high-precision Mujawwad recitation',
+    subtextAr: 'المصحف المرتل برواية شعبة • 114 سورة كاملة',
+    subtextEn: "Shu'bah 'an 'Asim • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ali-hudhaifi/r3/',
+  },
+  {
+    id: 'shubah.sufi',
+    nameAr: 'عبد الرشيد صوفي (شعبة)',
+    nameEn: "Abdulrasheed Sufi (Shu'bah)",
+    riwayahId: 'shubah',
+    riwayahNameAr: 'شعبة عن عاصم',
+    riwayahNameEn: "Shu'bah 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'تلاوة خاشعة برواية شعبة عن عاصم • 114 سورة كاملة',
+    subtextEn: "Shu'bah Murattal • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r5/',
+  },
+  {
+    id: 'shubah.deeban',
+    nameAr: 'أحمد ديبان (شعبة)',
+    nameEn: "Ahmad Deeban (Shu'bah)",
+    riwayahId: 'shubah',
+    riwayahNameAr: 'شعبة عن عاصم',
+    riwayahNameEn: "Shu'bah 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'برواية شعبة عن عاصم • 114 سورة كاملة',
+    subtextEn: "Shu'bah Recitation • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r2/',
+  },
+
+  // IBN KATHIR (AL-BAZZI & QUNBUL)
+  {
+    id: 'ibnkathir.abdullah',
+    nameAr: 'محمد عبد الحكيم العبدالله (البزي وقنبل)',
+    nameEn: 'Muhammad Abdullah (Al-Bazzi & Qunbul)',
+    riwayahId: 'ibn_kathir',
+    riwayahNameAr: 'البزي وقنبل عن ابن كثير',
+    riwayahNameEn: 'Ibn Kathir (Al-Bazzi & Qunbul)',
+    qiraahAr: 'قراءة ابن كثير المكي',
+    qiraahEn: 'Ibn Kathir al-Makki',
+    subtextAr: 'جمع روايتي البزي وقنبل عن ابن كثير • 114 سورة كاملة',
+    subtextEn: 'Al-Bazzi & Qunbul combined • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muhammad-abdullah/r1/',
+  },
+  {
+    id: 'ibnkathir.deeban_bazzi',
+    nameAr: 'أحمد ديبان (البزي عن ابن كثير)',
+    nameEn: 'Ahmad Deeban (Al-Bazzi)',
+    riwayahId: 'ibn_kathir',
+    riwayahNameAr: 'البزي عن ابن كثير',
+    riwayahNameEn: 'Al-Bazzi',
+    qiraahAr: 'قراءة ابن كثير المكي',
+    qiraahEn: 'Ibn Kathir al-Makki',
+    subtextAr: 'رواية البزي عن ابن كثير • 114 سورة كاملة',
+    subtextEn: 'Al-Bazzi solo • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r4/',
+  },
+  {
+    id: 'ibnkathir.deeban_qunbul',
+    nameAr: 'أحمد ديبان (قنبل عن ابن كثير)',
+    nameEn: 'Ahmad Deeban (Qunbul)',
+    riwayahId: 'ibn_kathir',
+    riwayahNameAr: 'قنبل عن ابن كثير',
+    riwayahNameEn: 'Qunbul',
+    qiraahAr: 'قراءة ابن كثير المكي',
+    qiraahEn: 'Ibn Kathir al-Makki',
+    subtextAr: 'رواية قنبل عن ابن كثير • 114 سورة كاملة',
+    subtextEn: 'Qunbul solo • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/ahmad-deeban/r3/',
+  },
+
+  // HAMZAH (KHALAF & KHALLAD)
+  {
+    id: 'khalaf.sufi',
+    nameAr: 'عبد الرشيد صوفي (خلف عن حمزة)',
+    nameEn: 'Abdulrasheed Sufi (Khalaf)',
+    riwayahId: 'khalaf',
+    riwayahNameAr: 'خلف عن حمزة',
+    riwayahNameEn: "Khalaf 'an Hamzah",
+    qiraahAr: 'قراءة حمزة الزيات الكوفي',
+    qiraahEn: 'Hamzah al-Kufi',
+    subtextAr: 'برواية خلف عن حمزة • 114 سورة كاملة',
+    subtextEn: "Khalaf 'an Hamzah • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r1/',
+  },
+  {
+    id: 'khalaf.saltani_khallad',
+    nameAr: 'مفتاح السلطني (خلاد عن حمزة)',
+    nameEn: 'Muftah Al-Saltany (Khallad)',
+    riwayahId: 'khalaf',
+    riwayahNameAr: 'خلاد عن حمزة',
+    riwayahNameEn: "Khallad 'an Hamzah",
+    qiraahAr: 'قراءة حمزة الزيات الكوفي',
+    qiraahEn: 'Hamzah al-Kufi',
+    subtextAr: 'برواية خلاد عن حمزة • 114 سورة كاملة',
+    subtextEn: "Khallad 'an Hamzah • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muftah-saltani/r7/',
+  },
+
+  // IBN 'AMIR AL-SHAMI
+  {
+    id: 'ibnamir.saltani_hisham',
+    nameAr: 'مفتاح السلطني (هشام عن ابن عامر)',
+    nameEn: "Muftah Al-Saltany (Hisham 'an Ibn 'Amir)",
+    riwayahId: 'ibn_amir',
+    riwayahNameAr: 'هشام عن ابن عامر',
+    riwayahNameEn: "Hisham 'an Ibn 'Amir",
+    qiraahAr: 'قراءة ابن عامر الشامي',
+    qiraahEn: "Ibn 'Amir al-Shami",
+    subtextAr: 'رواية هشام عن ابن عامر الشامي • 114 سورة كاملة',
+    subtextEn: 'Hisham transmission • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muftah-saltani/r6/',
+  },
+  {
+    id: 'ibnamir.saltani_dhakwan',
+    nameAr: 'مفتاح السلطني (ابن ذكوان عن ابن عامر)',
+    nameEn: "Muftah Al-Saltany (Ibn Dhakwan)",
+    riwayahId: 'ibn_amir',
+    riwayahNameAr: 'ابن ذكوان عن ابن عامر',
+    riwayahNameEn: "Ibn Dhakwan 'an Ibn 'Amir",
+    qiraahAr: 'قراءة ابن عامر الشامي',
+    qiraahEn: "Ibn 'Amir al-Shami",
+    subtextAr: 'رواية ابن ذكوان عن ابن عامر الشامي • 114 سورة كاملة',
+    subtextEn: 'Ibn Dhakwan transmission • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muftah-saltani/r5/',
+  },
+
+  // AL-KISAI
+  {
+    id: 'kisai.sufi_harith',
+    nameAr: 'عبد الرشيد صوفي (أبو الحارث عن الكسائي)',
+    nameEn: 'Abdulrasheed Sufi (Abu al-Harith)',
+    riwayahId: 'kisai',
+    riwayahNameAr: 'أبو الحارث عن الكسائي',
+    riwayahNameEn: 'Abu al-Harith',
+    qiraahAr: 'قراءة الكسائي الكوفي',
+    qiraahEn: 'Al-Kisai al-Kufi',
+    subtextAr: 'رواية أبي الحارث عن الكسائي • 114 سورة كاملة',
+    subtextEn: 'Abu al-Harith • All 114 Surahs',
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/abdulrasheed-sufi/r7/',
+  },
+  {
+    id: 'kisai.saltani_duri',
+    nameAr: 'مفتاح السلطني (الدوري عن الكسائي)',
+    nameEn: 'Muftah Al-Saltany (Al-Duri)',
+    riwayahId: 'kisai',
+    riwayahNameAr: 'الدوري عن الكسائي',
+    riwayahNameEn: "Al-Duri 'an Al-Kisai",
+    qiraahAr: 'قراءة الكسائي الكوفي',
+    qiraahEn: 'Al-Kisai al-Kufi',
+    subtextAr: 'رواية الدوري عن الكسائي • 114 سورة كاملة',
+    subtextEn: "Al-Duri 'an Al-Kisai • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/muftah-saltani/r2/',
+  },
+
+  // YA'QUB AL-HADRAMI
+  {
+    id: 'yaqub.mazrouei',
+    nameAr: 'ياسر المزروعي (رويس وروح عن يعقوب)',
+    nameEn: "Yasser Al-Mazrouei (Ya'qub)",
+    riwayahId: 'yaqub',
+    riwayahNameAr: 'رويس وروح عن يعقوب الحضرمي',
+    riwayahNameEn: "Ruways & Rawh 'an Ya'qub",
+    qiraahAr: 'قراءة يعقوب الحضرمي البصري',
+    qiraahEn: "Ya'qub al-Hadrami",
+    subtextAr: 'قراءة يعقوب الحضرمي كاملة • 114 سورة كاملة',
+    subtextEn: "Ya'qub Qiraah • All 114 Surahs",
+    surahServerUrl: 'https://cdn.mp3quran.net/audio/yasser-mazrouei/r1/',
   },
 ];
+
+const LEGACY_RECITER_ID_MAP: Record<string, string> = {
+  'ar.omaralkazabri': 'warsh.omar_kazabri',
+  'ar.yassenaljazairi': 'warsh.yassen_jazairi',
+  'ar.muhammadalaalimaldokali': 'qalun.dokali',
+  'ar.muftahalsaltany': 'duri.saltani',
+  'ar.husarymujawwad': 'shubah.hudhaify',
+};
+
+export function getReciterById(reciterId: string): RiwayahReciter {
+  const normalized = LEGACY_RECITER_ID_MAP[reciterId] || reciterId;
+  return RIWAYAH_RECITERS.find((r) => r.id === normalized) || RIWAYAH_RECITERS[0];
+}
+
+export function buildSurahAudioUrl(reciter: RiwayahReciter, surahNumber: number): string {
+  const num = Math.min(TOTAL_QURAN_SURAHS, Math.max(1, Math.round(surahNumber)));
+  const base = reciter.surahServerUrl.endsWith('/')
+    ? reciter.surahServerUrl
+    : `${reciter.surahServerUrl}/`;
+  return `${base}${String(num).padStart(3, '0')}.mp3`;
+}
+
+export function buildEveryAyahUrl(
+  baseUrl: string,
+  surahNumber: number,
+  ayahNumberInSurah: number
+): string {
+  const sNum = Math.min(TOTAL_QURAN_SURAHS, Math.max(1, Math.round(surahNumber)));
+  const aNum = Math.max(1, Math.round(ayahNumberInSurah));
+  const base = baseUrl.endsWith('/') ? baseUrl : `${baseUrl}/`;
+  return `${base}${String(sNum).padStart(3, '0')}${String(aNum).padStart(3, '0')}.mp3`;
+}
 
 const surahAudioCache = new Map<string, Record<number, string>>();
 const tafsirEditionsCache: { data: TafsirEdition[] | null } = { data: null };
@@ -664,35 +1135,49 @@ export async function fetchPageContent(
 
 export async function fetchSurahAudioUrls(
   surahNumber: number,
-  editionIdentifier = 'ar.alafasy',
-  signal?: AbortSignal
+  reciterOrEditionId = 'ar.alafasy',
+  signal?: AbortSignal,
+  ayahCount = 286
 ): Promise<Record<number, string>> {
   const num = Math.min(TOTAL_QURAN_SURAHS, Math.max(1, Math.round(surahNumber)));
-  const edition = (editionIdentifier || 'ar.alafasy').trim();
-  const cacheKey = `${edition}:${num}`;
+  const reciter = RIWAYAH_RECITERS.find((r) => r.id === reciterOrEditionId);
+  const cacheKey = `${reciter?.id || reciterOrEditionId}:${num}`;
   const cached = surahAudioCache.get(cacheKey);
   if (cached) return cached;
 
-  try {
-    const res = await fetch(`${ALQURAN_BASE}/surah/${num}/${encodeURIComponent(edition)}`, { signal });
-    if (!res.ok) throw new Error(`HTTP ${res.status}`);
-    const json = await res.json();
+  // 1. Direct per-ayah directory (e.g. Warsh via EveryAyah.com)
+  if (reciter?.everyAyahBaseUrl) {
     const map: Record<number, string> = {};
-    if (Array.isArray(json?.data?.ayahs)) {
-      for (const a of json.data.ayahs) {
-        if (typeof a.audio === 'string' && a.audio.startsWith('https://')) {
-          map[a.numberInSurah] = a.audio;
-        }
-      }
+    const total = Math.max(1, Math.min(286, ayahCount));
+    for (let a = 1; a <= total; a++) {
+      map[a] = buildEveryAyahUrl(reciter.everyAyahBaseUrl, num, a);
     }
     surahAudioCache.set(cacheKey, map);
     return map;
-  } catch (err) {
-    if (edition !== 'ar.alafasy') {
-      return fetchSurahAudioUrls(num, 'ar.alafasy', signal);
-    }
-    throw err;
   }
+
+  // 2. AlQuran Cloud ayah-by-ayah edition
+  const edition = reciter ? reciter.ayahAudioEdition : reciterOrEditionId.trim();
+  if (!edition) {
+    // Reciter uses complete 114-Surah MP3 recitations via buildSurahAudioUrl(reciter, num)
+    return {};
+  }
+
+  const res = await fetch(`${ALQURAN_BASE}/surah/${num}/${encodeURIComponent(edition)}`, { signal });
+  if (!res.ok) throw new Error(`HTTP ${res.status}`);
+  const json = await res.json();
+  const map: Record<number, string> = {};
+  if (Array.isArray(json?.data?.ayahs)) {
+    for (const a of json.data.ayahs) {
+      if (typeof a.audio === 'string' && a.audio.startsWith('https://')) {
+        map[a.numberInSurah] = a.audio;
+      }
+    }
+  }
+  if (Object.keys(map).length > 0) {
+    surahAudioCache.set(cacheKey, map);
+  }
+  return map;
 }
 
 export async function fetchTafsirEditions(

@@ -18,6 +18,10 @@ import {
   AlertCircle,
   Loader2,
   X,
+  Play,
+  Pause,
+  SkipBack,
+  SkipForward,
 } from 'lucide-react';
 import { SURAHS } from '../data/islamicData';
 import { buildQuranComUrl } from '../utils/mosqueUtils';
@@ -30,6 +34,9 @@ import {
   TOTAL_QURAN_SURAHS,
   QURAN_RIWAYAHS,
   RIWAYAH_RECITERS,
+  buildSurahAudioUrl,
+  getReciterById,
+  type QuranRiwayahId,
   type RiwayahReciter,
   curateAndSortTafsirs,
   fetchAllSurahs,
@@ -116,13 +123,14 @@ export default function QuranTab({
 
   // Riwayah & Reciters Audio selection
   const [selectedReciterId, setSelectedReciterId] = useState<string>(() => {
-    return localStorage.getItem(STORAGE_RECITER_ID) || 'ar.alafasy';
+    const saved = localStorage.getItem(STORAGE_RECITER_ID) || 'ar.alafasy';
+    return getReciterById(saved).id;
   });
   const [showRiwayahModal, setShowRiwayahModal] = useState<boolean>(false);
-  const [selectedModalRiwayahId, setSelectedModalRiwayahId] = useState<string>('hafs');
+  const [selectedModalRiwayahId, setSelectedModalRiwayahId] = useState<QuranRiwayahId>('hafs');
 
   const activeReciter = useMemo(
-    () => RIWAYAH_RECITERS.find((r) => r.id === selectedReciterId) || RIWAYAH_RECITERS[0],
+    () => getReciterById(selectedReciterId),
     [selectedReciterId]
   );
 
@@ -131,10 +139,18 @@ export default function QuranTab({
     [activeReciter]
   );
 
-  // Audio playback
-  const [audioUrls, setAudioUrls] = useState<Record<number, string>>({});
+  // Audio playback (full Surah player + verse-by-verse)
+  const [audioUrls, setAudioUrls] = useState<Record<string, string>>({});
   const [playingKey, setPlayingKey] = useState<string | null>(null);
+  const [playingSurahNum, setPlayingSurahNum] = useState<number | null>(null);
+  const [isAudioPaused, setIsAudioPaused] = useState<boolean>(false);
   const [audioLoadingKey, setAudioLoadingKey] = useState<string | null>(null);
+  const [audioProgress, setAudioProgress] = useState<{ currentTime: number; duration: number }>({
+    currentTime: 0,
+    duration: 0,
+  });
+  const [audioError, setAudioError] = useState<string | null>(null);
+  const [audioModeNotice, setAudioModeNotice] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
 
   // Tafsir Catalog (all 155 editions)
@@ -225,9 +241,6 @@ export default function QuranTab({
     if (subView !== 'reader' || readerSource !== 'surah') return;
     const controller = new AbortController();
     setReaderLoading(true);
-    setReaderError(null);
-    stopAudio();
-
     fetchSurahContent(activeSurahNumber, controller.signal)
       .then((content) => {
         setSurahContent(content);
@@ -259,7 +272,6 @@ export default function QuranTab({
     const controller = new AbortController();
     setReaderLoading(true);
     setReaderError(null);
-    stopAudio();
 
     fetchPageContent(activePageNumber, controller.signal)
       .then((content) => {
@@ -369,23 +381,143 @@ export default function QuranTab({
   const activeTafsirIsRtl = isTafsirRtl(activeTafsir?.language_name || 'arabic');
 
   // Audio controls
+  const formatAudioTime = (seconds: number): string => {
+    if (!Number.isFinite(seconds) || seconds < 0) return '00:00';
+    const mins = Math.floor(seconds / 60);
+    const secs = Math.floor(seconds % 60);
+    return `${String(mins).padStart(2, '0')}:${String(secs).padStart(2, '0')}`;
+  };
+
   const stopAudio = () => {
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
     setPlayingKey(null);
+    setPlayingSurahNum(null);
+    setIsAudioPaused(false);
     setAudioLoadingKey(null);
+    setAudioProgress({ currentTime: 0, duration: 0 });
+    setAudioModeNotice(null);
   };
 
-  const handleSelectReciter = (reciterId: string) => {
-    stopAudio();
-    setSelectedReciterId(reciterId);
-    setAudioUrls({});
+  const getAudioElement = (): HTMLAudioElement => {
+    if (!audioRef.current) {
+      audioRef.current = new Audio();
+      audioRef.current.preload = 'auto';
+    }
+    return audioRef.current;
+  };
+
+  const playSurahAudio = async (surahNumber: number, overrideReciter?: RiwayahReciter) => {
+    const reciter = overrideReciter || activeReciter;
+    const clamped = Math.min(TOTAL_QURAN_SURAHS, Math.max(1, Math.round(surahNumber)));
+    const key = `surah:${clamped}`;
+    const url = buildSurahAudioUrl(reciter, clamped);
+
+    if (audioRef.current) {
+      audioRef.current.pause();
+    }
+    setAudioError(null);
+    setAudioModeNotice(null);
+    setAudioLoadingKey(key);
+    setPlayingSurahNum(clamped);
+    setIsAudioPaused(false);
+    setAudioProgress({ currentTime: 0, duration: 0 });
+
     try {
-      localStorage.setItem(STORAGE_RECITER_ID, reciterId);
+      const audio = getAudioElement();
+      audio.src = url;
+      audio.onloadedmetadata = () => {
+        setAudioProgress({
+          currentTime: audio.currentTime || 0,
+          duration: Number.isFinite(audio.duration) ? audio.duration : 0,
+        });
+      };
+      audio.ontimeupdate = () => {
+        setAudioProgress({
+          currentTime: audio.currentTime || 0,
+          duration: Number.isFinite(audio.duration) ? audio.duration : 0,
+        });
+      };
+      audio.onended = () => {
+        setPlayingKey(null);
+        setIsAudioPaused(false);
+      };
+      audio.onerror = () => {
+        setPlayingKey(null);
+        setIsAudioPaused(false);
+        setAudioLoadingKey(null);
+        setAudioError(
+          isArabic
+            ? `تعذر تشغيل التلاوة من الخادم (${reciter.nameAr}). تأكد من اتصال الإنترنت ثم أعد المحاولة.`
+            : `Could not stream audio for ${reciter.nameEn}. Please check your connection and retry.`
+        );
+      };
+      await audio.play();
+      setPlayingKey(key);
+      setIsAudioPaused(false);
+    } catch {
+      setPlayingKey(null);
+      setIsAudioPaused(false);
+      setAudioError(
+        isArabic
+          ? 'تعذر بدء الصوت تلقائياً. اضغط على زر التشغيل مجدداً.'
+          : 'Audio playback could not start automatically. Please tap Play again.'
+      );
+    } finally {
+      setAudioLoadingKey(null);
+    }
+  };
+
+  const toggleSurahPlayPause = async (surahNumber: number) => {
+    const clamped = Math.min(TOTAL_QURAN_SURAHS, Math.max(1, Math.round(surahNumber)));
+    const key = `surah:${clamped}`;
+    if (playingSurahNum === clamped && playingKey === key && audioRef.current) {
+      if (isAudioPaused || audioRef.current.paused) {
+        try {
+          await audioRef.current.play();
+          setIsAudioPaused(false);
+        } catch {
+          setAudioError(
+            isArabic ? 'تعذر استئناف التلاوة.' : 'Could not resume audio playback.'
+          );
+        }
+      } else {
+        audioRef.current.pause();
+        setIsAudioPaused(true);
+      }
+      return;
+    }
+    await playSurahAudio(clamped);
+  };
+
+  const handleSeekAudio = (nextTime: number) => {
+    if (audioRef.current && Number.isFinite(nextTime)) {
+      audioRef.current.currentTime = nextTime;
+      setAudioProgress((prev) => ({ ...prev, currentTime: nextTime }));
+    }
+  };
+
+  const handleSelectReciter = (reciterId: string, shouldPlayImmediately = true) => {
+    const nextReciter = getReciterById(reciterId);
+    setSelectedReciterId(nextReciter.id);
+    setAudioUrls({});
+    setAudioError(null);
+    try {
+      localStorage.setItem(STORAGE_RECITER_ID, nextReciter.id);
     } catch {
       // Ignore storage error
+    }
+    if (shouldPlayImmediately) {
+      const targetSurah =
+        playingSurahNum ||
+        (subView === 'reader'
+          ? selectedAyah?.surahNumber || activeSurahNumber
+          : activeSurahNumber || 1);
+      void playSurahAudio(targetSurah, nextReciter);
+    } else {
+      stopAudio();
     }
   };
 
@@ -395,35 +527,80 @@ export default function QuranTab({
       stopAudio();
       return;
     }
-    stopAudio();
+
+    const cacheKey = `${activeReciter.id}:${ayah.surahNumber}:${ayah.numberInSurah}`;
+    setAudioError(null);
+    setAudioModeNotice(null);
     setAudioLoadingKey(key);
+
     try {
-      let url = audioUrls[ayah.number];
+      let url = audioUrls[cacheKey];
       if (!url) {
-        const surahMap = await fetchSurahAudioUrls(ayah.surahNumber, selectedReciterId);
-        // Merge using ayah numbering mapped via surahContent if matching
-        const ayahUrl = surahMap[ayah.numberInSurah];
-        if (ayahUrl) {
-          url = ayahUrl;
-          setAudioUrls((prev) => ({ ...prev, [ayah.number]: ayahUrl }));
+        const surahMeta = surahs.find((s) => s.number === ayah.surahNumber);
+        const surahMap = await fetchSurahAudioUrls(
+          ayah.surahNumber,
+          activeReciter.id,
+          undefined,
+          surahMeta?.numberOfAyahs || 286
+        );
+        const entries: Record<string, string> = {};
+        for (const [ayahInSurah, audioUrl] of Object.entries(surahMap)) {
+          entries[`${activeReciter.id}:${ayah.surahNumber}:${ayahInSurah}`] = audioUrl;
         }
+        if (Object.keys(entries).length > 0) {
+          setAudioUrls((prev) => ({ ...prev, ...entries }));
+        }
+        url = surahMap[ayah.numberInSurah];
       }
+
+      // If this Riwayah/reciter uses complete Surah MP3 files (Qalun, Duri, Susi, Shu'bah, Ibn Kathir, etc.),
+      // play the full Surah MP3 cleanly instead of failing silently!
       if (!url) {
-        setAudioLoadingKey(null);
+        setAudioModeNotice(
+          isArabic
+            ? `تم تشغيل السورة كاملة بصوت ${activeReciter.nameAr} (${activeReciter.riwayahNameAr})`
+            : `Playing full Surah recited by ${activeReciter.nameEn} (${activeReciter.riwayahNameEn})`
+        );
+        await playSurahAudio(ayah.surahNumber);
         return;
       }
-      const audio = audioRef.current || new Audio();
-      audioRef.current = audio;
+
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      setPlayingSurahNum(ayah.surahNumber);
+      setIsAudioPaused(false);
+
+      const audio = getAudioElement();
       audio.src = url;
-      audio.onended = () => setPlayingKey(null);
+      audio.onloadedmetadata = () => {
+        setAudioProgress({
+          currentTime: audio.currentTime || 0,
+          duration: Number.isFinite(audio.duration) ? audio.duration : 0,
+        });
+      };
+      audio.ontimeupdate = () => {
+        setAudioProgress({
+          currentTime: audio.currentTime || 0,
+          duration: Number.isFinite(audio.duration) ? audio.duration : 0,
+        });
+      };
+      audio.onended = () => {
+        setPlayingKey(null);
+        setIsAudioPaused(false);
+      };
       audio.onerror = () => {
         setPlayingKey(null);
         setAudioLoadingKey(null);
+        setAudioError(
+          isArabic ? 'تعذر تشغيل صوت الآية.' : 'Could not play Ayah audio.'
+        );
       };
       await audio.play();
       setPlayingKey(key);
     } catch {
-      setPlayingKey(null);
+      // Fallback gracefully to the guaranteed full-Surah MP3 for this reciter & Riwayah
+      await playSurahAudio(ayah.surahNumber);
     } finally {
       setAudioLoadingKey(null);
     }
@@ -662,6 +839,146 @@ export default function QuranTab({
         </div>
       </div>
 
+      {/* ================= PERSISTENT SURAH AUDIO PLAYER BAR ================= */}
+      {(subView === 'reader' || playingSurahNum !== null) && (() => {
+        const playerSurahNum =
+          playingSurahNum ||
+          (readerSource === 'page' && selectedAyah?.surahNumber
+            ? selectedAyah.surahNumber
+            : activeSurahNumber);
+        const playerSurahMeta =
+          surahs.find((s) => s.number === playerSurahNum) || surahs[0];
+        const isCurrentSurahLoaded =
+          playingSurahNum === playerSurahNum && playingKey === `surah:${playerSurahNum}`;
+        const isSurahActuallyPlaying = isCurrentSurahLoaded && !isAudioPaused;
+        const isSurahBuffering = audioLoadingKey === `surah:${playerSurahNum}`;
+
+        return (
+          <div
+            data-testid="quran-audio-player-bar"
+            className={`p-4 rounded-2xl shadow-md border space-y-2.5 ${
+              darkMode
+                ? 'bg-emerald-950/90 border-amber-500/40 text-amber-50'
+                : 'bg-emerald-950 border-amber-500/40 text-amber-50'
+            }`}
+          >
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5 min-w-0">
+                <button
+                  type="button"
+                  data-testid="quran-surah-play-btn"
+                  onClick={() => void toggleSurahPlayPause(playerSurahNum)}
+                  aria-label={
+                    isSurahActuallyPlaying
+                      ? isArabic
+                        ? 'إيقاف تلاوة السورة مؤقتاً'
+                        : 'Pause Surah Recitation'
+                      : isArabic
+                        ? `تشغيل تلاوة ${formatSurahTitleAr(playerSurahMeta.name)}`
+                        : `Play ${playerSurahMeta.englishName}`
+                  }
+                  className="w-10 h-10 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 flex items-center justify-center font-bold transition shadow shrink-0"
+                >
+                  {isSurahBuffering ? (
+                    <Loader2 className="w-5 h-5 animate-spin" />
+                  ) : isSurahActuallyPlaying ? (
+                    <Pause className="w-5 h-5" />
+                  ) : (
+                    <Play className="w-5 h-5" />
+                  )}
+                </button>
+
+                <div className="flex items-center gap-1 shrink-0">
+                  <button
+                    type="button"
+                    disabled={playerSurahNum <= 1}
+                    onClick={() => void playSurahAudio(Math.max(1, playerSurahNum - 1))}
+                    aria-label={isArabic ? 'السورة السابقة صوتياً' : 'Previous Surah Audio'}
+                    className="p-2 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-amber-200 disabled:opacity-40 transition"
+                  >
+                    {isArabic ? <SkipForward className="w-4 h-4" /> : <SkipBack className="w-4 h-4" />}
+                  </button>
+                  <button
+                    type="button"
+                    disabled={playerSurahNum >= TOTAL_QURAN_SURAHS}
+                    onClick={() => void playSurahAudio(Math.min(TOTAL_QURAN_SURAHS, playerSurahNum + 1))}
+                    aria-label={isArabic ? 'السورة التالية صوتياً' : 'Next Surah Audio'}
+                    className="p-2 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-amber-200 disabled:opacity-40 transition"
+                  >
+                    {isArabic ? <SkipBack className="w-4 h-4" /> : <SkipForward className="w-4 h-4" />}
+                  </button>
+                  {(playingKey !== null || playingSurahNum !== null) && (
+                    <button
+                      type="button"
+                      onClick={stopAudio}
+                      aria-label={isArabic ? 'إيقاف التلاوة' : 'Stop Audio'}
+                      className="p-2 rounded-lg bg-red-500/20 hover:bg-red-500/30 text-red-300 border border-red-500/30 transition"
+                    >
+                      <Square className="w-4 h-4" />
+                    </button>
+                  )}
+                </div>
+
+                <div className="min-w-0">
+                  <div className="text-xs sm:text-sm font-bold text-amber-300 truncate">
+                    {isArabic
+                      ? `${formatSurahTitleAr(playerSurahMeta.name)} — ${activeReciter.nameAr}`
+                      : `${playerSurahMeta.number}. ${playerSurahMeta.englishName} — ${activeReciter.nameEn}`}
+                  </div>
+                  <div className="text-[11px] text-emerald-200/80 truncate">
+                    {isArabic
+                      ? `${activeRiwayah.nameAr} (${activeRiwayah.qiraahAr})`
+                      : `${activeRiwayah.nameEn} (${activeRiwayah.qiraahEn})`}
+                  </div>
+                </div>
+              </div>
+
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedModalRiwayahId(activeReciter.riwayahId);
+                  setShowRiwayahModal(true);
+                }}
+                className="px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 shrink-0 transition"
+              >
+                <Volume2 className="w-3.5 h-3.5" />
+                <span>{isArabic ? 'تغيير القارئ والرواية' : 'Change Reciter / Riwayah'}</span>
+              </button>
+            </div>
+
+            {/* Seek / Time Progress */}
+            {audioProgress.duration > 0 && (
+              <div className="flex items-center gap-2.5 text-[11px] font-mono text-emerald-200" dir="ltr">
+                <span className="w-11 text-right">{formatAudioTime(audioProgress.currentTime)}</span>
+                <input
+                  type="range"
+                  aria-label={isArabic ? 'شريط التقديم الصوتي' : 'Audio Seek Bar'}
+                  min={0}
+                  max={Math.max(1, Math.floor(audioProgress.duration))}
+                  value={Math.min(Math.floor(audioProgress.duration), Math.floor(audioProgress.currentTime))}
+                  onChange={(e) => handleSeekAudio(Number(e.target.value))}
+                  className="flex-1 accent-amber-500 h-1.5 cursor-pointer"
+                />
+                <span className="w-11">{formatAudioTime(audioProgress.duration)}</span>
+              </div>
+            )}
+
+            {audioModeNotice && (
+              <p className="text-[11px] text-amber-300 bg-amber-500/10 border border-amber-500/30 rounded-lg px-2.5 py-1">
+                {audioModeNotice}
+              </p>
+            )}
+
+            {audioError && (
+              <p className="text-xs text-red-300 bg-red-500/15 border border-red-500/30 rounded-lg px-2.5 py-1.5 flex items-center gap-1.5">
+                <AlertCircle className="w-3.5 h-3.5 shrink-0" />
+                <span>{audioError}</span>
+              </p>
+            )}
+          </div>
+        );
+      })()}
+
       {/* ================= VIEW 1: ALL 114 SURAHS INDEX ================= */}
       {subView === 'index' && (
         <div className={`p-5 rounded-2xl shadow-md space-y-4 ${cardSurface}`}>
@@ -731,36 +1048,74 @@ export default function QuranTab({
                   : isArabic
                     ? 'مدنية'
                     : 'Medinan';
+              const isPlayingThis =
+                playingKey === `surah:${surah.number}` && !isAudioPaused;
+              const isBufferingThis = audioLoadingKey === `surah:${surah.number}`;
               return (
-                <button
-                  type="button"
+                <div
                   key={surah.number}
-                  onClick={() => openSurah(surah.number)}
-                  className={`p-4 rounded-xl border transition flex items-center justify-between text-start gap-3 ${
+                  className={`p-3 rounded-xl border transition flex items-center justify-between gap-2 ${
                     darkMode
                       ? 'bg-emerald-950/60 border-emerald-800 hover:border-amber-400'
                       : 'bg-emerald-950 border-emerald-900 hover:border-amber-400'
                   }`}
                 >
-                  <div className="flex items-center gap-3 min-w-0">
-                    <div className="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center border border-amber-500/30 text-xs shrink-0">
-                      {surah.number}
+                  <button
+                    type="button"
+                    onClick={() => openSurah(surah.number)}
+                    className="flex-1 min-w-0 flex items-center justify-between text-start gap-2.5 p-1"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-300 font-bold flex items-center justify-center border border-amber-500/30 text-xs shrink-0">
+                        {surah.number}
+                      </div>
+                      <div className="min-w-0">
+                        <h4 className={`font-bold text-amber-50 truncate ${isArabic ? 'font-arabic text-lg leading-snug' : 'text-sm'}`}>
+                          {isArabic ? titleAr : surah.englishName}
+                        </h4>
+                        <p className="text-[11px] text-emerald-200/80 truncate">
+                          {isArabic
+                            ? `${revLabel} • ${surah.numberOfAyahs} آية`
+                            : `${revLabel} • ${surah.numberOfAyahs} Ayahs`}
+                        </p>
+                      </div>
                     </div>
-                    <div className="min-w-0">
-                      <h4 className={`font-bold text-amber-50 truncate ${isArabic ? 'font-arabic text-lg leading-snug' : 'text-sm'}`}>
-                        {isArabic ? titleAr : surah.englishName}
-                      </h4>
-                      <p className="text-[11px] text-emerald-200/80 truncate">
-                        {isArabic
-                          ? `${revLabel} • ${surah.numberOfAyahs} آية`
-                          : `${revLabel} • ${surah.numberOfAyahs} Ayahs`}
-                      </p>
-                    </div>
-                  </div>
-                  <span className="text-xl font-arabic text-amber-300 shrink-0" dir="rtl">
-                    {surah.name.replace(/^سُورَةُ\s+|^سورة\s+/, '')}
-                  </span>
-                </button>
+                    <span className="text-xl font-arabic text-amber-300 shrink-0" dir="rtl">
+                      {surah.name.replace(/^سُورَةُ\s+|^سورة\s+/, '')}
+                    </span>
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => void toggleSurahPlayPause(surah.number)}
+                    aria-label={
+                      isPlayingThis
+                        ? isArabic
+                          ? `إيقاف ${titleAr}`
+                          : `Pause ${surah.englishName}`
+                        : isArabic
+                          ? `تشغيل ${titleAr}`
+                          : `Play ${surah.englishName}`
+                    }
+                    title={
+                      isArabic
+                        ? `استماع (${activeReciter.nameAr} - ${activeRiwayah.nameAr})`
+                        : `Listen (${activeReciter.nameEn})`
+                    }
+                    className={`w-9 h-9 rounded-lg flex items-center justify-center shrink-0 transition border ${
+                      isPlayingThis
+                        ? 'bg-amber-500 text-emerald-950 border-amber-400'
+                        : 'bg-emerald-900/90 text-amber-300 border-emerald-700 hover:bg-amber-500 hover:text-emerald-950'
+                    }`}
+                  >
+                    {isBufferingThis ? (
+                      <Loader2 className="w-4 h-4 animate-spin" />
+                    ) : isPlayingThis ? (
+                      <Pause className="w-4 h-4" />
+                    ) : (
+                      <Play className="w-4 h-4" />
+                    )}
+                  </button>
+                </div>
               );
             })}
           </div>
@@ -1649,16 +2004,18 @@ export default function QuranTab({
             {/* Reciters List for the active Riwayah */}
             <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
               <div className="text-xs font-bold text-emerald-500 px-1">
-                {isArabic ? 'القراء المتوفرون لهذه الرواية:' : 'Available Reciters for this Riwayah:'}
+                {isArabic
+                  ? 'اختر القارئ للاستماع والتشغيل الفوري (جميع الـ 114 سورة متوفرة):'
+                  : 'Select a Reciter to activate & play immediately (all 114 Surahs available):'}
               </div>
               {RIWAYAH_RECITERS.filter((r) => r.riwayahId === selectedModalRiwayahId).map((reciter) => {
-                const isSelected = selectedReciterId === reciter.id;
+                const isSelected = activeReciter.id === reciter.id;
                 return (
                   <button
                     key={reciter.id}
                     type="button"
                     onClick={() => {
-                      handleSelectReciter(reciter.id);
+                      handleSelectReciter(reciter.id, true);
                       setShowRiwayahModal(false);
                     }}
                     className={`w-full p-3.5 rounded-2xl border transition flex items-center justify-between text-start gap-3 ${
@@ -1671,28 +2028,38 @@ export default function QuranTab({
                           : 'bg-white border-emerald-100 hover:border-emerald-300'
                     }`}
                   >
-                    <div className="flex items-center gap-3">
+                    <div className="flex items-center gap-3 min-w-0">
                       <div
-                        className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs ${
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs shrink-0 ${
                           isSelected ? 'bg-amber-500 text-emerald-950' : 'bg-emerald-500/20 text-emerald-400'
                         }`}
                       >
-                        <Volume2 className="w-4 h-4" />
+                        <Play className="w-4 h-4" />
                       </div>
-                      <div>
-                        <div className="text-sm font-bold">
+                      <div className="min-w-0">
+                        <div className="text-sm font-bold truncate">
                           {isArabic ? reciter.nameAr : reciter.nameEn}
                         </div>
-                        <div className="text-[11px] opacity-75">
+                        <div className="text-[11px] opacity-75 truncate">
                           {isArabic ? reciter.subtextAr : reciter.subtextEn}
                         </div>
                       </div>
                     </div>
-                    {isSelected && (
-                      <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950">
-                        {isArabic ? 'مُفعّل ✓' : 'Active ✓'}
-                      </span>
-                    )}
+                    <span
+                      className={`text-xs font-bold px-2.5 py-1 rounded-lg shrink-0 ${
+                        isSelected
+                          ? 'bg-amber-400 text-emerald-950'
+                          : 'bg-emerald-800/20 text-emerald-500'
+                      }`}
+                    >
+                      {isSelected
+                        ? isArabic
+                          ? 'مُفعّل • تشغيل ✓'
+                          : 'Active • Play ✓'
+                        : isArabic
+                          ? 'اختيار وتشغيل'
+                          : 'Select & Play'}
+                    </span>
                   </button>
                 );
               })}

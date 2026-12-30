@@ -7,10 +7,11 @@ import {
   ALL_ISLAMIC_CITIES,
   createGpsCityOption,
   findClosestIslamicCity,
+  groupCitiesByCountry,
 } from './islamicCountries.ts';
 
-test('ALL_ISLAMIC_CITIES contains all major Islamic countries and capitals', () => {
-  assert.ok(ALL_ISLAMIC_CITIES.length >= 57, `Expected >= 57 cities, got ${ALL_ISLAMIC_CITIES.length}`);
+test('ALL_ISLAMIC_CITIES contains all major Islamic countries and multiple major cities per country', () => {
+  assert.ok(ALL_ISLAMIC_CITIES.length >= 180, `Expected >= 180 cities, got ${ALL_ISLAMIC_CITIES.length}`);
 
   const requiredCountries = [
     'Tunisia', 'Saudi Arabia', 'Egypt', 'Algeria', 'Morocco', 'Palestine',
@@ -23,9 +24,19 @@ test('ALL_ISLAMIC_CITIES contains all major Islamic countries and capitals', () 
   ];
 
   for (const country of requiredCountries) {
-    const found = ALL_ISLAMIC_CITIES.some((c) => c.countryEn.includes(country));
-    assert.ok(found, `Missing expected Islamic country: ${country}`);
+    const countryMatches = ALL_ISLAMIC_CITIES.filter((c) => c.countryEn.includes(country));
+    assert.ok(countryMatches.length >= 2, `Expected >= 2 major cities for ${country}, got ${countryMatches.length}`);
   }
+});
+
+test('groupCitiesByCountry groups all cities cleanly with unique IDs', () => {
+  const groups = groupCitiesByCountry();
+  assert.ok(groups.length >= 57, `Expected >= 57 countries, got ${groups.length}`);
+  const tunisia = groups.find((g) => g.countryEn === 'Tunisia');
+  assert.ok(tunisia && tunisia.cities.some((c) => c.name.includes('Sfax')));
+  assert.ok(tunisia && tunisia.cities.some((c) => c.name.includes('Kairouan')));
+  const ids = new Set(ALL_ISLAMIC_CITIES.map((c) => c.id));
+  assert.equal(ids.size, ALL_ISLAMIC_CITIES.length, 'Every city id must be unique');
 });
 
 test('all Islamic cities have valid coordinates, non-empty names, and timezones', () => {
