@@ -1,11 +1,13 @@
 {
   "name": "MUSLIM OS — نظام المسلم | Islamic Life Operating System",
   "short_name": "نظام المسلم • MUSLIM OS",
-  "description": "MUSLIM OS (نظام المسلم) — Your complete Islamic life operating system featuring Prayer times, Quran platform, Madhhab engine, Zakat & Inheritance calculators, Adhkar, Tasbih, and Muslim AI.",
+  "description": "MUSLIM OS (نظام المسلم) — Your complete Islamic life operating system featuring Prayer times, Qibla compass, Quran recitations & tafsir, Shamela Hadith library, Dual Hijri-Gregorian calendar, and Voluntary Fasting alerts.",
+  "dir": "auto",
+  "lang": "ar",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
-  "orientation": "portrait-primary",
+  "orientation": "any",
   "background_color": "#022c22",
   "theme_color": "#064e3b",
   "icons": [
@@ -26,6 +28,36 @@
       "sizes": "512x512",
       "type": "image/png",
       "purpose": "maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "مواقيت الصلاة وبوصلة القبلة",
+      "short_name": "القبلة والصلاة",
+      "description": "عرض أوقات الصلاة والبوصلة التفاعلية للقبلة",
+      "url": "/?tab=prayer",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "القرآن الكريم والتلاوات بالروايات",
+      "short_name": "القرآن والتلاوات",
+      "description": "المصحف والتفسير والتلاوات بروايات حفص وورش وقالون والدوري",
+      "url": "/?tab=quran",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "المكتبة الشاملة والحديث",
+      "short_name": "الشاملة والحديث",
+      "description": "تصفح الصحاح والسنن والموطأ مع الشرح والتخريج",
+      "url": "/?tab=knowledge",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
+    },
+    {
+      "name": "محول التاريخ الهجري والميلادي",
+      "short_name": "محول التاريخ",
+      "description": "تحويل فوري بين التاريخ الهجري والميلادي",
+      "url": "/?converter=1",
+      "icons": [{ "src": "/icons/icon-192.png", "sizes": "192x192" }]
     }
   ]
 }

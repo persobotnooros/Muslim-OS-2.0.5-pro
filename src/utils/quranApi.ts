@@ -355,7 +355,201 @@ export function formatSurahTitleAr(rawName: string): string {
 const surahListCache: { data: QuranSurahMeta[] | null } = { data: null };
 const surahContentCache = new Map<number, QuranSurahContent>();
 const pageContentCache = new Map<number, QuranPageContent>();
-const surahAudioCache = new Map<number, Record<number, string>>();
+export interface RiwayahReciter {
+  id: string;
+  nameAr: string;
+  nameEn: string;
+  riwayahId: 'hafs' | 'warsh' | 'qalun' | 'duri' | 'shubah';
+  riwayahNameAr: string;
+  riwayahNameEn: string;
+  qiraahAr: string;
+  qiraahEn: string;
+  subtextAr: string;
+  subtextEn: string;
+}
+
+export interface QuranRiwayahMeta {
+  id: 'hafs' | 'warsh' | 'qalun' | 'duri' | 'shubah';
+  nameAr: string;
+  nameEn: string;
+  qiraahAr: string;
+  qiraahEn: string;
+  descriptionAr: string;
+  descriptionEn: string;
+}
+
+export const QURAN_RIWAYAHS: QuranRiwayahMeta[] = [
+  {
+    id: 'hafs',
+    nameAr: 'حفص عن عاصم',
+    nameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم بن أبي النَّجود الكوفي',
+    qiraahEn: 'Recitation of Asim of Kufa',
+    descriptionAr: 'الرواية الأكثر انتشاراً وشهرة في العالم الإسلامي والمشارق.',
+    descriptionEn: 'The most widespread recitation across the Muslim world today.',
+  },
+  {
+    id: 'warsh',
+    nameAr: 'ورش عن نافع',
+    nameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع بن عبد الرحمن المدني',
+    qiraahEn: "Recitation of Nafi' of Medina",
+    descriptionAr: 'الرواية السائدة في دول المغرب العربي (تونس، الجزائر، المغرب، موريتانيا) وغرب إفريقيا.',
+    descriptionEn: 'Prevalent across the Maghreb (Morocco, Algeria, Mauritania) and West Africa.',
+  },
+  {
+    id: 'qalun',
+    nameAr: 'قالون عن نافع',
+    nameEn: "Qalun 'an Nafi'",
+    qiraahAr: 'قراءة نافع بن عبد الرحمن المدني',
+    qiraahEn: "Recitation of Nafi' of Medina",
+    descriptionAr: 'الرواية المشهورة المعتمدة في تونس وليبيا وأجزاء من تشاد وإفريقيا.',
+    descriptionEn: 'Widely recited and taught in Tunisia, Libya, and North Africa.',
+  },
+  {
+    id: 'duri',
+    nameAr: 'الدوري عن أبي عمرو',
+    nameEn: "Al-Duri 'an Abi 'Amr",
+    qiraahAr: 'قراءة أبي عمرو بن العلاء البصري',
+    qiraahEn: "Recitation of Abu 'Amr of Basra",
+    descriptionAr: 'الرواية المنتشرة في السودان والصومال وشرق إفريقيا وحضرموت.',
+    descriptionEn: 'Common in Sudan, Somalia, East Africa, and Yemen.',
+  },
+  {
+    id: 'shubah',
+    nameAr: 'شعبة عن عاصم',
+    nameEn: "Shu'bah 'an 'Asim",
+    qiraahAr: 'قراءة عاصم بن أبي النَّجود الكوفي',
+    qiraahEn: 'Recitation of Asim of Kufa',
+    descriptionAr: 'الرواية الثانية عن الإمام عاصم، تحظى بعناية كبار الحفاظ والمدارس القرآنية.',
+    descriptionEn: 'The second primary transmission of Imam Asim studied by specialized Qurra.',
+  },
+];
+
+export const RIWAYAH_RECITERS: RiwayahReciter[] = [
+  {
+    id: 'ar.alafasy',
+    nameAr: 'مشاري راشد العفاسي',
+    nameEn: 'Mishary Rashid Alafasy',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'مرتل متقن - الكويت',
+    subtextEn: 'Murattal - Kuwait',
+  },
+  {
+    id: 'ar.husary',
+    nameAr: 'محمود خليل الحصري',
+    nameEn: 'Mahmoud Khalil Al-Husary',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'شيخ عموم المقارئ المصرية - أصل الترتيل المتقن',
+    subtextEn: 'Dean of Egyptian Reciters - Benchmark Tajwid',
+  },
+  {
+    id: 'ar.abdulbasitmurattal',
+    nameAr: 'عبد الباسط عبد الصمد (مرتل)',
+    nameEn: 'Abdulbasit Abdulsamad (Murattal)',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'الصوت الذهبي - مصر',
+    subtextEn: 'Golden Voice - Egypt',
+  },
+  {
+    id: 'ar.minshawi',
+    nameAr: 'محمد صديق المنشاوي (مرتل)',
+    nameEn: 'Muhammad Siddiq Al-Minshawi',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'الصوت الخاشع الباكي - مصر',
+    subtextEn: 'Moving & Reverent - Egypt',
+  },
+  {
+    id: 'ar.hudhaify',
+    nameAr: 'علي بن عبد الرحمن الحذيفي',
+    nameEn: 'Ali Abdur-Rahman Al-Hudhaify',
+    riwayahId: 'hafs',
+    riwayahNameAr: 'حفص عن عاصم',
+    riwayahNameEn: "Hafs 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'إمام وخطيب المسجد النبوي الشريف',
+    subtextEn: "Imam of the Prophet's Mosque",
+  },
+  {
+    id: 'ar.omaralkazabri',
+    nameAr: 'عمر القزابري',
+    nameEn: 'Omar Al-Qazabri',
+    riwayahId: 'warsh',
+    riwayahNameAr: 'ورش عن نافع',
+    riwayahNameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'إمام مسجد الحسن الثاني بالدار البيضاء - المغرب',
+    subtextEn: 'Imam of Hassan II Mosque - Morocco',
+  },
+  {
+    id: 'ar.yassenaljazairi',
+    nameAr: 'ياسين الجزائري',
+    nameEn: 'Yassen Al-Jazairi',
+    riwayahId: 'warsh',
+    riwayahNameAr: 'ورش عن نافع',
+    riwayahNameEn: "Warsh 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'ترتيل جزائري مغاربي متقن برواية ورش من طريق الأزرق',
+    subtextEn: 'Algerian transmission via Al-Azraq',
+  },
+  {
+    id: 'ar.muhammadalaalimaldokali',
+    nameAr: 'محمد العالم الدوكالي',
+    nameEn: 'Muhammad Al-Alim Al-Dokali',
+    riwayahId: 'qalun',
+    riwayahNameAr: 'قالون عن نافع',
+    riwayahNameEn: "Qalun 'an Nafi'",
+    qiraahAr: 'قراءة نافع المدني',
+    qiraahEn: "Nafi' al-Madani",
+    subtextAr: 'أشهر مصحف مرتل مسجل برواية قالون عن نافع',
+    subtextEn: 'The most renowned recorded Qalun recitation',
+  },
+  {
+    id: 'ar.muftahalsaltany',
+    nameAr: 'مفتاح السلطني',
+    nameEn: 'Muftah Al-Saltany',
+    riwayahId: 'duri',
+    riwayahNameAr: 'الدوري عن أبي عمرو',
+    riwayahNameEn: "Al-Duri 'an Abi 'Amr",
+    qiraahAr: 'قراءة أبي عمرو البصري',
+    qiraahEn: "Abu 'Amr al-Basri",
+    subtextAr: 'تلاوة مجودة برواية الدوري عن أبي عمرو البصري',
+    subtextEn: 'Renowned recitation according to Al-Duri',
+  },
+  {
+    id: 'ar.husarymujawwad',
+    nameAr: 'محمود خليل الحصري (المجود)',
+    nameEn: 'Al-Husary (Mujawwad - Classical)',
+    riwayahId: 'shubah',
+    riwayahNameAr: 'شعبة عن عاصم',
+    riwayahNameEn: "Shu'bah 'an 'Asim",
+    qiraahAr: 'قراءة عاصم الكوفي',
+    qiraahEn: 'Asim al-Kufi',
+    subtextAr: 'تلاوة تعليمية مجودة عالية الدقة والضبط',
+    subtextEn: 'Classical high-precision Mujawwad recitation',
+  },
+];
+
+const surahAudioCache = new Map<string, Record<number, string>>();
 const tafsirEditionsCache: { data: TafsirEdition[] | null } = { data: null };
 const tafsirSurahCache = new Map<string, TafsirAyahEntry[]>();
 
@@ -470,25 +664,35 @@ export async function fetchPageContent(
 
 export async function fetchSurahAudioUrls(
   surahNumber: number,
+  editionIdentifier = 'ar.alafasy',
   signal?: AbortSignal
 ): Promise<Record<number, string>> {
   const num = Math.min(TOTAL_QURAN_SURAHS, Math.max(1, Math.round(surahNumber)));
-  const cached = surahAudioCache.get(num);
+  const edition = (editionIdentifier || 'ar.alafasy').trim();
+  const cacheKey = `${edition}:${num}`;
+  const cached = surahAudioCache.get(cacheKey);
   if (cached) return cached;
 
-  const res = await fetch(`${ALQURAN_BASE}/surah/${num}/ar.alafasy`, { signal });
-  if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const json = await res.json();
-  const map: Record<number, string> = {};
-  if (Array.isArray(json?.data?.ayahs)) {
-    for (const a of json.data.ayahs) {
-      if (typeof a.audio === 'string' && a.audio.startsWith('https://')) {
-        map[a.numberInSurah] = a.audio;
+  try {
+    const res = await fetch(`${ALQURAN_BASE}/surah/${num}/${encodeURIComponent(edition)}`, { signal });
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const json = await res.json();
+    const map: Record<number, string> = {};
+    if (Array.isArray(json?.data?.ayahs)) {
+      for (const a of json.data.ayahs) {
+        if (typeof a.audio === 'string' && a.audio.startsWith('https://')) {
+          map[a.numberInSurah] = a.audio;
+        }
       }
     }
+    surahAudioCache.set(cacheKey, map);
+    return map;
+  } catch (err) {
+    if (edition !== 'ar.alafasy') {
+      return fetchSurahAudioUrls(num, 'ar.alafasy', signal);
+    }
+    throw err;
   }
-  surahAudioCache.set(num, map);
-  return map;
 }
 
 export async function fetchTafsirEditions(

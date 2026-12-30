@@ -51,23 +51,22 @@ export const MADHHABS: MadhhabOption[] = [
   },
 ];
 
+import { ALL_ISLAMIC_CITIES } from './islamicCountries';
+
 export interface CityOption {
+  id?: string;
+  countryEn?: string;
+  countryAr?: string;
   name: string;
   nameAr: string;
   lat: number;
   lng: number;
   timezone: string;
+  region?: string;
+  regionAr?: string;
 }
 
-export const CITIES: CityOption[] = [
-  { name: 'Mecca, Saudi Arabia', nameAr: 'مكة المكرمة، السعودية', lat: 21.3891, lng: 39.8579, timezone: 'Asia/Riyadh' },
-  { name: 'Tunis, Tunisia', nameAr: 'تونس، تونس', lat: 36.8065, lng: 10.1815, timezone: 'Africa/Tunis' },
-  { name: 'Cairo, Egypt', nameAr: 'القاهرة، مصر', lat: 30.0444, lng: 31.2357, timezone: 'Africa/Cairo' },
-  { name: 'Dubai, UAE', nameAr: 'دبي، الإمارات', lat: 25.2048, lng: 55.2708, timezone: 'Asia/Dubai' },
-  { name: 'London, UK', nameAr: 'لندن، المملكة المتحدة', lat: 51.5074, lng: -0.1278, timezone: 'Europe/London' },
-  { name: 'New York, USA', nameAr: 'نيويورك، الولايات المتحدة', lat: 40.7128, lng: -74.0060, timezone: 'America/New_York' },
-  { name: 'Istanbul, Turkey', nameAr: 'إسطنبول، تركيا', lat: 41.0082, lng: 28.9784, timezone: 'Europe/Istanbul' },
-];
+export const CITIES: CityOption[] = ALL_ISLAMIC_CITIES;
 
 export interface SurahItem {
   number: number;

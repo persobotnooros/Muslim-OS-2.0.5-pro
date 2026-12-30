@@ -29,19 +29,29 @@ import {
   RotateCcw,
   StickyNote,
   MapPin,
-  ExternalLink
+  ExternalLink,
+  Navigation,
+  ArrowRightLeft,
+  Loader2,
 } from 'lucide-react';
 import {
   MADHHABS,
   CITIES,
   SAMPLE_ADHKAR,
-  SAMPLE_HADITHS,
   ISLAMIC_OCCASIONS,
   DHIKR_OPTIONS,
   DAILY_PRAYER_SCHEDULE,
   RECOMMENDED_FASTING_DAYS,
   DAILY_HABIT_ITEMS,
 } from './data/islamicData';
+import {
+  findClosestIslamicCity,
+  requestGpsCoordinates,
+} from './data/islamicCountries';
+import ShamelaHadithTab from './components/ShamelaHadithTab';
+import DualHijriCalendar from './components/DualHijriCalendar';
+import DateConverterModal from './components/DateConverterModal';
+import InteractiveQiblaCompass from './components/InteractiveQiblaCompass';
 import { calculateQiblaInfo } from './utils/qiblaUtils';
 import {
   API_BASE_URL_STORAGE_KEY,
@@ -79,7 +89,16 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'settings'>('dashboard');
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'settings'>(() => {
+    if (typeof window !== 'undefined') {
+      const paramTab = new URLSearchParams(window.location.search).get('tab');
+      const allowed = ['dashboard', 'prayer', 'quran', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'settings'];
+      if (paramTab && allowed.includes(paramTab)) {
+        return paramTab as 'dashboard';
+      }
+    }
+    return 'dashboard';
+  });
   const [madhhab, setMadhhab] = useState<string>(() => localStorage.getItem('muslim_os_madhhab') || 'general');
   const [cityName, setCityName] = useState<string>(() => localStorage.getItem('muslim_os_city') || 'Tunis, Tunisia');
   const [lang, setLang] = useState<LanguageCode>(() => normalizeLanguageCode(localStorage.getItem('muslim_os_lang')));
@@ -90,16 +109,75 @@ export default function App() {
   const [detectingLang, setDetectingLang] = useState<boolean>(false);
   const [darkMode, setDarkMode] = useState<boolean>(() => localStorage.getItem('muslim_os_theme') === 'dark');
   const [gmpQuotaExceeded, setGmpQuotaExceeded] = useState<boolean>(false);
+  const [showConverterModal, setShowConverterModal] = useState<boolean>(() => {
+    if (typeof window !== 'undefined') {
+      return new URLSearchParams(window.location.search).get('converter') === '1';
+    }
+    return false;
+  });
+  const [gpsLoading, setGpsLoading] = useState<boolean>(false);
+  const [gpsCoords, setGpsCoords] = useState<{ lat: number; lng: number } | null>(() => {
+    try {
+      const saved = localStorage.getItem('muslim_os_gps_coords');
+      return saved ? JSON.parse(saved) : null;
+    } catch {
+      return null;
+    }
+  });
+  const [gpsStatusMsg, setGpsStatusMsg] = useState<string | null>(null);
 
   const isArabic = lang === 'ar';
   const isRtl = isRtlLang(lang);
   const langMeta = LANGUAGE_META_MAP[lang];
   const t = TRANSLATIONS[lang];
   const selectedCity = CITIES.find((c) => c.name === cityName) || CITIES[0];
+  const activeCoords = gpsCoords || { lat: selectedCity.lat, lng: selectedCity.lng };
   const selectedMadhhab = MADHHABS.find((m) => m.id === madhhab) || MADHHABS[0];
   const selectedCityLabel = isArabic ? selectedCity.nameAr : selectedCity.name;
   const selectedMadhhabLabel = isArabic ? selectedMadhhab.nameAr : selectedMadhhab.nameEn;
-  const qiblaInfo = calculateQiblaInfo({ lat: selectedCity.lat, lng: selectedCity.lng });
+  const qiblaInfo = calculateQiblaInfo(activeCoords);
+
+  const handleSelectManualCity = (nextCityName: string) => {
+    setCityName(nextCityName);
+    setGpsCoords(null);
+    setGpsStatusMsg(null);
+    try {
+      localStorage.removeItem('muslim_os_gps_coords');
+    } catch {
+      // Ignore
+    }
+  };
+
+  const handleDetectGpsLocation = async () => {
+    setGpsLoading(true);
+    setGpsStatusMsg(null);
+    try {
+      const { lat, lng } = await requestGpsCoordinates();
+      const closest = findClosestIslamicCity(lat, lng);
+      setCityName(closest.name);
+      setGpsCoords({ lat, lng });
+      try {
+        localStorage.setItem('muslim_os_gps_coords', JSON.stringify({ lat, lng }));
+      } catch {
+        // Ignore
+      }
+      setGpsStatusMsg(
+        isArabic
+          ? `تم تحديد موقعك عبر GPS (${closest.nameAr})`
+          : `GPS Active (${closest.name})`
+      );
+      setTimeout(() => setGpsStatusMsg(null), 4500);
+    } catch {
+      setGpsStatusMsg(
+        isArabic
+          ? 'تعذر الوصول إلى GPS. يرجى تفعيل إذن الموقع في الجهاز.'
+          : 'Could not access GPS. Please allow location access.'
+      );
+      setTimeout(() => setGpsStatusMsg(null), 4500);
+    } finally {
+      setGpsLoading(false);
+    }
+  };
 
   const handleManualLanguageChange = (nextRaw: string) => {
     const next = normalizeLanguageCode(nextRaw);
@@ -588,14 +666,14 @@ export default function App() {
               </select>
             </div>
 
-            {/* City Selector */}
-            <div className="flex items-center gap-1.5 bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-700 text-xs">
+            {/* City / Islamic Country Selector + GPS */}
+            <div className="flex items-center gap-1.5 bg-emerald-950/40 px-2.5 py-1.5 rounded-lg border border-emerald-700 text-xs">
               <Globe className="w-4 h-4 text-amber-400 shrink-0" />
               <select
                 aria-label={t.selectCity}
                 value={cityName}
-                onChange={(e) => setCityName(e.target.value)}
-                className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer"
+                onChange={(e) => handleSelectManualCity(e.target.value)}
+                className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer max-w-[160px] truncate"
               >
                 {CITIES.map(c => (
                   <option key={c.name} value={c.name} className="bg-emerald-900 text-amber-100">
@@ -603,6 +681,20 @@ export default function App() {
                   </option>
                 ))}
               </select>
+              <button
+                type="button"
+                onClick={handleDetectGpsLocation}
+                disabled={gpsLoading}
+                className="p-1 rounded bg-amber-500/20 hover:bg-amber-500/40 text-amber-300 border border-amber-500/40 transition shrink-0"
+                title={isArabic ? 'تحديد البلد والموقع تلقائياً عبر GPS' : 'Auto-detect Country via GPS'}
+                aria-label={isArabic ? 'تحديد الموقع عبر GPS' : 'Detect Location via GPS'}
+              >
+                {gpsLoading ? (
+                  <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                ) : (
+                  <Navigation className="w-3.5 h-3.5" />
+                )}
+              </button>
             </div>
 
             {/* Language Selector (12 Languages) */}
@@ -649,8 +741,8 @@ export default function App() {
       </header>
 
       {/* Navigation Tabs */}
-      <nav className={`sticky top-0 lg:top-[73px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto`}>
-        <div className="max-w-7xl mx-auto px-4 flex gap-2 py-2 min-w-max">
+      <nav className={`sticky top-0 lg:top-[73px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto lg:overflow-x-visible`}>
+        <div className="max-w-7xl mx-auto px-3 sm:px-4 flex gap-1.5 lg:flex-wrap lg:justify-center py-2 min-w-max lg:min-w-0">
           {[
             { id: 'dashboard', label: t.nav.dashboard, icon: Sparkles },
             { id: 'prayer', label: t.nav.prayer, icon: Clock },
@@ -670,7 +762,7 @@ export default function App() {
               <button
                 key={tab.id}
                 onClick={() => setActiveTab(tab.id as any)}
-                className={`flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs lg:text-[13px] whitespace-nowrap font-medium transition ${
+                className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap font-medium transition ${
                   isActive
                     ? 'bg-amber-500 text-emerald-950 font-bold shadow-md'
                     : darkMode
@@ -748,7 +840,21 @@ export default function App() {
                     <MapPin className="w-4 h-4 text-amber-400" />
                     <span>{t.dashboard.mosquesBtn}</span>
                   </button>
+                  <button
+                    type="button"
+                    onClick={() => setShowConverterModal(true)}
+                    className="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-200 font-semibold text-sm hover:bg-amber-500/30 transition border border-amber-400/50 flex items-center gap-1.5"
+                  >
+                    <ArrowRightLeft className="w-4 h-4 text-amber-400" />
+                    <span>{isArabic ? 'محول التاريخ الهجري والميلادي' : 'Hijri ↔ Gregorian Converter'}</span>
+                  </button>
                 </div>
+                {gpsStatusMsg && (
+                  <div className="mt-3 text-xs font-semibold text-amber-300 bg-emerald-950/70 border border-amber-500/30 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5">
+                    <Navigation className="w-3.5 h-3.5 text-amber-400" />
+                    <span>{gpsStatusMsg}</span>
+                  </div>
+                )}
               </div>
             </div>
 
@@ -866,6 +972,16 @@ export default function App() {
               onSyncNoteReminder={handleSyncFastingAlertToNotes}
             />
 
+            {/* Dual Hijri & Gregorian Calendar Corner with Colored Fasting & Occasions */}
+            <DualHijriCalendar
+              isArabic={isArabic}
+              darkMode={darkMode}
+              onOpenConverter={() => setShowConverterModal(true)}
+              onSyncReminder={(title, dateIso) => {
+                handleAddNote(title, ['fasting', 'dashboard'], dateIso);
+              }}
+            />
+
             {/* Synced Active Reminders from Notes */}
             <SyncedSectionNotes
               sectionId="dashboard"
@@ -962,33 +1078,13 @@ export default function App() {
               </div>
             </div>
 
-            {/* Qibla Compass (real calculated bearing & distance) */}
-            <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md text-center max-w-md mx-auto`}>
-              <h3 className="text-xl font-bold mb-2">{t.prayer.qiblaTitle}</h3>
-              <p className={`text-xs mb-6 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                {isArabic
-                  ? `المسافة إلى مكة المكرمة: ~${qiblaInfo.distanceKm.toLocaleString('en-US')} كم (الزاوية ${qiblaInfo.bearingDegrees}° ${qiblaInfo.cardinalAr})`
-                  : `Distance to Makkah: ~${qiblaInfo.distanceKm.toLocaleString('en-US')} km (Bearing ${qiblaInfo.bearingDegrees}° ${qiblaInfo.cardinalEn})`}
-              </p>
-
-              <div className="w-56 h-56 mx-auto rounded-full border-4 border-amber-500/60 relative flex items-center justify-center bg-emerald-950 shadow-2xl" dir="ltr">
-                <div className="absolute top-2 text-xs font-bold text-amber-400">{isArabic ? 'ش' : 'N'}</div>
-                <div className="absolute bottom-2 text-xs font-bold text-emerald-200/70">{isArabic ? 'ج' : 'S'}</div>
-                <div className="absolute left-2 text-xs font-bold text-emerald-200/70">{isArabic ? 'غ' : 'W'}</div>
-                <div className="absolute right-2 text-xs font-bold text-emerald-200/70">{isArabic ? 'شق' : 'E'}</div>
-                <div
-                  className="w-2 h-24 bg-gradient-to-t from-amber-500 to-red-500 rounded-full absolute bottom-1/2 origin-bottom shadow-lg transition-transform duration-500"
-                  style={{ transform: `rotate(${qiblaInfo.bearingDegrees}deg)` }}
-                  aria-label={isArabic ? `اتجاه القبلة ${qiblaInfo.bearingDegrees} درجة` : `Qibla bearing ${qiblaInfo.bearingDegrees} degrees`}
-                ></div>
-                <div className="w-4 h-4 rounded-full bg-amber-400 z-10 shadow"></div>
-              </div>
-              <p className="text-xs text-emerald-600 dark:text-emerald-300 mt-4">
-                {isArabic
-                  ? `تم حساب اتجاه القبلة بدقة لمدينة ${selectedCityLabel}.`
-                  : `Qibla direction calculated accurately for ${selectedCityLabel}.`}
-              </p>
-            </div>
+            {/* Interactive Hardware Phone Compass Qibla Locator */}
+            <InteractiveQiblaCompass
+              qiblaInfo={qiblaInfo}
+              cityName={selectedCityLabel}
+              isArabic={isArabic}
+              darkMode={darkMode}
+            />
 
             <SyncedSectionNotes
               sectionId="prayer"
@@ -1389,65 +1485,22 @@ export default function App() {
 
         {/* ================= KNOWLEDGE & HADITH TAB ================= */}
         {activeTab === 'knowledge' && (
-          <div className="space-y-6">
-            <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md space-y-4`}>
-              <h2 className="text-2xl font-bold flex items-center gap-2">
-                <BookMarked className="w-5 h-5 text-amber-500" />
-                <span>{t.knowledge.title}</span>
-              </h2>
-              <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                {isArabic
-                  ? 'مختارات من المصادر المعتمدة: صحيح البخاري، صحيح مسلم، وسنن الترمذي مع بيان درجة الحديث.'
-                  : 'Authentic collections including Sahih al-Bukhari, Sahih Muslim, and Sunan al-Tirmidhi with grades.'}
-              </p>
-
-              <div className="space-y-4 mt-4">
-                {SAMPLE_HADITHS.map(h => (
-                  <div
-                    key={h.id}
-                    className={`p-5 rounded-2xl border space-y-2 ${
-                      darkMode
-                        ? 'bg-emerald-950/55 border-emerald-800'
-                        : 'bg-emerald-950 border-emerald-900'
-                    }`}
-                  >
-                    <div className="flex justify-between items-center gap-2 flex-wrap">
-                      <span className="text-xs font-bold text-amber-400">
-                        {isArabic
-                          ? `${h.collectionAr} (رقم ${h.number})`
-                          : `${h.collection} (No. ${h.number})`}
-                      </span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
-                        {isArabic ? h.gradeAr : h.grade}
-                      </span>
-                    </div>
-                    <p className="text-xl font-arabic text-amber-100 leading-loose">{h.arabic}</p>
-                    <p className="text-sm text-emerald-100/85 leading-relaxed">
-                      {isArabic ? h.explanationAr : h.translation}
-                    </p>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            <SyncedSectionNotes
-              sectionId="knowledge"
-              notes={notes}
-              isArabic={isArabic}
-              darkMode={darkMode}
-              onToggleComplete={handleToggleNoteComplete}
-              onDeleteNote={handleDeleteNote}
-              onQuickAdd={handleQuickAddNote}
-              onOpenNotesTab={() => setActiveTab('notes')}
-            />
-          </div>
+          <ShamelaHadithTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
         )}
 
         {/* ================= NEAREST MOSQUE TAB ================= */}
         {activeTab === 'mosques' && (
           <NearestMosqueTab
             cityName={selectedCityLabel}
-            cityCoords={{ lat: selectedCity.lat, lng: selectedCity.lng }}
+            cityCoords={activeCoords}
             mapsLang={langMeta.mapsLang}
             darkMode={darkMode}
             t={t.mosques}
@@ -1633,10 +1686,25 @@ export default function App() {
                 </div>
 
                 <div>
-                  <label className={`text-xs font-semibold ${darkMode ? 'text-gray-200' : 'text-emerald-900'}`}>{t.settings.cityLabel}</label>
+                  <div className="flex items-center justify-between gap-2 mb-1">
+                    <label className={`text-xs font-semibold ${darkMode ? 'text-gray-200' : 'text-emerald-900'}`}>{t.settings.cityLabel}</label>
+                    <button
+                      type="button"
+                      onClick={handleDetectGpsLocation}
+                      disabled={gpsLoading}
+                      className={`inline-flex items-center gap-1.5 text-[11px] font-bold px-2.5 py-1 rounded-lg border transition disabled:opacity-50 ${
+                        darkMode
+                          ? 'bg-emerald-950 border-emerald-700 text-amber-300 hover:bg-emerald-800'
+                          : 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                      }`}
+                    >
+                      {gpsLoading ? <Loader2 className="w-3 h-3 animate-spin" /> : <Navigation className="w-3 h-3" />}
+                      <span>{isArabic ? 'تحديد البلد عبر GPS' : 'Detect via GPS'}</span>
+                    </button>
+                  </div>
                   <select
                     value={cityName}
-                    onChange={(e) => setCityName(e.target.value)}
+                    onChange={(e) => handleSelectManualCity(e.target.value)}
                     className="w-full mt-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
                   >
                     {CITIES.map(c => (
@@ -1706,6 +1774,14 @@ export default function App() {
           </div>
         )}
       </main>
+
+      {/* Bidirectional Hijri <-> Gregorian Date Converter Modal */}
+      <DateConverterModal
+        isOpen={showConverterModal}
+        onClose={() => setShowConverterModal(false)}
+        isArabic={isArabic}
+        darkMode={darkMode}
+      />
     </div>
   );
 }

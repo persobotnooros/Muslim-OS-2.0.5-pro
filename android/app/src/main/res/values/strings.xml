@@ -4,4 +4,8 @@
     <string name="title_activity_main">MUSLIM OS - نظام المسلم</string>
     <string name="package_name">com.elaybanizar.muslimos</string>
     <string name="custom_url_scheme">com.elaybanizar.muslimos</string>
+    <string name="widget_prayer_label">MUSLIM OS — مواقيت الصلاة</string>
+    <string name="widget_prayer_desc">ودجت مواقيت الصلاة والتاريخ الهجري اليومي لنظام المسلم</string>
+    <string name="widget_fasting_label">MUSLIM OS — صيام التطوع والتقويم</string>
+    <string name="widget_fasting_desc">ودجت التاريخ الهجري والميلادي وتنبيهات صيام الإثنين والخميس والأيام البيض</string>
 </resources>

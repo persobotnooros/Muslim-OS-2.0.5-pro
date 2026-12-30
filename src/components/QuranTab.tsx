@@ -28,6 +28,9 @@ import {
   POPULAR_TAFSIR_SLUGS,
   TOTAL_QURAN_PAGES,
   TOTAL_QURAN_SURAHS,
+  QURAN_RIWAYAHS,
+  RIWAYAH_RECITERS,
+  type RiwayahReciter,
   curateAndSortTafsirs,
   fetchAllSurahs,
   fetchPageContent,
@@ -74,6 +77,7 @@ const STARTER_SURAHS: QuranSurahMeta[] = SURAHS.map((s) => ({
 
 const STORAGE_TAFSIR_SLUG = 'muslim_os_selected_tafsir';
 const STORAGE_FONT_SIZE = 'muslim_os_quran_font_size';
+const STORAGE_RECITER_ID = 'muslim_os_quran_reciter';
 
 export default function QuranTab({
   isArabic,
@@ -109,6 +113,23 @@ export default function QuranTab({
     return Number.isFinite(saved) && saved >= 20 && saved <= 44 ? saved : 28;
   });
   const [showTranslation, setShowTranslation] = useState<boolean>(!isArabic);
+
+  // Riwayah & Reciters Audio selection
+  const [selectedReciterId, setSelectedReciterId] = useState<string>(() => {
+    return localStorage.getItem(STORAGE_RECITER_ID) || 'ar.alafasy';
+  });
+  const [showRiwayahModal, setShowRiwayahModal] = useState<boolean>(false);
+  const [selectedModalRiwayahId, setSelectedModalRiwayahId] = useState<string>('hafs');
+
+  const activeReciter = useMemo(
+    () => RIWAYAH_RECITERS.find((r) => r.id === selectedReciterId) || RIWAYAH_RECITERS[0],
+    [selectedReciterId]
+  );
+
+  const activeRiwayah = useMemo(
+    () => QURAN_RIWAYAHS.find((r) => r.id === activeReciter.riwayahId) || QURAN_RIWAYAHS[0],
+    [activeReciter]
+  );
 
   // Audio playback
   const [audioUrls, setAudioUrls] = useState<Record<number, string>>({});
@@ -357,6 +378,17 @@ export default function QuranTab({
     setAudioLoadingKey(null);
   };
 
+  const handleSelectReciter = (reciterId: string) => {
+    stopAudio();
+    setSelectedReciterId(reciterId);
+    setAudioUrls({});
+    try {
+      localStorage.setItem(STORAGE_RECITER_ID, reciterId);
+    } catch {
+      // Ignore storage error
+    }
+  };
+
   const handlePlayAyahAudio = async (ayah: QuranAyah) => {
     const key = `${ayah.surahNumber}:${ayah.numberInSurah}`;
     if (playingKey === key) {
@@ -368,7 +400,7 @@ export default function QuranTab({
     try {
       let url = audioUrls[ayah.number];
       if (!url) {
-        const surahMap = await fetchSurahAudioUrls(ayah.surahNumber);
+        const surahMap = await fetchSurahAudioUrls(ayah.surahNumber, selectedReciterId);
         // Merge using ayah numbering mapped via surahContent if matching
         const ayahUrl = surahMap[ayah.numberInSurah];
         if (ayahUrl) {
@@ -569,6 +601,29 @@ export default function QuranTab({
                 {isArabic
                   ? `مكتبة التفاسير (${tafsirEditions.length})`
                   : `All Tafsirs (${tafsirEditions.length})`}
+              </span>
+            </button>
+
+            {/* Riwayah & Qira'ah Selector Button */}
+            <button
+              type="button"
+              onClick={() => {
+                setSelectedModalRiwayahId(activeReciter.riwayahId);
+                setShowRiwayahModal(true);
+              }}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition border ${
+                showRiwayahModal
+                  ? 'bg-amber-500 text-emerald-950 border-amber-400'
+                  : darkMode
+                    ? 'bg-emerald-950/60 text-amber-300 border-amber-500/40 hover:border-amber-400'
+                    : 'bg-amber-50/90 text-emerald-950 border-amber-300 hover:bg-amber-100'
+              }`}
+              title={isArabic ? 'اختيار الرواية والقارئ' : 'Select Riwayah & Reciter'}
+            >
+              <Volume2 className="w-3.5 h-3.5 text-amber-500 shrink-0" />
+              <span>{isArabic ? activeRiwayah.nameAr : activeRiwayah.nameEn}</span>
+              <span className="text-[10px] opacity-75 hidden sm:inline">
+                • {isArabic ? activeReciter.nameAr : activeReciter.nameEn}
               </span>
             </button>
           </div>
@@ -1511,6 +1566,147 @@ export default function QuranTab({
                   </p>
                 )}
               </div>
+            </div>
+          </div>
+        </div>
+      )}
+
+      {/* Riwayah & Reciter Selector Modal */}
+      {showRiwayahModal && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm">
+          <div
+            className={`w-full max-w-2xl max-h-[90vh] rounded-3xl border shadow-2xl flex flex-col overflow-hidden ${
+              darkMode ? 'bg-emerald-950 border-emerald-800 text-white' : 'bg-white border-emerald-200 text-slate-900'
+            }`}
+          >
+            {/* Header */}
+            <div className="p-5 border-b border-emerald-800/40 flex items-center justify-between gap-3">
+              <div className="flex items-center gap-2.5">
+                <Volume2 className="w-5 h-5 text-amber-500" />
+                <div>
+                  <h3 className="text-base font-bold">
+                    {isArabic ? 'اختيار الرواية والقراءة والقارئ' : 'Select Quran Riwayah & Reciter'}
+                  </h3>
+                  <p className="text-[11px] opacity-75">
+                    {isArabic
+                      ? 'استمع إلى آيات القرآن الكريم بروايات وقراءات متواترة صحيحة'
+                      : 'Listen to the Holy Quran in authentic mutawatir Qira\'at and Riwayahs'}
+                  </p>
+                </div>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowRiwayahModal(false)}
+                aria-label={isArabic ? 'إغلاق' : 'Close'}
+                className="p-2 rounded-xl hover:bg-black/10 dark:hover:bg-white/10"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            {/* Riwayah Tabs */}
+            <div className="p-3 bg-emerald-900/30 border-b border-emerald-800/40 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+              {QURAN_RIWAYAHS.map((rw) => (
+                <button
+                  key={rw.id}
+                  type="button"
+                  onClick={() => setSelectedModalRiwayahId(rw.id)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold whitespace-nowrap transition border ${
+                    selectedModalRiwayahId === rw.id
+                      ? 'bg-amber-500 text-emerald-950 border-amber-400 shadow-sm'
+                      : darkMode
+                        ? 'bg-emerald-950/70 text-emerald-200 border-emerald-800 hover:bg-emerald-900'
+                        : 'bg-white text-emerald-900 border-emerald-200 hover:bg-emerald-50'
+                  }`}
+                >
+                  {isArabic ? rw.nameAr : rw.nameEn}
+                </button>
+              ))}
+            </div>
+
+            {/* Riwayah Info Banner */}
+            {(() => {
+              const meta = QURAN_RIWAYAHS.find((r) => r.id === selectedModalRiwayahId) || QURAN_RIWAYAHS[0];
+              return (
+                <div
+                  className={`p-4 mx-4 mt-4 rounded-2xl border text-xs leading-relaxed space-y-1 ${
+                    darkMode
+                      ? 'bg-emerald-900/40 border-emerald-700/60 text-emerald-100'
+                      : 'bg-amber-50 border-amber-200 text-emerald-950'
+                  }`}
+                >
+                  <div className="font-bold text-amber-500 flex items-center gap-1.5">
+                    <Sparkles className="w-3.5 h-3.5" />
+                    <span>
+                      {isArabic ? `${meta.nameAr} - ${meta.qiraahAr}` : `${meta.nameEn} - ${meta.qiraahEn}`}
+                    </span>
+                  </div>
+                  <p className="opacity-90">{isArabic ? meta.descriptionAr : meta.descriptionEn}</p>
+                </div>
+              );
+            })()}
+
+            {/* Reciters List for the active Riwayah */}
+            <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
+              <div className="text-xs font-bold text-emerald-500 px-1">
+                {isArabic ? 'القراء المتوفرون لهذه الرواية:' : 'Available Reciters for this Riwayah:'}
+              </div>
+              {RIWAYAH_RECITERS.filter((r) => r.riwayahId === selectedModalRiwayahId).map((reciter) => {
+                const isSelected = selectedReciterId === reciter.id;
+                return (
+                  <button
+                    key={reciter.id}
+                    type="button"
+                    onClick={() => {
+                      handleSelectReciter(reciter.id);
+                      setShowRiwayahModal(false);
+                    }}
+                    className={`w-full p-3.5 rounded-2xl border transition flex items-center justify-between text-start gap-3 ${
+                      isSelected
+                        ? darkMode
+                          ? 'bg-amber-500/15 border-amber-500 text-amber-300 ring-2 ring-amber-500/30'
+                          : 'bg-amber-50 border-amber-500 text-emerald-950 ring-2 ring-amber-500/30'
+                        : darkMode
+                          ? 'bg-emerald-950/60 border-emerald-800 hover:border-emerald-600'
+                          : 'bg-white border-emerald-100 hover:border-emerald-300'
+                    }`}
+                  >
+                    <div className="flex items-center gap-3">
+                      <div
+                        className={`w-9 h-9 rounded-xl flex items-center justify-center font-bold text-xs ${
+                          isSelected ? 'bg-amber-500 text-emerald-950' : 'bg-emerald-500/20 text-emerald-400'
+                        }`}
+                      >
+                        <Volume2 className="w-4 h-4" />
+                      </div>
+                      <div>
+                        <div className="text-sm font-bold">
+                          {isArabic ? reciter.nameAr : reciter.nameEn}
+                        </div>
+                        <div className="text-[11px] opacity-75">
+                          {isArabic ? reciter.subtextAr : reciter.subtextEn}
+                        </div>
+                      </div>
+                    </div>
+                    {isSelected && (
+                      <span className="text-xs font-bold px-2.5 py-1 rounded-lg bg-amber-400 text-emerald-950">
+                        {isArabic ? 'مُفعّل ✓' : 'Active ✓'}
+                      </span>
+                    )}
+                  </button>
+                );
+              })}
+            </div>
+
+            {/* Footer */}
+            <div className="p-4 border-t border-emerald-800/40 flex justify-end">
+              <button
+                type="button"
+                onClick={() => setShowRiwayahModal(false)}
+                className="px-5 py-2.5 rounded-xl font-bold text-xs bg-emerald-600 hover:bg-emerald-700 text-white transition"
+              >
+                {isArabic ? 'إغلاق ومتابعة التلاوة' : 'Close & Continue'}
+              </button>
             </div>
           </div>
         </div>
