@@ -1,7 +1,7 @@
 <?xml version='1.0' encoding='utf-8'?>
 <resources>
-    <string name="app_name">MUSLIM OS</string>
-    <string name="title_activity_main">MUSLIM OS</string>
+    <string name="app_name">MUSLIM OS - نظام المسلم</string>
+    <string name="title_activity_main">MUSLIM OS - نظام المسلم</string>
     <string name="package_name">com.elaybanizar.muslimos</string>
     <string name="custom_url_scheme">com.elaybanizar.muslimos</string>
 </resources>

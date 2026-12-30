@@ -1,7 +1,7 @@
 {
-  "name": "MUSLIM OS — Complete Islamic Life Operating System",
-  "short_name": "MUSLIM OS",
-  "description": "Your complete Islamic life operating system featuring Prayer times, Quran platform, Madhhab engine, Zakat & Inheritance calculators, Adhkar, Tasbih, and Muslim AI.",
+  "name": "MUSLIM OS — نظام المسلم | Islamic Life Operating System",
+  "short_name": "نظام المسلم • MUSLIM OS",
+  "description": "MUSLIM OS (نظام المسلم) — Your complete Islamic life operating system featuring Prayer times, Quran platform, Madhhab engine, Zakat & Inheritance calculators, Adhkar, Tasbih, and Muslim AI.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",

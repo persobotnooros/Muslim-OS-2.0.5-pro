@@ -28,6 +28,7 @@ import {
   extractLatLng,
   formatDistance,
   isQuotaExceededError,
+  isSafeHttpUrl,
 } from '../utils/mosqueUtils';
 
 interface MosquePlace {
@@ -300,7 +301,7 @@ function MosqueMapInner({
                   <Navigation className="w-3 h-3" />
                   <span>{t.directions}</span>
                 </a>
-                {selectedMosque.googleMapsUri && (
+                {isSafeHttpUrl(selectedMosque.googleMapsUri) && (
                   <a
                     href={selectedMosque.googleMapsUri}
                     target="_blank"
@@ -736,7 +737,7 @@ export function NearestMosqueTab({
                               <Navigation className="w-3 h-3" />
                               <span>{t.directions}</span>
                             </a>
-                            {mosque.googleMapsUri && (
+                            {isSafeHttpUrl(mosque.googleMapsUri) && (
                               <a
                                 href={mosque.googleMapsUri}
                                 target="_blank"

@@ -2,11 +2,14 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {
   buildGoogleMapsDirectionsUrl,
+  buildGoogleMapsSearchUrl,
   buildOpenStreetMapSearchUrl,
+  buildQuranComUrl,
   calculateDistanceMeters,
   extractLatLng,
   formatDistance,
   isQuotaExceededError,
+  isSafeHttpUrl,
 } from './mosqueUtils.ts';
 
 test('calculateDistanceMeters returns ~0 for identical points and reasonable city distance', () => {
@@ -25,13 +28,22 @@ test('formatDistance formats meters and kilometers with localized units', () => 
   assert.equal(formatDistance(NaN), '');
 });
 
-test('external map URLs encode coordinates safely', () => {
+test('external map URLs encode coordinates safely and center properly', () => {
   const dirUrl = buildGoogleMapsDirectionsUrl({ lat: 36.8065, lng: 10.1815 });
   assert.ok(dirUrl.startsWith('https://www.google.com/maps/dir/?api=1&destination='));
   assert.ok(dirUrl.includes('36.8065'));
 
+  const searchUrl = buildGoogleMapsSearchUrl({ lat: 36.8065, lng: 10.1815 });
+  assert.equal(searchUrl, 'https://www.google.com/maps/search/mosque/@36.806500,10.181500,14z');
+
   const osmUrl = buildOpenStreetMapSearchUrl({ lat: 36.8065, lng: 10.1815 });
   assert.equal(osmUrl, 'https://www.openstreetmap.org/search?query=mosque#map=15/36.80650/10.18150');
+
+  assert.equal(buildQuranComUrl(18, true), 'https://quran.com/ar/18');
+  assert.equal(buildQuranComUrl(18, false), 'https://quran.com/18');
+  assert.equal(isSafeHttpUrl('https://maps.google.com'), true);
+  assert.equal(isSafeHttpUrl('javascript:alert(1)'), false);
+  assert.equal(isSafeHttpUrl(''), false);
 });
 
 test('extractLatLng supports both POJO and LatLng getter functions', () => {

@@ -49,9 +49,30 @@ export function buildGoogleMapsDirectionsUrl(dest: LatLngPoint): string {
  * Builds a Google Maps mosque search URL centered on the user's or selected city's coordinates.
  */
 export function buildGoogleMapsSearchUrl(center: LatLngPoint): string {
-  return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
-    `mosque`
-  )}&center=${encodeURIComponent(`${center.lat},${center.lng}`)}`;
+  return `https://www.google.com/maps/search/mosque/@${center.lat.toFixed(6)},${center.lng.toFixed(
+    6
+  )},14z`;
+}
+
+/**
+ * Validates that an external URL uses http(s) so broken or unsafe links are never rendered.
+ */
+export function isSafeHttpUrl(raw?: string | null): boolean {
+  if (!raw || typeof raw !== 'string') return false;
+  try {
+    const parsed = new URL(raw.trim());
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * Builds a verified Quran.com link for reading and listening to a Surah (1..114).
+ */
+export function buildQuranComUrl(surahNumber: number, isArabic = false): string {
+  const num = Number.isFinite(surahNumber) ? Math.min(114, Math.max(1, Math.round(surahNumber))) : 1;
+  return isArabic ? `https://quran.com/ar/${num}` : `https://quran.com/${num}`;
 }
 
 /**

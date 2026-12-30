@@ -133,8 +133,8 @@ export function NotesTab({
     } catch {
       setAlertNotice(
         isArabic
-          ? 'التذكيرات مفعّلة داخل التطبيق.'
-          : 'In-app reminders remain active inside MUSLIM OS.'
+          ? 'التذكيرات مفعّلة داخل تطبيق نظام المسلم.'
+          : 'In-app reminders remain active inside MUSLIM OS (نظام المسلم).'
       );
     }
   };

@@ -28,9 +28,23 @@ import {
   Play,
   RotateCcw,
   StickyNote,
-  MapPin
+  MapPin,
+  ExternalLink
 } from 'lucide-react';
-import { MADHHABS, CITIES, SURAHS, SAMPLE_ADHKAR, SAMPLE_HADITHS, ISLAMIC_OCCASIONS } from './data/islamicData';
+import {
+  MADHHABS,
+  CITIES,
+  SURAHS,
+  SAMPLE_ADHKAR,
+  SAMPLE_HADITHS,
+  ISLAMIC_OCCASIONS,
+  DHIKR_OPTIONS,
+  DAILY_PRAYER_SCHEDULE,
+  RECOMMENDED_FASTING_DAYS,
+  DAILY_HABIT_ITEMS,
+} from './data/islamicData';
+import { calculateQiblaInfo } from './utils/qiblaUtils';
+import { buildQuranComUrl } from './utils/mosqueUtils';
 import {
   API_BASE_URL_STORAGE_KEY,
   getDetectLanguageEndpoint,
@@ -81,6 +95,10 @@ export default function App() {
   const langMeta = LANGUAGE_META_MAP[lang];
   const t = TRANSLATIONS[lang];
   const selectedCity = CITIES.find((c) => c.name === cityName) || CITIES[0];
+  const selectedMadhhab = MADHHABS.find((m) => m.id === madhhab) || MADHHABS[0];
+  const selectedCityLabel = isArabic ? selectedCity.nameAr : selectedCity.name;
+  const selectedMadhhabLabel = isArabic ? selectedMadhhab.nameAr : selectedMadhhab.nameEn;
+  const qiblaInfo = calculateQiblaInfo({ lat: selectedCity.lat, lng: selectedCity.lng });
 
   const handleManualLanguageChange = (nextRaw: string) => {
     const next = normalizeLanguageCode(nextRaw);
@@ -139,7 +157,9 @@ export default function App() {
   // Tasbih state
   const [tasbihCount, setTasbihCount] = useState<number>(() => Number(localStorage.getItem('muslim_os_tasbih')) || 0);
   const [tasbihTarget, setTasbihTarget] = useState<number>(33);
-  const [selectedDhikr, setSelectedDhikr] = useState<string>('SubhanAllah (سبحان الله)');
+  const [selectedDhikrId, setSelectedDhikrId] = useState<string>('subhanallah');
+  const activeDhikr = DHIKR_OPTIONS.find((d) => d.id === selectedDhikrId) || DHIKR_OPTIONS[0];
+  const activeDhikrLabel = isArabic ? activeDhikr.labelAr : activeDhikr.labelEn;
 
   // Khatma state
   const [khatmaPages, setKhatmaPages] = useState<number[]>(() => {
@@ -162,9 +182,14 @@ export default function App() {
   });
 
   // Muslim AI chat state
+  const getAiGreeting = (arabic: boolean) =>
+    arabic
+      ? 'السلام عليكم! أنا مساعد مسلم الذكي في تطبيق نظام المسلم (MUSLIM OS). كيف يمكنني مساعدتك اليوم في فهم أحكام الفقه أو معاني القرآن أو العبادات اليومية؟'
+      : 'Assalamu Alaikum! I am MUSLIM AI, your intelligent assistant in MUSLIM OS. How can I help you understand Islamic jurisprudence, Quranic meanings, or daily worship today?';
+
   const [aiPrompt, setAiPrompt] = useState<string>('');
-  const [aiMessages, setAiMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>([
-    { role: 'assistant', text: 'Assalamu Alaikum! I am MUSLIM AI, your intelligent assistant in MUSLIM OS. How can I help you understand Islamic jurisprudence, Quranic meanings, or daily worship today?' }
+  const [aiMessages, setAiMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>(() => [
+    { role: 'assistant', text: getAiGreeting(normalizeLanguageCode(localStorage.getItem('muslim_os_lang')) === 'ar') }
   ]);
   const [aiLoading, setAiLoading] = useState<boolean>(false);
 
@@ -296,8 +321,20 @@ export default function App() {
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
       document.documentElement.dir = getDirection(lang);
+      document.title = isArabic
+        ? 'نظام المسلم — MUSLIM OS | نظام تشغيل الحياة الإسلامية'
+        : 'MUSLIM OS — نظام المسلم | The Complete Islamic Life Operating System';
     }
-  }, [madhhab, cityName, lang, darkMode, tasbihCount, khatmaPages, habits, notes]);
+    setAiMessages((prev) => {
+      if (prev.length === 1 && prev[0].role === 'assistant') {
+        const expected = getAiGreeting(isArabic);
+        if (prev[0].text !== expected) {
+          return [{ role: 'assistant', text: expected }];
+        }
+      }
+      return prev;
+    });
+  }, [madhhab, cityName, lang, isArabic, darkMode, tasbihCount, khatmaPages, habits, notes]);
 
   // Auto-detect language by IP on first visit when user has not saved/chosen one
   useEffect(() => {
@@ -351,17 +388,33 @@ export default function App() {
       const res = await fetch(endpoint, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: userText, madhhab }),
+        body: JSON.stringify({ prompt: userText, madhhab, lang }),
       });
       const data = await res.json();
       if (data.answer) {
         setAiMessages(prev => [...prev, { role: 'assistant', text: data.answer }]);
       } else {
-        setAiMessages(prev => [...prev, { role: 'assistant', text: 'I apologize, I could not retrieve a verified answer at this moment.' }]);
+        setAiMessages(prev => [
+          ...prev,
+          {
+            role: 'assistant',
+            text: isArabic
+              ? 'أعتذر، تعذر الحصول على إجابة موثقة في الوقت الحالي.'
+              : 'I apologize, I could not retrieve a verified answer at this moment.',
+          },
+        ]);
       }
     } catch (err) {
       console.error(err);
-      setAiMessages(prev => [...prev, { role: 'assistant', text: 'Network connection error with Muslim AI server.' }]);
+      setAiMessages(prev => [
+        ...prev,
+        {
+          role: 'assistant',
+          text: isArabic
+            ? 'تعذر الاتصال بخادم مساعد مسلم الذكي حالياً.'
+            : 'Network connection error with Muslim AI server.',
+        },
+      ]);
     } finally {
       setAiLoading(false);
     }
@@ -386,18 +439,35 @@ export default function App() {
   // Calculate Inheritance
   const calculateInheritance = () => {
     const total = parseFloat(estateValue) || 0;
-    // Simplified fixed shares calculation according to Sunni / Ja'fari framework
-    let spouseShare = hasSpouse ? total * 0.125 : 0; // 1/8 if children exist
-    let remaining = total - spouseShare;
-    let sonsShare = hasSons ? remaining * 0.66 : 0;
-    let daughtersShare = hasDaughters ? remaining * 0.33 : 0;
+    const hasChildren = hasSons || hasDaughters;
+    const spouseShare = hasSpouse ? (hasChildren ? total * 0.125 : total * 0.25) : 0;
+    const remaining = Math.max(0, total - spouseShare);
+
+    let sonsShare = 0;
+    let daughtersShare = 0;
+    if (hasSons && hasDaughters) {
+      // Simplified illustrative 2:1 ratio
+      sonsShare = remaining * (2 / 3);
+      daughtersShare = remaining * (1 / 3);
+    } else if (hasSons) {
+      sonsShare = remaining;
+    } else if (hasDaughters) {
+      daughtersShare = remaining * 0.5;
+    }
 
     setInheritanceResult({
       totalEstate: total,
       spouseShare,
       sonsShare,
       daughtersShare,
-      methodology: madhhab === 'jafari' ? 'Twelver Ja\'fari Jurisprudence' : 'Sunni Jurisprudence (Hanafi/Mainstream)'
+      methodology:
+        madhhab === 'jafari'
+          ? isArabic
+            ? 'الفقه الجعفري الاثنا عشري (حساب تقديري)'
+            : "Twelver Ja'fari Jurisprudence (Illustrative)"
+          : isArabic
+          ? `الفقه السني (${selectedMadhhabLabel}) — حساب تقديري`
+          : `Sunni Jurisprudence (${selectedMadhhabLabel}) — Illustrative`,
     });
   };
 
@@ -406,16 +476,33 @@ export default function App() {
       {gmpQuotaExceeded && (
         <div className="bg-amber-50 border-b border-amber-200 text-amber-900 px-4 py-2.5 text-xs md:text-sm text-center sticky top-0 z-50 shadow-sm">
           <span>
-            Google Maps Platform quota reached. If you are the app owner, visit{' '}
-            <a
-              href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="underline font-semibold text-amber-950 hover:text-amber-800"
-            >
-              maps developer site
-            </a>{' '}
-            for instructions to update your account.
+            {isArabic ? (
+              <>
+                تم الوصول إلى الحد الأقصى لحصة خرائط جوجل. إذا كنت مالك التطبيق، راجع{' '}
+                <a
+                  href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold text-amber-950 hover:text-amber-800"
+                >
+                  موقع مطوري الخرائط
+                </a>{' '}
+                لتحديث حسابك.
+              </>
+            ) : (
+              <>
+                Google Maps Platform quota reached. If you are the app owner, visit{' '}
+                <a
+                  href="https://developers.google.com/maps/ai/ai-studio?utm_campaign=gmp_mcp_codeassist_v1_aistudio#quota_exceeded_errors"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="underline font-semibold text-amber-950 hover:text-amber-800"
+                >
+                  maps developer site
+                </a>{' '}
+                for instructions to update your account.
+              </>
+            )}
           </span>
         </div>
       )}
@@ -423,29 +510,54 @@ export default function App() {
       {/* Top Header Bar */}
       <header className={`border-b ${darkMode ? 'border-emerald-800 bg-emerald-900/90' : 'border-emerald-200 bg-emerald-900 text-amber-50'} backdrop-blur lg:sticky lg:top-0 z-50 px-4 py-3 safe-top shadow-lg`}>
         <div className="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-3">
-          <div className="flex items-center gap-3">
+          <button
+            type="button"
+            onClick={() => setActiveTab('dashboard')}
+            className="flex items-center gap-3 text-start focus:outline-none group"
+            aria-label={isArabic ? 'نظام المسلم - MUSLIM OS - الرئيسية' : 'MUSLIM OS - نظام المسلم - Dashboard'}
+          >
             <img
               src="/icons/icon-192.png"
-              alt="MUSLIM OS icon"
-              className="w-10 h-10 rounded-xl object-cover shadow-md border border-amber-500/40 shrink-0"
+              alt={isArabic ? 'شعار نظام المسلم MUSLIM OS' : 'MUSLIM OS نظام المسلم logo'}
+              className="w-11 h-11 rounded-xl object-cover shadow-md border border-amber-400/50 shrink-0 group-hover:scale-105 transition"
             />
             <div>
-              <h1 className="text-xl font-bold tracking-wide flex items-center gap-2">
-                <span>MUSLIM OS</span>
-                <span className="text-xs px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">v2.5.0 Pro</span>
+              <h1 className="text-lg sm:text-xl font-bold tracking-wide flex items-center gap-2 flex-wrap">
+                {isArabic ? (
+                  <>
+                    <span className="text-amber-50">نظام المسلم</span>
+                    <span className="text-amber-400/60 font-light" aria-hidden="true">|</span>
+                    <span className="text-amber-300 tracking-wider text-base sm:text-lg" dir="ltr">MUSLIM OS</span>
+                  </>
+                ) : (
+                  <>
+                    <span className="text-amber-50 tracking-wider" dir="ltr">MUSLIM OS</span>
+                    <span className="text-amber-400/60 font-light" aria-hidden="true">|</span>
+                    <span className="text-amber-300 font-arabic text-xl sm:text-2xl leading-none" dir="rtl">نظام المسلم</span>
+                  </>
+                )}
+                <span className="text-[11px] px-2 py-0.5 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-semibold" dir="ltr">
+                  v2.5.0 Pro
+                </span>
               </h1>
-              <p className="text-xs text-amber-200/80">
-                {t.appSubtitle} • <span className="font-semibold text-amber-300">Dev: Elayba Nizar – Tunisia</span>
+              <p className="text-xs text-amber-200/85 leading-relaxed">
+                {t.appSubtitle}{' '}
+                <span className="whitespace-nowrap">
+                  •{' '}
+                  <span className="font-semibold text-amber-300">
+                    {isArabic ? 'المطور: العيبة نزار – تونس' : 'Dev: Elayba Nizar – Tunisia'}
+                  </span>
+                </span>
               </p>
             </div>
-          </div>
+          </button>
 
           <div className="flex items-center justify-center md:justify-end gap-2 flex-wrap">
             {/* Madhhab Selector */}
             <div className="flex items-center gap-1.5 bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-700 text-xs">
-              <ShieldCheck className="w-4 h-4 text-amber-400" />
+              <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
               <select
-                aria-label="Select Madhhab"
+                aria-label={t.selectMadhhab}
                 value={madhhab}
                 onChange={(e) => setMadhhab(e.target.value)}
                 className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer"
@@ -460,16 +572,16 @@ export default function App() {
 
             {/* City Selector */}
             <div className="flex items-center gap-1.5 bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-700 text-xs">
-              <Globe className="w-4 h-4 text-amber-400" />
+              <Globe className="w-4 h-4 text-amber-400 shrink-0" />
               <select
-                aria-label="Select City"
+                aria-label={t.selectCity}
                 value={cityName}
                 onChange={(e) => setCityName(e.target.value)}
                 className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer"
               >
                 {CITIES.map(c => (
                   <option key={c.name} value={c.name} className="bg-emerald-900 text-amber-100">
-                    {c.name}
+                    {isArabic ? c.nameAr : c.name}
                   </option>
                 ))}
               </select>
@@ -492,10 +604,25 @@ export default function App() {
             </div>
 
             <button
+              type="button"
               onClick={() => setDarkMode(!darkMode)}
               className="p-2 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-300 transition border border-emerald-600"
-              aria-label={darkMode ? 'Switch to Light Mode' : 'Switch to Dark Mode'}
-              title="Toggle Theme"
+              aria-label={
+                isArabic
+                  ? darkMode
+                    ? 'التبديل إلى الوضع النهاري'
+                    : 'التبديل إلى الوضع الليلي'
+                  : darkMode
+                  ? 'Switch to Light Mode'
+                  : 'Switch to Dark Mode'
+              }
+              title={
+                isArabic
+                  ? darkMode
+                    ? 'الوضع النهاري'
+                    : 'الوضع الليلي'
+                  : 'Toggle Theme'
+              }
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
@@ -561,29 +688,42 @@ export default function App() {
                 <Compass className="w-72 h-72 text-amber-400" />
               </div>
               <div className="relative z-10 max-w-2xl">
-                <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">
-                  {t.dashboard.badge}
-                </span>
-                <h2 className="text-3xl font-extrabold mt-3 text-amber-100">
-                  {t.dashboard.welcome}
+                <div className="flex items-center gap-3 flex-wrap">
+                  <img
+                    src="/icons/icon-192.png"
+                    alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
+                    className="w-12 h-12 rounded-2xl border border-amber-400/50 shadow-lg shrink-0"
+                  />
+                  <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">
+                    {t.dashboard.badge}
+                  </span>
+                </div>
+                <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 text-amber-100 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <span>{t.dashboard.welcome}</span>
+                  <span className="text-sm sm:text-base font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-lg" dir={isArabic ? 'ltr' : 'rtl'}>
+                    {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
+                  </span>
                 </h2>
-                <p className="text-sm text-emerald-200 mt-2 leading-relaxed">
+                <p className="text-sm text-emerald-100/90 mt-2 leading-relaxed">
                   {t.dashboard.intro}
                 </p>
                 <div className="mt-4 flex gap-3 flex-wrap">
                   <button
+                    type="button"
                     onClick={() => setActiveTab('prayer')}
                     className="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
                   >
                     {t.dashboard.prayerBtn}
                   </button>
                   <button
+                    type="button"
                     onClick={() => setActiveTab('quran')}
                     className="px-4 py-2 rounded-xl bg-emerald-800 text-amber-200 font-semibold text-sm hover:bg-emerald-700 transition border border-emerald-600"
                   >
                     {t.dashboard.quranBtn}
                   </button>
                   <button
+                    type="button"
                     onClick={() => setActiveTab('mosques')}
                     className="px-4 py-2 rounded-xl bg-emerald-950/70 text-amber-200 font-semibold text-sm hover:bg-emerald-800 transition border border-amber-500/40 flex items-center gap-1.5"
                   >
@@ -598,24 +738,38 @@ export default function App() {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {/* Prayer Card */}
               <div className={`p-5 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md`}>
-                <div className="flex items-center justify-between mb-4">
+                <div className="flex items-center justify-between mb-4 gap-2">
                   <div className="flex items-center gap-2">
-                    <Clock className="w-5 h-5 text-amber-500" />
+                    <Clock className="w-5 h-5 text-amber-500 shrink-0" />
                     <h3 className="font-bold">{t.dashboard.nextPrayer}</h3>
                   </div>
-                  <span className="text-xs text-emerald-500 bg-emerald-500/10 px-2 py-1 rounded font-medium">{cityName}</span>
+                  <span className="text-xs text-emerald-600 dark:text-emerald-400 bg-emerald-500/10 px-2 py-1 rounded font-medium">
+                    {selectedCityLabel}
+                  </span>
                 </div>
-                <div className="flex justify-between items-center py-3 border-y border-emerald-500/10">
+                <div className="flex justify-between items-center py-3 border-y border-emerald-500/10 gap-3">
                   <div>
-                    <p className="text-2xl font-bold text-amber-500">Asr (العصر)</p>
-                    <p className="text-xs text-gray-400">Calculated via {madhhab.toUpperCase()} rule</p>
+                    <p className="text-2xl font-bold text-amber-500">
+                      {isArabic ? 'العصر' : 'Asr (العصر)'}
+                    </p>
+                    <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/75'}`}>
+                      {isArabic
+                        ? `وفق: ${selectedMadhhabLabel}`
+                        : `Rule: ${selectedMadhhabLabel}`}
+                    </p>
                   </div>
-                  <div className="text-right">
-                    <p className="text-xl font-mono font-bold">02:45 PM</p>
-                    <p className="text-xs text-emerald-400">in 1h 20m</p>
+                  <div className="text-end shrink-0">
+                    <p className="text-xl font-mono font-bold inline-flex items-baseline gap-1.5 justify-end">
+                      <span dir="ltr">02:45</span>
+                      <span className="text-sm font-sans font-semibold text-amber-500">{isArabic ? 'م' : 'PM'}</span>
+                    </p>
+                    <p className="text-xs text-emerald-600 dark:text-emerald-400">
+                      {isArabic ? 'بعد 1 س 20 د' : 'in 1h 20m'}
+                    </p>
                   </div>
                 </div>
                 <button
+                  type="button"
                   onClick={() => setActiveTab('prayer')}
                   className={`w-full mt-4 py-2 rounded-xl text-xs font-semibold transition ${
                     darkMode
@@ -634,15 +788,16 @@ export default function App() {
                     <BookOpen className="w-5 h-5 text-amber-500" />
                     <h3 className="font-bold">{t.dashboard.khatmaProgress}</h3>
                   </div>
-                  <span className="text-xs font-bold text-amber-400">{Math.round((khatmaPages.length / 604) * 100)}%</span>
+                  <span className="text-xs font-bold text-amber-500">{Math.round((khatmaPages.length / 604) * 100)}%</span>
                 </div>
                 <div className="w-full bg-emerald-950 rounded-full h-3 mb-3 overflow-hidden border border-emerald-800">
                   <div className="bg-amber-500 h-full transition-all" style={{ width: `${(khatmaPages.length / 604) * 100}%` }}></div>
                 </div>
-                <p className="text-xs text-gray-400 mb-4">
+                <p className={`text-xs mb-4 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/75'}`}>
                   {khatmaPages.length} {t.dashboard.pagesOutOf}
                 </p>
                 <button
+                  type="button"
                   onClick={() => setActiveTab('quran')}
                   className="w-full py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-xs hover:bg-amber-400 transition"
                 >
@@ -658,22 +813,26 @@ export default function App() {
                       <Heart className="w-5 h-5 text-amber-500" />
                       <h3 className="font-bold">{t.dashboard.quickTasbih}</h3>
                     </div>
-                    <span className="text-2xl font-mono font-bold text-amber-400">{tasbihCount}</span>
+                    <span className="text-2xl font-mono font-bold text-amber-500">{tasbihCount}</span>
                   </div>
-                  <p className="text-xs text-gray-400 mb-3">{selectedDhikr}</p>
+                  <p className={`text-xs mb-3 ${darkMode ? 'text-emerald-200/80' : 'text-emerald-800/80'}`}>
+                    {activeDhikrLabel}
+                  </p>
                 </div>
                 <div className="flex gap-2">
                   <button
+                    type="button"
                     onClick={incrementTasbih}
                     className="flex-1 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition"
                   >
                     + {t.dashboard.count}
                   </button>
                   <button
+                    type="button"
                     onClick={() => setTasbihCount(0)}
                     className="p-2 rounded-xl bg-emerald-800 text-amber-200 hover:bg-emerald-700 transition"
-                    aria-label="Reset Tasbih Counter"
-                    title="Reset"
+                    aria-label={isArabic ? 'تصفير عداد التسبيح' : 'Reset Tasbih Counter'}
+                    title={isArabic ? 'تصفير العداد' : 'Reset'}
                   >
                     <RotateCcw className="w-4 h-4" />
                   </button>
@@ -711,9 +870,15 @@ export default function App() {
                         : 'bg-emerald-950 border-emerald-900'
                     }`}
                   >
-                    <span className="text-xs font-semibold text-amber-400">{occ.date}</span>
-                    <h4 className="font-bold text-amber-100 mt-1">{occ.name}</h4>
-                    <p className="text-xs text-emerald-100/80 mt-1">{occ.description}</p>
+                    <span className="text-xs font-semibold text-amber-400">
+                      {isArabic ? occ.dateAr : occ.date}
+                    </span>
+                    <h4 className="font-bold text-amber-100 mt-1">
+                      {isArabic ? occ.nameAr : occ.name}
+                    </h4>
+                    <p className="text-xs text-emerald-100/85 mt-1 leading-relaxed">
+                      {isArabic ? occ.descriptionAr : occ.description}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -725,49 +890,78 @@ export default function App() {
         {activeTab === 'prayer' && (
           <div className="space-y-6">
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md`}>
-              <div className="flex justify-between items-center mb-6">
+              <div className="flex flex-wrap justify-between items-center gap-3 mb-6">
                 <div>
                   <h2 className="text-2xl font-bold">{t.prayer.title}</h2>
-                  <p className="text-xs text-gray-400">Location: {cityName} • Madhhab Asr Rule: {madhhab.toUpperCase()}</p>
+                  <p className={`text-xs mt-1 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                    {isArabic
+                      ? `الموقع: ${selectedCityLabel} • المذهب الفقهي لصلاة العصر: ${selectedMadhhabLabel}`
+                      : `Location: ${selectedCityLabel} • Madhhab Asr Rule: ${selectedMadhhabLabel}`}
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="w-3 h-3 rounded-full bg-emerald-500 animate-ping"></span>
-                  <span className="text-xs font-semibold text-emerald-400">GPS Active</span>
+                  <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
+                  <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
+                    {isArabic ? 'المواقيت محدّثة حسب المدينة' : 'City Active'}
+                  </span>
                 </div>
               </div>
 
-              <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-6">
-                {[
-                  { name: 'Fajr', arabic: 'الفجر', time: '05:15 AM' },
-                  { name: 'Sunrise', arabic: 'الشروق', time: '06:42 AM' },
-                  { name: 'Dhuhr', arabic: 'الظهر', time: '12:20 PM' },
-                  { name: 'Asr', arabic: 'العصر', time: '03:15 PM' },
-                  { name: 'Maghrib', arabic: 'المغرب', time: '05:55 PM' },
-                  { name: 'Isha', arabic: 'العشاء', time: '07:18 PM' },
-                ].map((p, idx) => (
-                  <div key={idx} className="p-4 rounded-xl bg-emerald-950/50 border border-emerald-800 text-center">
-                    <p className="text-xs font-semibold text-amber-400">{p.arabic}</p>
-                    <h4 className="font-bold text-lg text-amber-100 mt-1">{p.name}</h4>
-                    <p className="text-sm font-mono mt-2 text-emerald-200">{p.time}</p>
+              <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-2">
+                {DAILY_PRAYER_SCHEDULE.map((p) => (
+                  <div
+                    key={p.key}
+                    className={`p-4 rounded-xl border text-center ${
+                      darkMode
+                        ? 'bg-emerald-950/60 border-emerald-800'
+                        : 'bg-emerald-950 border-emerald-900'
+                    }`}
+                  >
+                    {!isArabic && (
+                      <p className="text-xs font-semibold text-amber-400">
+                        {p.nameAr}
+                      </p>
+                    )}
+                    <h4 className={`font-bold text-lg ${isArabic ? 'text-amber-400' : 'text-amber-100 mt-1'}`}>
+                      {isArabic ? p.nameAr : p.nameEn}
+                    </h4>
+                    <p className="text-sm font-mono mt-2 text-emerald-200 inline-flex items-baseline justify-center gap-1.5">
+                      <span dir="ltr">{p.timeEn.split(' ')[0]}</span>
+                      <span className="text-xs font-sans text-amber-300">
+                        {isArabic ? (p.timeEn.endsWith('AM') ? 'ص' : 'م') : p.timeEn.split(' ')[1]}
+                      </span>
+                    </p>
                   </div>
                 ))}
               </div>
             </div>
 
-            {/* Qibla Compass Simulation */}
+            {/* Qibla Compass (real calculated bearing & distance) */}
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md text-center max-w-md mx-auto`}>
               <h3 className="text-xl font-bold mb-2">{t.prayer.qiblaTitle}</h3>
-              <p className="text-xs text-gray-400 mb-6">Distance to Makkah: ~3,420 km (Bearing 118° SE)</p>
-              
-              <div className="w-56 h-56 mx-auto rounded-full border-4 border-amber-500/50 relative flex items-center justify-center bg-emerald-950/85 shadow-2xl">
-                <div className="absolute top-2 text-xs font-bold text-amber-400">N</div>
-                <div className="absolute bottom-2 text-xs font-bold text-gray-400">S</div>
-                <div className="absolute left-2 text-xs font-bold text-gray-400">W</div>
-                <div className="absolute right-2 text-xs font-bold text-gray-400">E</div>
-                <div className="w-2 h-28 bg-gradient-to-t from-amber-500 to-red-500 rounded-full absolute origin-bottom rotate-45 shadow-lg"></div>
+              <p className={`text-xs mb-6 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                {isArabic
+                  ? `المسافة إلى مكة المكرمة: ~${qiblaInfo.distanceKm.toLocaleString('en-US')} كم (الزاوية ${qiblaInfo.bearingDegrees}° ${qiblaInfo.cardinalAr})`
+                  : `Distance to Makkah: ~${qiblaInfo.distanceKm.toLocaleString('en-US')} km (Bearing ${qiblaInfo.bearingDegrees}° ${qiblaInfo.cardinalEn})`}
+              </p>
+
+              <div className="w-56 h-56 mx-auto rounded-full border-4 border-amber-500/60 relative flex items-center justify-center bg-emerald-950 shadow-2xl" dir="ltr">
+                <div className="absolute top-2 text-xs font-bold text-amber-400">{isArabic ? 'ش' : 'N'}</div>
+                <div className="absolute bottom-2 text-xs font-bold text-emerald-200/70">{isArabic ? 'ج' : 'S'}</div>
+                <div className="absolute left-2 text-xs font-bold text-emerald-200/70">{isArabic ? 'غ' : 'W'}</div>
+                <div className="absolute right-2 text-xs font-bold text-emerald-200/70">{isArabic ? 'شق' : 'E'}</div>
+                <div
+                  className="w-2 h-24 bg-gradient-to-t from-amber-500 to-red-500 rounded-full absolute bottom-1/2 origin-bottom shadow-lg transition-transform duration-500"
+                  style={{ transform: `rotate(${qiblaInfo.bearingDegrees}deg)` }}
+                  aria-label={isArabic ? `اتجاه القبلة ${qiblaInfo.bearingDegrees} درجة` : `Qibla bearing ${qiblaInfo.bearingDegrees} degrees`}
+                ></div>
                 <div className="w-4 h-4 rounded-full bg-amber-400 z-10 shadow"></div>
               </div>
-              <p className="text-xs text-emerald-300 mt-4">Device sensors calibrated successfully for {cityName}.</p>
+              <p className="text-xs text-emerald-600 dark:text-emerald-300 mt-4">
+                {isArabic
+                  ? `تم حساب اتجاه القبلة بدقة لمدينة ${selectedCityLabel}.`
+                  : `Qibla direction calculated accurately for ${selectedCityLabel}.`}
+              </p>
             </div>
 
             <SyncedSectionNotes
@@ -787,36 +981,54 @@ export default function App() {
         {activeTab === 'quran' && (
           <div className="space-y-6">
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md`}>
-              <div className="flex justify-between items-center mb-4">
+              <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
                 <div>
                   <h2 className="text-2xl font-bold">{t.quran.title}</h2>
-                  <p className="text-xs text-gray-400">114 Surahs • 30 Juz • 604 Madani Mushaf Pages</p>
+                  <p className={`text-xs mt-1 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                    {isArabic
+                      ? '114 سورة • 30 جزءاً • 604 صفحات من المصحف المدني'
+                      : '114 Surahs • 30 Juz • 604 Madani Mushaf Pages'}
+                  </p>
                 </div>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-amber-400">Completed Pages: {khatmaPages.length} / 604</span>
+                  <span className="text-xs font-bold text-amber-500">
+                    {t.quran.completedPages}: {khatmaPages.length} / 604
+                  </span>
                 </div>
               </div>
 
               {/* Surah List */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
                 {SURAHS.map((surah) => {
+                  const isDone = khatmaPages.includes(surah.number);
                   return (
-                    <div
+                    <button
+                      type="button"
                       key={surah.number}
                       onClick={() => setSelectedSurah(surah)}
-                      className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800 hover:border-amber-500 cursor-pointer transition flex items-center justify-between"
+                      className={`p-4 rounded-xl border cursor-pointer transition flex items-center justify-between text-start ${
+                        darkMode
+                          ? 'bg-emerald-950/55 border-emerald-800 hover:border-amber-500'
+                          : 'bg-emerald-950 border-emerald-900 hover:border-amber-400'
+                      } ${isDone ? 'ring-1 ring-amber-400/70' : ''}`}
                     >
                       <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center border border-amber-500/30 text-sm">
+                        <div className="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center border border-amber-500/30 text-sm shrink-0">
                           {surah.number}
                         </div>
                         <div>
-                          <h4 className="font-bold text-amber-100">{surah.name}</h4>
-                          <p className="text-xs text-gray-400">{surah.revelation} • {surah.ayat} Ayats</p>
+                          <h4 className="font-bold text-amber-100">
+                            {isArabic ? `سورة ${surah.arabic}` : surah.name}
+                          </h4>
+                          <p className="text-xs text-emerald-200/80">
+                            {isArabic
+                              ? `${surah.revelationAr} • ${surah.ayat} آية`
+                              : `${surah.revelation} • ${surah.ayat} Ayats`}
+                          </p>
                         </div>
                       </div>
                       <span className="text-lg font-arabic text-amber-300">{surah.arabic}</span>
-                    </div>
+                    </button>
                   );
                 })}
               </div>
@@ -824,30 +1036,55 @@ export default function App() {
 
             {/* Surah Detail Modal / Reader */}
             {selectedSurah && (
-              <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-                <div className={`max-w-2xl w-full p-6 rounded-3xl ${darkMode ? 'bg-emerald-950 border border-emerald-800' : 'bg-white'} shadow-2xl space-y-4`}>
-                  <div className="flex justify-between items-center border-b pb-3 border-emerald-500/20">
+              <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
+                <div className={`max-w-2xl w-full p-6 rounded-3xl ${darkMode ? 'bg-emerald-950 border border-emerald-800 text-amber-50' : 'bg-white text-emerald-950'} shadow-2xl space-y-4`}>
+                  <div className="flex justify-between items-center border-b pb-3 border-emerald-500/20 gap-3">
                     <div>
-                      <h3 className="text-xl font-bold text-amber-400">{selectedSurah.name} ({selectedSurah.arabic})</h3>
-                      <p className="text-xs text-gray-400">{selectedSurah.revelation} Revelation • {selectedSurah.ayat} Verses</p>
+                      <h3 className="text-xl font-bold text-amber-500">
+                        {isArabic
+                          ? `سورة ${selectedSurah.arabic}`
+                          : `${selectedSurah.name} (${selectedSurah.arabic})`}
+                      </h3>
+                      <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                        {isArabic
+                          ? `سورة ${selectedSurah.revelationAr} • ${selectedSurah.ayat} آية`
+                          : `${selectedSurah.revelation} Revelation • ${selectedSurah.ayat} Verses`}
+                      </p>
                     </div>
                     <button
+                      type="button"
                       onClick={() => setSelectedSurah(null)}
-                      className="px-3 py-1 rounded-lg bg-red-500/20 text-red-400 text-xs font-bold"
+                      className="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-500 dark:text-red-400 text-xs font-bold hover:bg-red-500/25 transition"
                     >
-                      Close
+                      {t.quran.close}
                     </button>
                   </div>
-                  <div className="p-4 bg-emerald-900/30 rounded-xl text-center space-y-3">
-                    <p className="text-2xl font-arabic text-amber-200 leading-loose">
+                  <div className={`p-5 rounded-xl text-center space-y-3 ${darkMode ? 'bg-emerald-900/40' : 'bg-emerald-950 text-amber-50'}`}>
+                    <p className="text-2xl font-arabic text-amber-300 leading-loose">
                       بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
                     </p>
-                    <p className="text-sm text-gray-300">
-                      [Verified Uthmani Script Reader for Surah {selectedSurah.name}. Audio recitation available via reciter Hafs 'an Asim.]
+                    <p className="text-sm text-emerald-100/90 leading-relaxed">
+                      {isArabic
+                        ? `يمكنك قراءة سورة ${selectedSurah.arabic} كاملة بالرسم العثماني والاستماع إلى التلاوة الصوتية برواية حفص عن عاصم عبر المصحف الرقمي.`
+                        : `Read Surah ${selectedSurah.name} in verified Uthmani script and listen to audio recitation (Hafs 'an Asim) on Quran.com.`}
                     </p>
+                    <a
+                      href={buildQuranComUrl(selectedSurah.number, isArabic)}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 hover:bg-amber-500/30 text-xs font-bold transition"
+                    >
+                      <ExternalLink className="w-3.5 h-3.5" />
+                      <span>
+                        {isArabic
+                          ? `افتح سورة ${selectedSurah.arabic} للقراءة والاستماع`
+                          : `Read & Listen to Surah ${selectedSurah.name} on Quran.com`}
+                      </span>
+                    </a>
                   </div>
                   <div className="flex justify-end gap-2">
                     <button
+                      type="button"
                       onClick={() => {
                         if (!khatmaPages.includes(selectedSurah.number)) {
                           setKhatmaPages([...khatmaPages, selectedSurah.number]);
@@ -856,7 +1093,7 @@ export default function App() {
                       }}
                       className="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition"
                     >
-                      Mark Surah/Pages Completed in Khatma
+                      {t.quran.markCompleted}
                     </button>
                   </div>
                 </div>
@@ -884,29 +1121,57 @@ export default function App() {
               <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md text-center flex flex-col justify-between`}>
                 <div>
                   <h2 className="text-xl font-bold mb-2">{t.adhkar.title}</h2>
-                  <p className="text-xs text-gray-400 mb-6">{selectedDhikr}</p>
-                  
+                  <p className={`text-xs mb-6 ${darkMode ? 'text-emerald-200/80' : 'text-emerald-800/80'}`}>
+                    {activeDhikrLabel}
+                  </p>
+
                   <div className="my-6">
-                    <span className="text-7xl font-mono font-extrabold text-amber-400">{tasbihCount}</span>
-                    <p className="text-xs text-emerald-300 mt-2">Target: {tasbihTarget} repetitions</p>
+                    <span className="text-7xl font-mono font-extrabold text-amber-500">{tasbihCount}</span>
+                    <p className="text-xs text-emerald-600 dark:text-emerald-300 mt-2">
+                      {isArabic
+                        ? `الهدف: ${tasbihTarget} تسبيحة`
+                        : `Target: ${tasbihTarget} repetitions`}
+                    </p>
                   </div>
                 </div>
 
                 <div className="space-y-3">
-                  <button
-                    onClick={incrementTasbih}
-                    className="w-full py-4 rounded-2xl bg-amber-500 text-emerald-950 font-bold text-lg hover:bg-amber-400 transition shadow-lg active:scale-95"
-                  >
-                    {t.adhkar.tapToCount}
-                  </button>
                   <div className="flex gap-2">
-                    {['SubhanAllah (سبحان الله)', 'Alhamdulillah (الحمد لله)', 'Allahu Akbar (الله أكبر)'].map((d) => (
+                    <button
+                      type="button"
+                      onClick={incrementTasbih}
+                      className="flex-1 py-4 rounded-2xl bg-amber-500 text-emerald-950 font-bold text-lg hover:bg-amber-400 transition shadow-lg active:scale-95"
+                    >
+                      {t.adhkar.tapToCount}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setTasbihCount(0)}
+                      aria-label={isArabic ? 'تصفير عداد التسبيح' : 'Reset Tasbih Counter'}
+                      title={isArabic ? 'تصفير العداد' : 'Reset'}
+                      className="px-4 rounded-2xl bg-emerald-900 text-amber-200 hover:bg-emerald-800 transition border border-emerald-700"
+                    >
+                      <RotateCcw className="w-5 h-5" />
+                    </button>
+                  </div>
+                  <div className="flex gap-2">
+                    {DHIKR_OPTIONS.map((d) => (
                       <button
-                        key={d}
-                        onClick={() => { setSelectedDhikr(d); setTasbihCount(0); }}
-                        className={`flex-1 py-2 rounded-xl text-xs font-medium border ${selectedDhikr === d ? 'bg-emerald-800 text-amber-300 border-amber-500' : 'bg-emerald-950/50 text-gray-300 border-emerald-800'}`}
+                        type="button"
+                        key={d.id}
+                        onClick={() => {
+                          setSelectedDhikrId(d.id);
+                          setTasbihCount(0);
+                        }}
+                        className={`flex-1 py-2 px-1 rounded-xl text-xs font-semibold border transition ${
+                          selectedDhikrId === d.id
+                            ? 'bg-emerald-900 text-amber-300 border-amber-500'
+                            : darkMode
+                            ? 'bg-emerald-950/60 text-emerald-100 border-emerald-800 hover:border-amber-500/40'
+                            : 'bg-emerald-50 text-emerald-900 border-emerald-200 hover:border-amber-500'
+                        }`}
                       >
-                        {d.split(' ')[0]}
+                        {isArabic ? d.shortAr : d.shortEn}
                       </button>
                     ))}
                   </div>
@@ -919,15 +1184,28 @@ export default function App() {
                   <Heart className="w-5 h-5 text-amber-500" />
                   <span>{t.adhkar.dailyAdhkar}</span>
                 </h3>
-                <div className="space-y-3 max-h-96 overflow-y-auto pr-1">
+                <div className="space-y-3 max-h-96 overflow-y-auto pe-1">
                   {SAMPLE_ADHKAR.map((adh) => (
-                    <div key={adh.id} className="p-4 rounded-xl bg-emerald-950/40 border border-emerald-800">
-                      <div className="flex justify-between items-center mb-1">
-                        <span className="text-xs font-semibold text-amber-400">{adh.titleEn}</span>
-                        <span className="text-xs text-gray-400">{adh.source}</span>
+                    <div
+                      key={adh.id}
+                      className={`p-4 rounded-xl border ${
+                        darkMode
+                          ? 'bg-emerald-950/55 border-emerald-800'
+                          : 'bg-emerald-950 border-emerald-900'
+                      }`}
+                    >
+                      <div className="flex justify-between items-center gap-2 mb-1 flex-wrap">
+                        <span className="text-xs font-bold text-amber-400">
+                          {isArabic ? adh.titleAr : adh.titleEn}
+                        </span>
+                        <span className="text-xs text-emerald-200/80">
+                          {isArabic ? `${adh.sourceAr} • التكرار: ${adh.count}` : adh.source}
+                        </span>
                       </div>
-                      <p className="text-base font-arabic text-amber-100 my-2">{adh.arabic}</p>
-                      <p className="text-xs text-gray-300">{adh.translation}</p>
+                      <p className="text-base font-arabic text-amber-100 my-2 leading-loose">{adh.arabic}</p>
+                      <p className="text-xs text-emerald-100/85 leading-relaxed">
+                        {isArabic ? adh.benefitAr : adh.translation}
+                      </p>
                     </div>
                   ))}
                 </div>
@@ -963,7 +1241,7 @@ export default function App() {
 
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md`}>
               <h2 className="text-2xl font-bold mb-4">{t.fasting.title}</h2>
-              
+
               <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
                 {/* Fasting Card */}
                 <div className={`p-5 rounded-xl border space-y-3 ${darkMode ? 'bg-emerald-950/60 border-emerald-800' : 'bg-emerald-950 border-emerald-900'}`}>
@@ -971,11 +1249,15 @@ export default function App() {
                     <Flame className="w-4 h-4" />
                     <span>{t.fasting.recommendedTitle}</span>
                   </h3>
-                  <ul className="text-xs space-y-2 text-emerald-100/90">
-                    <li className="flex justify-between"><span>Mondays and Thursdays</span> <span className="text-amber-300 font-bold">Sunnah</span></li>
-                    <li className="flex justify-between"><span>White Days (13th, 14th, 15th Hijri)</span> <span className="text-amber-300 font-bold">Recommended</span></li>
-                    <li className="flex justify-between"><span>Six Days of Shawwal</span> <span className="text-amber-300 font-bold">Post-Ramadan</span></li>
-                    <li className="flex justify-between"><span>Day of Arafah & Ashura</span> <span className="text-amber-300 font-bold">High Reward</span></li>
+                  <ul className="text-xs space-y-2.5 text-emerald-100/95">
+                    {RECOMMENDED_FASTING_DAYS.map((day) => (
+                      <li key={day.labelEn} className="flex justify-between items-center gap-2">
+                        <span>{isArabic ? day.labelAr : day.labelEn}</span>
+                        <span className="text-amber-300 font-bold shrink-0">
+                          {isArabic ? day.tagAr : day.tagEn}
+                        </span>
+                      </li>
+                    ))}
                   </ul>
                 </div>
 
@@ -986,20 +1268,17 @@ export default function App() {
                     <span>{t.fasting.habitsTitle}</span>
                   </h3>
                   <div className="space-y-2">
-                    {[
-                      { key: 'prayers', label: '5 Daily Prayers on Time' },
-                      { key: 'quran', label: 'Daily Quran Reading (1 Page+)' },
-                      { key: 'adhkar', label: 'Morning & Evening Adhkar' },
-                      { key: 'charity', label: 'Daily Sadaqah / Good Deed' },
-                    ].map(h => (
-                      <label key={h.key} className="flex items-center gap-3 p-2 rounded-lg bg-emerald-900/30 cursor-pointer">
+                    {DAILY_HABIT_ITEMS.map(h => (
+                      <label key={h.key} className="flex items-center gap-3 p-2.5 rounded-lg bg-emerald-900/40 cursor-pointer">
                         <input
                           type="checkbox"
                           checked={!!habits[h.key]}
                           onChange={(e) => setHabits({ ...habits, [h.key]: e.target.checked })}
                           className="w-4 h-4 accent-amber-500 rounded"
                         />
-                        <span className={`text-xs ${habits[h.key] ? 'line-through text-gray-400' : 'text-amber-100 font-medium'}`}>{h.label}</span>
+                        <span className={`text-xs ${habits[h.key] ? 'line-through text-emerald-200/50' : 'text-amber-100 font-medium'}`}>
+                          {isArabic ? h.labelAr : h.labelEn}
+                        </span>
                       </label>
                     ))}
                   </div>
@@ -1019,50 +1298,84 @@ export default function App() {
                   <Calculator className="w-5 h-5 text-amber-500" />
                   <h3 className="text-xl font-bold">{t.finance.zakatTitle}</h3>
                 </div>
-                <p className="text-xs text-gray-400">Calculates 2.5% Zakat on qualifying wealth exceeding Nisab threshold according to {madhhab.toUpperCase()} school.</p>
-                
+                <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                  {isArabic
+                    ? `تحسب زكاة المال بنسبة 2.5% عند بلوغ النصاب (حوالي 85 غرام ذهب) وفق: ${selectedMadhhabLabel}.`
+                    : `Calculates 2.5% Zakat on qualifying wealth exceeding Nisab threshold according to ${selectedMadhhabLabel}.`}
+                </p>
+
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs font-semibold text-gray-300">Cash & Bank Balances ($)</label>
+                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
+                      {isArabic ? 'النقد والأرصدة البنكية ($)' : 'Cash & Bank Balances ($)'}
+                    </label>
                     <input
                       type="number"
                       value={zakatCash}
                       onChange={(e) => setZakatCash(e.target.value)}
-                      placeholder="e.g. 10000"
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      placeholder={isArabic ? 'مثال: 10000' : 'e.g. 10000'}
+                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-300">Gold Holdings (grams)</label>
+                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
+                      {isArabic ? 'الذهب المدّخر (بالغرام)' : 'Gold Holdings (grams)'}
+                    </label>
                     <input
                       type="number"
                       value={zakatGold}
                       onChange={(e) => setZakatGold(e.target.value)}
-                      placeholder="e.g. 50"
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      placeholder={isArabic ? 'مثال: 50' : 'e.g. 50'}
+                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <div>
-                    <label className="text-xs font-semibold text-gray-300">Business Assets & Inventory ($)</label>
+                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
+                      {isArabic ? 'الفضة المدّخرة (بالغرام)' : 'Silver Holdings (grams)'}
+                    </label>
+                    <input
+                      type="number"
+                      value={zakatSilver}
+                      onChange={(e) => setZakatSilver(e.target.value)}
+                      placeholder={isArabic ? 'مثال: 200' : 'e.g. 200'}
+                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
+                    />
+                  </div>
+                  <div>
+                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
+                      {isArabic ? 'عروض التجارة والأصول ($)' : 'Business Assets & Inventory ($)'}
+                    </label>
                     <input
                       type="number"
                       value={zakatBusiness}
                       onChange={(e) => setZakatBusiness(e.target.value)}
-                      placeholder="e.g. 5000"
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      placeholder={isArabic ? 'مثال: 5000' : 'e.g. 5000'}
+                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
                     />
                   </div>
                   <button
+                    type="button"
                     onClick={calculateZakat}
                     className="w-full py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
                   >
-                    Calculate Zakat Due
+                    {t.finance.calculateZakat}
                   </button>
 
                   {zakatResult !== null && (
-                    <div className="p-4 rounded-xl bg-emerald-950/80 border border-amber-500/50 text-center mt-3">
-                      <p className="text-xs text-gray-300">Total Zakat Due (2.5%):</p>
-                      <p className="text-2xl font-mono font-bold text-amber-400 mt-1">${zakatResult.toFixed(2)}</p>
+                    <div className="p-4 rounded-xl bg-emerald-950 border border-amber-500/50 text-center mt-3">
+                      <p className="text-xs text-emerald-100">
+                        {isArabic ? 'إجمالي الزكاة المستحقة (2.5%):' : 'Total Zakat Due (2.5%):'}
+                      </p>
+                      <p className="text-2xl font-mono font-bold text-amber-400 mt-1" dir="ltr">
+                        ${zakatResult.toFixed(2)}
+                      </p>
+                      {zakatResult === 0 && (
+                        <p className="text-[11px] text-emerald-200/80 mt-1">
+                          {isArabic
+                            ? 'المبلغ لم يبلغ النصاب الشرعي بعد (حوالي 5500$).'
+                            : 'Total wealth is below the approximate Nisab threshold ($5,500).'}
+                        </p>
+                      )}
                     </div>
                   )}
                 </div>
@@ -1074,43 +1387,60 @@ export default function App() {
                   <ShieldCheck className="w-5 h-5 text-amber-500" />
                   <h3 className="text-xl font-bold">{t.finance.inheritanceTitle}</h3>
                 </div>
-                <p className="text-xs text-gray-400">Calculates fixed shares and residuary according to {madhhab.toUpperCase()} jurisprudence.</p>
+                <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                  {isArabic
+                    ? `تقدير مبدئي لأنصبة الورثة وفق: ${selectedMadhhabLabel}. يُنصح بمراجعة مختص في الفرائض للحالات الدقيقة.`
+                    : `Calculates illustrative fixed shares and residuary according to ${selectedMadhhabLabel}. Consult a scholar for complex estates.`}
+                </p>
 
                 <div className="space-y-3">
                   <div>
-                    <label className="text-xs font-semibold text-gray-300">Total Net Estate Value ($)</label>
+                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
+                      {isArabic ? 'صافي قيمة التركة ($)' : 'Total Net Estate Value ($)'}
+                    </label>
                     <input
                       type="number"
                       value={estateValue}
                       onChange={(e) => setEstateValue(e.target.value)}
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950/80 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
                     />
                   </div>
-                  <div className="flex gap-4">
-                    <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                  <div className="flex flex-wrap gap-4">
+                    <label className={`flex items-center gap-2 text-xs cursor-pointer ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
                       <input type="checkbox" checked={hasSpouse} onChange={(e) => setHasSpouse(e.target.checked)} className="accent-amber-500" />
-                      Has Surviving Spouse
+                      {isArabic ? 'يوجد زوج/زوجة' : 'Has Surviving Spouse'}
                     </label>
-                    <label className="flex items-center gap-2 text-xs text-gray-300 cursor-pointer">
+                    <label className={`flex items-center gap-2 text-xs cursor-pointer ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
                       <input type="checkbox" checked={hasSons} onChange={(e) => setHasSons(e.target.checked)} className="accent-amber-500" />
-                      Has Sons
+                      {isArabic ? 'يوجد أبناء ذكور' : 'Has Sons'}
+                    </label>
+                    <label className={`flex items-center gap-2 text-xs cursor-pointer ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
+                      <input type="checkbox" checked={hasDaughters} onChange={(e) => setHasDaughters(e.target.checked)} className="accent-amber-500" />
+                      {isArabic ? 'يوجد بنات' : 'Has Daughters'}
                     </label>
                   </div>
                   <button
+                    type="button"
                     onClick={calculateInheritance}
                     className="w-full py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
                   >
-                    Calculate Inheritance Shares
+                    {t.finance.calculateInheritance}
                   </button>
 
                   {inheritanceResult && (
-                    <div className="p-4 rounded-xl bg-emerald-950/80 border border-amber-500/50 space-y-2 mt-3 text-xs">
+                    <div className="p-4 rounded-xl bg-emerald-950 border border-amber-500/50 space-y-2 mt-3 text-xs text-emerald-100">
                       <p className="font-bold text-amber-400">{inheritanceResult.methodology}</p>
                       <div className="flex justify-between border-t border-emerald-800 pt-1">
-                        <span>Spouse Share:</span> <span className="font-mono font-bold">${inheritanceResult.spouseShare.toFixed(2)}</span>
+                        <span>{isArabic ? 'نصيب الزوج/الزوجة:' : 'Spouse Share:'}</span>
+                        <span className="font-mono font-bold" dir="ltr">${inheritanceResult.spouseShare.toFixed(2)}</span>
                       </div>
                       <div className="flex justify-between border-t border-emerald-800 pt-1">
-                        <span>Sons Share:</span> <span className="font-mono font-bold">${inheritanceResult.sonsShare.toFixed(2)}</span>
+                        <span>{isArabic ? 'نصيب الأبناء الذكور:' : 'Sons Share:'}</span>
+                        <span className="font-mono font-bold" dir="ltr">${inheritanceResult.sonsShare.toFixed(2)}</span>
+                      </div>
+                      <div className="flex justify-between border-t border-emerald-800 pt-1">
+                        <span>{isArabic ? 'نصيب البنات:' : 'Daughters Share:'}</span>
+                        <span className="font-mono font-bold" dir="ltr">${inheritanceResult.daughtersShare.toFixed(2)}</span>
                       </div>
                     </div>
                   )}
@@ -1139,17 +1469,36 @@ export default function App() {
                 <BookMarked className="w-5 h-5 text-amber-500" />
                 <span>{t.knowledge.title}</span>
               </h2>
-              <p className="text-xs text-gray-400">Authentic collections including Sahih al-Bukhari, Sahih Muslim, and Sunan al-Tirmidhi with grades.</p>
+              <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                {isArabic
+                  ? 'مختارات من المصادر المعتمدة: صحيح البخاري، صحيح مسلم، وسنن الترمذي مع بيان درجة الحديث.'
+                  : 'Authentic collections including Sahih al-Bukhari, Sahih Muslim, and Sunan al-Tirmidhi with grades.'}
+              </p>
 
               <div className="space-y-4 mt-4">
                 {SAMPLE_HADITHS.map(h => (
-                  <div key={h.id} className="p-5 rounded-2xl bg-emerald-950/40 border border-emerald-800 space-y-2">
-                    <div className="flex justify-between items-center">
-                      <span className="text-xs font-bold text-amber-400">{h.collection} (No. {h.number})</span>
-                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">{h.grade}</span>
+                  <div
+                    key={h.id}
+                    className={`p-5 rounded-2xl border space-y-2 ${
+                      darkMode
+                        ? 'bg-emerald-950/55 border-emerald-800'
+                        : 'bg-emerald-950 border-emerald-900'
+                    }`}
+                  >
+                    <div className="flex justify-between items-center gap-2 flex-wrap">
+                      <span className="text-xs font-bold text-amber-400">
+                        {isArabic
+                          ? `${h.collectionAr} (رقم ${h.number})`
+                          : `${h.collection} (No. ${h.number})`}
+                      </span>
+                      <span className="text-xs px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300 border border-emerald-500/30">
+                        {isArabic ? h.gradeAr : h.grade}
+                      </span>
                     </div>
-                    <p className="text-xl font-arabic text-amber-100 leading-relaxed">{h.arabic}</p>
-                    <p className="text-sm text-gray-300">{h.translation}</p>
+                    <p className="text-xl font-arabic text-amber-100 leading-loose">{h.arabic}</p>
+                    <p className="text-sm text-emerald-100/85 leading-relaxed">
+                      {isArabic ? h.explanationAr : h.translation}
+                    </p>
                   </div>
                 ))}
               </div>
@@ -1171,7 +1520,7 @@ export default function App() {
         {/* ================= NEAREST MOSQUE TAB ================= */}
         {activeTab === 'mosques' && (
           <NearestMosqueTab
-            cityName={selectedCity.name}
+            cityName={selectedCityLabel}
             cityCoords={{ lat: selectedCity.lat, lng: selectedCity.lng }}
             mapsLang={langMeta.mapsLang}
             darkMode={darkMode}
@@ -1199,12 +1548,20 @@ export default function App() {
           <div className="space-y-6 max-w-4xl mx-auto">
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-xl flex flex-col h-[600px]`}>
               <div className="flex items-center gap-3 border-b pb-4 border-emerald-500/20">
-                <div className="w-10 h-10 rounded-xl bg-amber-500 flex items-center justify-center text-emerald-950 font-bold">
-                  AI
-                </div>
+                <img
+                  src="/icons/icon-192.png"
+                  alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
+                  className="w-10 h-10 rounded-xl border border-amber-400/50 shrink-0"
+                />
                 <div>
-                  <h3 className="text-xl font-bold text-amber-100">MUSLIM AI Assistant</h3>
-                  <p className="text-xs text-gray-400">Trained on authentic sources respecting your selected Madhhab ({madhhab.toUpperCase()})</p>
+                  <h3 className="text-xl font-bold">
+                    {isArabic ? 'مساعد مسلم الذكي' : 'MUSLIM AI Assistant'}
+                  </h3>
+                  <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
+                    {isArabic
+                      ? `يستند إلى المصادر الموثوقة مع احترام مذهبك المختار (${selectedMadhhabLabel})`
+                      : `Guided by authentic sources respecting your selected Madhhab (${selectedMadhhabLabel})`}
+                  </p>
                 </div>
               </div>
 
@@ -1212,7 +1569,7 @@ export default function App() {
               <div className="flex-1 overflow-y-auto space-y-4 p-4 my-2">
                 {aiMessages.map((msg, idx) => (
                   <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-lg p-4 rounded-2xl text-sm ${msg.role === 'user' ? 'bg-amber-500 text-emerald-950 font-medium' : 'bg-emerald-950 border border-emerald-800 text-amber-100'}`}>
+                    <div className={`max-w-lg p-4 rounded-2xl text-sm leading-relaxed ${msg.role === 'user' ? 'bg-amber-500 text-emerald-950 font-medium' : 'bg-emerald-950 border border-emerald-800 text-amber-100'}`}>
                       {msg.text}
                     </div>
                   </div>
@@ -1220,7 +1577,7 @@ export default function App() {
                 {aiLoading && (
                   <div className="flex justify-start">
                     <div className="p-4 rounded-2xl bg-emerald-950 border border-emerald-800 text-amber-300 text-xs animate-pulse">
-                      MUSLIM AI is consulting verified sources...
+                      {t.ai.thinking}
                     </div>
                   </div>
                 )}
@@ -1233,12 +1590,12 @@ export default function App() {
                   value={aiPrompt}
                   onChange={(e) => setAiPrompt(e.target.value)}
                   placeholder={t.ai.placeholder}
-                  className="flex-1 px-4 py-3 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                  className="flex-1 px-4 py-3 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/45 text-sm focus:outline-none focus:border-amber-500"
                 />
                 <button
                   type="submit"
                   disabled={aiLoading}
-                  className="px-6 py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold hover:bg-amber-400 transition flex items-center gap-2"
+                  className="px-6 py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold hover:bg-amber-400 transition flex items-center gap-2 shrink-0"
                 >
                   <Send className="w-4 h-4" />
                   <span>{t.ai.send}</span>
@@ -1256,16 +1613,40 @@ export default function App() {
 
               {/* About & Sadaqah Jariyah Card */}
               <div className="p-5 rounded-2xl bg-emerald-950 border border-amber-500/40 space-y-3 text-sm">
-                <div className="flex justify-between items-center">
-                  <span className="font-bold text-amber-400 text-lg">MUSLIM OS</span>
-                  <span className="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30">v2.5.0 Pro (30 Dec 2026)</span>
+                <div className="flex flex-wrap justify-between items-center gap-3">
+                  <div className="flex items-center gap-3">
+                    <img
+                      src="/icons/icon-192.png"
+                      alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
+                      className="w-10 h-10 rounded-xl border border-amber-400/50 shrink-0"
+                    />
+                    <div className="flex items-center gap-2 flex-wrap">
+                      <span className="font-bold text-amber-400 text-lg">
+                        {isArabic ? 'نظام المسلم' : 'MUSLIM OS'}
+                      </span>
+                      <span className="text-amber-200/90 text-xs font-bold px-2 py-0.5 rounded bg-emerald-900 border border-emerald-700" dir={isArabic ? 'ltr' : 'rtl'}>
+                        {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
+                      </span>
+                    </div>
+                  </div>
+                  <span className="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30" dir="ltr">
+                    {isArabic ? 'v2.5.0 Pro (30 ديسمبر 2026)' : 'v2.5.0 Pro (30 Dec 2026)'}
+                  </span>
                 </div>
                 <p className="text-gray-200 leading-relaxed text-xs">
                   {t.settings.aboutBody}
                 </p>
                 <div className="pt-2 border-t border-emerald-800 flex flex-col gap-1 text-xs text-amber-300">
-                  <span><strong>Developer / المطور:</strong> Elayba Nizar – Tunisia</span>
-                  <span><strong>License / الترخيص:</strong> Open Source / مجاني لوجه الله (Sadaqah Jariyah)</span>
+                  <span>
+                    <strong>{isArabic ? 'المطور:' : 'Developer:'}</strong>{' '}
+                    {isArabic ? 'العيبة نزار – تونس' : 'Elayba Nizar – Tunisia'}
+                  </span>
+                  <span>
+                    <strong>{isArabic ? 'الترخيص:' : 'License:'}</strong>{' '}
+                    {isArabic
+                      ? 'مفتوح المصدر • صدقة جارية مجانية لوجه الله'
+                      : 'Open Source / Free Sadaqah Jariyah'}
+                  </span>
                 </div>
                 <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-100 leading-relaxed flex items-start gap-2">
                   <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
@@ -1316,9 +1697,14 @@ export default function App() {
                     className="w-full mt-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
                   >
                     {MADHHABS.map(m => (
-                      <option key={m.id} value={m.id}>{m.nameEn} ({m.nameAr})</option>
+                      <option key={m.id} value={m.id}>
+                        {isArabic ? m.nameAr : `${m.nameEn} (${m.nameAr})`}
+                      </option>
                     ))}
                   </select>
+                  <p className={`text-xs mt-1 ${darkMode ? 'text-emerald-200/70' : 'text-emerald-800/75'}`}>
+                    {isArabic ? selectedMadhhab.descriptionAr : selectedMadhhab.description}
+                  </p>
                 </div>
 
                 <div>
@@ -1329,7 +1715,9 @@ export default function App() {
                     className="w-full mt-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
                   >
                     {CITIES.map(c => (
-                      <option key={c.name} value={c.name}>{c.name}</option>
+                      <option key={c.name} value={c.name}>
+                        {isArabic ? c.nameAr : c.name}
+                      </option>
                     ))}
                   </select>
                 </div>
@@ -1342,13 +1730,14 @@ export default function App() {
                     <input
                       id="api-base-url"
                       type="text"
+                      dir="ltr"
                       value={apiBaseUrlInput}
                       onChange={(e) => {
                         setApiBaseUrlInput(e.target.value);
                         if (apiBaseUrlStatus.type !== 'idle') setApiBaseUrlStatus({ type: 'idle', text: '' });
                       }}
                       placeholder="https://your-muslim-os-server.example.com"
-                      className="flex-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
+                      className="flex-1 px-4 py-2.5 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
                     />
                     <button
                       type="submit"
@@ -1374,6 +1763,7 @@ export default function App() {
                 </form>
 
                 <button
+                  type="button"
                   onClick={() => {
                     localStorage.clear();
                     window.location.reload();

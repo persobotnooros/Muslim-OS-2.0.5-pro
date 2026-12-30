@@ -109,14 +109,31 @@ app.get('/api/detect-language', async (req, res) => {
 // API Route for Muslim AI Assistant
 app.post('/api/muslim-ai', async (req, res) => {
   try {
-    const { prompt, madhhab, context } = req.body;
+    const { prompt, madhhab, context, lang } = req.body;
     if (!prompt) {
       return res.status(400).json({ error: 'Prompt is required' });
     }
 
-    const systemInstruction = `You are MUSLIM AI, the built-in intelligent assistant in MUSLIM OS (created by Elayba Nizar – Tunisia).
+    const langNames: Record<string, string> = {
+      ar: 'Arabic (العربية)',
+      en: 'English',
+      fr: 'French',
+      tr: 'Turkish',
+      id: 'Indonesian',
+      ur: 'Urdu',
+      ru: 'Russian',
+      zh: 'Simplified Chinese',
+      es: 'Spanish',
+      pt: 'Portuguese',
+      ja: 'Japanese',
+      ko: 'Korean',
+    };
+    const responseLanguage = (typeof lang === 'string' && langNames[lang]) || 'the same language as the user prompt';
+
+    const systemInstruction = `You are MUSLIM AI, the built-in intelligent assistant in MUSLIM OS (نظام المسلم), created by Elayba Nizar – Tunisia.
     The user's selected jurisprudential school (Madhhab) is: ${madhhab || 'General / No specific madhhab'}.
     Additional context: ${context || 'General Islamic inquiry'}.
+    Response language: Always reply clearly and naturally in ${responseLanguage}.
     
     Guidelines:
     - Know and respect the user's selected madhhab (${madhhab}).
