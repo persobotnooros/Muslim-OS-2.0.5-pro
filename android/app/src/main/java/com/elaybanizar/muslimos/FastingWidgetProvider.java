@@ -38,7 +38,7 @@ public class FastingWidgetProvider extends AppWidgetProvider {
         int dayOfWeek = hijri.get(Calendar.DAY_OF_WEEK);
 
         String hijriMain = hDay + " " + HIJRI_MONTHS_AR[hMonthIndex] + " " + hYear + " هـ";
-        SimpleDateFormat gregFormat = new SimpleDateFormat("EEEE، d MMMM yyyy م", new Locale("ar"));
+        SimpleDateFormat gregFormat = new SimpleDateFormat("EEEE، d MMMM yyyy م", Locale.forLanguageTag("ar"));
         String gregSub = gregFormat.format(new Date());
 
         String badgeText = "صيام التطوع";

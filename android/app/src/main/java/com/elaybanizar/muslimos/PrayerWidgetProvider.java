@@ -36,7 +36,7 @@ public class PrayerWidgetProvider extends AppWidgetProvider {
         int hMonthIndex = Math.max(0, Math.min(11, hijri.get(Calendar.MONTH)));
         int hYear = hijri.get(Calendar.YEAR);
 
-        SimpleDateFormat gregFormat = new SimpleDateFormat("dd MMM yyyy", new Locale("ar"));
+        SimpleDateFormat gregFormat = new SimpleDateFormat("dd MMM yyyy", Locale.forLanguageTag("ar"));
         String hijriLabel = hDay + " " + HIJRI_MONTHS_AR[hMonthIndex] + " " + hYear + " هـ • " + gregFormat.format(new Date());
         views.setTextViewText(R.id.widget_prayer_hijri_date, hijriLabel);
 
