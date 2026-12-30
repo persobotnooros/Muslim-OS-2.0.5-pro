@@ -34,7 +34,6 @@ import {
 import {
   MADHHABS,
   CITIES,
-  SURAHS,
   SAMPLE_ADHKAR,
   SAMPLE_HADITHS,
   ISLAMIC_OCCASIONS,
@@ -44,7 +43,6 @@ import {
   DAILY_HABIT_ITEMS,
 } from './data/islamicData';
 import { calculateQiblaInfo } from './utils/qiblaUtils';
-import { buildQuranComUrl } from './utils/mosqueUtils';
 import {
   API_BASE_URL_STORAGE_KEY,
   getDetectLanguageEndpoint,
@@ -64,6 +62,7 @@ import {
 import { NotesTab } from './components/NotesTab';
 import { SyncedSectionNotes } from './components/SyncedSectionNotes';
 import { NearestMosqueTab } from './components/NearestMosqueTab';
+import QuranTab from './components/QuranTab';
 import {
   LANGUAGES,
   LANGUAGE_META_MAP,
@@ -206,9 +205,6 @@ export default function App() {
   const [hasDaughters, setHasDaughters] = useState<boolean>(true);
   const [hasSpouse, setHasSpouse] = useState<boolean>(true);
   const [inheritanceResult, setInheritanceResult] = useState<any | null>(null);
-
-  // Quran Reader Modal
-  const [selectedSurah, setSelectedSurah] = useState<any | null>(null);
 
   // Android APK / Remote AI Server URL State
   const [apiBaseUrlInput, setApiBaseUrlInput] = useState<string>(() => getSavedApiBaseUrl());
@@ -544,8 +540,8 @@ export default function App() {
                 {t.appSubtitle}{' '}
                 <span className="whitespace-nowrap">
                   •{' '}
-                  <span className="font-semibold text-amber-300">
-                    {isArabic ? 'المطور: العيبة نزار – تونس' : 'Dev: Elayba Nizar – Tunisia'}
+                  <span className="font-semibold text-amber-300" dir="ltr">
+                    Dev by Elayba Nizar-Tunisia
                   </span>
                 </span>
               </p>
@@ -980,125 +976,18 @@ export default function App() {
         {/* ================= QURAN & KHATMA TAB ================= */}
         {activeTab === 'quran' && (
           <div className="space-y-6">
-            <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md`}>
-              <div className="flex flex-wrap justify-between items-center gap-2 mb-4">
-                <div>
-                  <h2 className="text-2xl font-bold">{t.quran.title}</h2>
-                  <p className={`text-xs mt-1 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                    {isArabic
-                      ? '114 سورة • 30 جزءاً • 604 صفحات من المصحف المدني'
-                      : '114 Surahs • 30 Juz • 604 Madani Mushaf Pages'}
-                  </p>
-                </div>
-                <div className="flex items-center gap-2">
-                  <span className="text-xs font-bold text-amber-500">
-                    {t.quran.completedPages}: {khatmaPages.length} / 604
-                  </span>
-                </div>
-              </div>
-
-              {/* Surah List */}
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4 mt-4">
-                {SURAHS.map((surah) => {
-                  const isDone = khatmaPages.includes(surah.number);
-                  return (
-                    <button
-                      type="button"
-                      key={surah.number}
-                      onClick={() => setSelectedSurah(surah)}
-                      className={`p-4 rounded-xl border cursor-pointer transition flex items-center justify-between text-start ${
-                        darkMode
-                          ? 'bg-emerald-950/55 border-emerald-800 hover:border-amber-500'
-                          : 'bg-emerald-950 border-emerald-900 hover:border-amber-400'
-                      } ${isDone ? 'ring-1 ring-amber-400/70' : ''}`}
-                    >
-                      <div className="flex items-center gap-3">
-                        <div className="w-9 h-9 rounded-lg bg-amber-500/20 text-amber-400 font-bold flex items-center justify-center border border-amber-500/30 text-sm shrink-0">
-                          {surah.number}
-                        </div>
-                        <div>
-                          <h4 className="font-bold text-amber-100">
-                            {isArabic ? `سورة ${surah.arabic}` : surah.name}
-                          </h4>
-                          <p className="text-xs text-emerald-200/80">
-                            {isArabic
-                              ? `${surah.revelationAr} • ${surah.ayat} آية`
-                              : `${surah.revelation} • ${surah.ayat} Ayats`}
-                          </p>
-                        </div>
-                      </div>
-                      <span className="text-lg font-arabic text-amber-300">{surah.arabic}</span>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Surah Detail Modal / Reader */}
-            {selectedSurah && (
-              <div className="fixed inset-0 bg-black/70 backdrop-blur-sm z-50 flex items-center justify-center p-4" role="dialog" aria-modal="true">
-                <div className={`max-w-2xl w-full p-6 rounded-3xl ${darkMode ? 'bg-emerald-950 border border-emerald-800 text-amber-50' : 'bg-white text-emerald-950'} shadow-2xl space-y-4`}>
-                  <div className="flex justify-between items-center border-b pb-3 border-emerald-500/20 gap-3">
-                    <div>
-                      <h3 className="text-xl font-bold text-amber-500">
-                        {isArabic
-                          ? `سورة ${selectedSurah.arabic}`
-                          : `${selectedSurah.name} (${selectedSurah.arabic})`}
-                      </h3>
-                      <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                        {isArabic
-                          ? `سورة ${selectedSurah.revelationAr} • ${selectedSurah.ayat} آية`
-                          : `${selectedSurah.revelation} Revelation • ${selectedSurah.ayat} Verses`}
-                      </p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => setSelectedSurah(null)}
-                      className="px-3 py-1.5 rounded-lg bg-red-500/15 text-red-500 dark:text-red-400 text-xs font-bold hover:bg-red-500/25 transition"
-                    >
-                      {t.quran.close}
-                    </button>
-                  </div>
-                  <div className={`p-5 rounded-xl text-center space-y-3 ${darkMode ? 'bg-emerald-900/40' : 'bg-emerald-950 text-amber-50'}`}>
-                    <p className="text-2xl font-arabic text-amber-300 leading-loose">
-                      بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
-                    </p>
-                    <p className="text-sm text-emerald-100/90 leading-relaxed">
-                      {isArabic
-                        ? `يمكنك قراءة سورة ${selectedSurah.arabic} كاملة بالرسم العثماني والاستماع إلى التلاوة الصوتية برواية حفص عن عاصم عبر المصحف الرقمي.`
-                        : `Read Surah ${selectedSurah.name} in verified Uthmani script and listen to audio recitation (Hafs 'an Asim) on Quran.com.`}
-                    </p>
-                    <a
-                      href={buildQuranComUrl(selectedSurah.number, isArabic)}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500/20 border border-amber-400/50 text-amber-300 hover:bg-amber-500/30 text-xs font-bold transition"
-                    >
-                      <ExternalLink className="w-3.5 h-3.5" />
-                      <span>
-                        {isArabic
-                          ? `افتح سورة ${selectedSurah.arabic} للقراءة والاستماع`
-                          : `Read & Listen to Surah ${selectedSurah.name} on Quran.com`}
-                      </span>
-                    </a>
-                  </div>
-                  <div className="flex justify-end gap-2">
-                    <button
-                      type="button"
-                      onClick={() => {
-                        if (!khatmaPages.includes(selectedSurah.number)) {
-                          setKhatmaPages([...khatmaPages, selectedSurah.number]);
-                        }
-                        setSelectedSurah(null);
-                      }}
-                      className="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition"
-                    >
-                      {t.quran.markCompleted}
-                    </button>
-                  </div>
-                </div>
-              </div>
-            )}
+            <QuranTab
+              isArabic={isArabic}
+              darkMode={darkMode}
+              khatmaPages={khatmaPages}
+              onSetKhatmaPages={setKhatmaPages}
+              labels={{
+                title: t.quran.title,
+                completedPages: t.quran.completedPages,
+                markCompleted: t.quran.markCompleted,
+                close: t.quran.close,
+              }}
+            />
 
             <SyncedSectionNotes
               sectionId="quran"
@@ -1637,9 +1526,8 @@ export default function App() {
                   {t.settings.aboutBody}
                 </p>
                 <div className="pt-2 border-t border-emerald-800 flex flex-col gap-1 text-xs text-amber-300">
-                  <span>
-                    <strong>{isArabic ? 'المطور:' : 'Developer:'}</strong>{' '}
-                    {isArabic ? 'العيبة نزار – تونس' : 'Elayba Nizar – Tunisia'}
+                  <span className="font-semibold text-start">
+                    <span dir="ltr">Dev by Elayba Nizar-Tunisia</span>
                   </span>
                   <span>
                     <strong>{isArabic ? 'الترخيص:' : 'License:'}</strong>{' '}
