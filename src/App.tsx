@@ -41,6 +41,10 @@ import {
   Check,
   AlertTriangle,
   MessageCircle,
+  Feather,
+  Music,
+  Cloud,
+  Landmark,
 } from 'lucide-react';
 import {
   MADHHABS,
@@ -65,11 +69,15 @@ import ZakatMawarithTab from './components/ZakatMawarithTab';
 import NahwTab from './components/NahwTab';
 import FiqhTab from './components/FiqhTab';
 import AqidahTab from './components/AqidahTab';
+import BalaghahTab from './components/BalaghahTab';
+import ArudTab from './components/ArudTab';
 import StudyToolkitTab from './components/StudyToolkitTab';
 import DualHijriCalendar from './components/DualHijriCalendar';
 import DateConverterModal from './components/DateConverterModal';
 import InteractiveQiblaCompass from './components/InteractiveQiblaCompass';
+import { GoogleSyncModal } from './components/GoogleSyncModal';
 import { calculateQiblaInfo } from './utils/qiblaUtils';
+import { calculatePrayerTimes } from './utils/prayerTimesUtils';
 import {
   API_BASE_URL_STORAGE_KEY,
   getDetectLanguageEndpoint,
@@ -89,6 +97,7 @@ import {
 import { NotesTab } from './components/NotesTab';
 import { SyncedSectionNotes } from './components/SyncedSectionNotes';
 import { NearestMosqueTab } from './components/NearestMosqueTab';
+import { TunisianShrinesTab } from './components/TunisianShrinesTab';
 import QuranTab from './components/QuranTab';
 import VoluntaryFastingCard from './components/VoluntaryFastingCard';
 import { VoluntaryFastingItem } from './utils/fastingUtils';
@@ -106,10 +115,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'balaghah' | 'arud' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'aqidah', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'contact', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'aqidah', 'balaghah', 'arud', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -142,6 +151,7 @@ export default function App() {
     }
   });
   const [gpsStatusMsg, setGpsStatusMsg] = useState<string | null>(null);
+  const [showGoogleSyncModal, setShowGoogleSyncModal] = useState<boolean>(false);
   const [copiedDevPhone, setCopiedDevPhone] = useState<boolean>(false);
 
   const handleCopyDevPhone = async () => {
@@ -720,6 +730,16 @@ export default function App() {
             >
               {darkMode ? <Sun className="w-4 h-4" /> : <Moon className="w-4 h-4" />}
             </button>
+
+            <button
+              type="button"
+              onClick={() => setShowGoogleSyncModal(true)}
+              className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-semibold transition border border-emerald-600 flex items-center gap-1.5 text-xs shadow-sm"
+              title={isArabic ? 'مزامنة حساب Google' : 'Google Sync'}
+            >
+              <Cloud className="w-4 h-4" />
+              <span className="hidden sm:inline">{isArabic ? 'مزامنة قوقل' : 'Google Sync'}</span>
+            </button>
           </div>
         </div>
       </header>
@@ -734,6 +754,8 @@ export default function App() {
             { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
             { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
+            { id: 'balaghah', label: t.nav.balaghah, icon: Feather },
+            { id: 'arud', label: t.nav.arud, icon: Music },
             { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
             { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
             { id: 'study', label: t.nav.study, icon: GraduationCap },
@@ -742,6 +764,7 @@ export default function App() {
             { id: 'finance', label: t.nav.finance, icon: BookMarked },
             { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
             { id: 'mosques', label: t.nav.mosques, icon: MapPin },
+            { id: 'shrines', label: t.nav.shrines, icon: Landmark },
             { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
             { id: 'ai', label: t.nav.ai, icon: BotIcon },
             { id: 'contact', label: t.nav.contact, icon: MessageCircle },
@@ -846,6 +869,25 @@ export default function App() {
                     <span>{gpsStatusMsg}</span>
                   </div>
                 )}
+              </div>
+            </div>
+
+            {/* Developer Note on Cloudflare & GitHub Hosting & Sustainability */}
+            <div className={`p-5 rounded-2xl ${darkMode ? 'bg-emerald-950/80 border border-emerald-700/60' : 'bg-emerald-50 border border-emerald-200'} shadow-md relative overflow-hidden`}>
+              <div className="flex items-start gap-3.5">
+                <div className="p-2.5 bg-amber-500/25 text-amber-500 rounded-xl shrink-0 mt-0.5 border border-amber-500/35">
+                  <ShieldCheck className="w-6 h-6" />
+                </div>
+                <div className="space-y-1.5">
+                  <h4 className="font-bold text-amber-600 dark:text-amber-400 text-base">
+                    {isArabic ? 'رسالة أمان واستدامة التطبيق (صدقة جارية)' : 'Application Sustainability & Security Note'}
+                  </h4>
+                  <p className={`text-xs sm:text-sm leading-relaxed ${darkMode ? 'text-emerald-100/90' : 'text-emerald-900/90'}`}>
+                    {isArabic
+                      ? 'رغم قدرة المطور على إنشاء موقع خاص ومستقل للتطبيق، إلا أنه فُضِّل استضافته على سحابة Cloudflare و GitHub لضمان أعلى معايير الحماية والأمان وبقاء التطبيق مجانياً بالكامل ومتاحاً لجميع المسلمين بلا إعلانات ولا رسوم. وبما أن الأعمار بيد الله، فإن قَدَرَ الله وتوفي المطور يوماً، فإن تكاليف استضافات المواقع الخاصة تتوقف ويتوقف معها التطبيق، أما الاستضافة على GitHub و Cloudflare فتضمن بقاء التطبيق مستمراً وحياً لخدمة الأمة كصدقة جارية بفضل الله.'
+                      : 'Though capable of setting up a private standalone website, hosting on Cloudflare and GitHub was chosen for superior security, robust protection, and keeping the app 100% free forever. As life is in Allah’s hands, if the developer passes away, private server maintenance fees would cease and the app would shut down. Hosting via GitHub and Cloudflare ensures the app remains permanently active and freely available as an ongoing charity (Sadaqah Jariyah).'}
+                  </p>
+                </div>
               </div>
             </div>
 
@@ -1041,31 +1083,42 @@ export default function App() {
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-2">
-                {DAILY_PRAYER_SCHEDULE.map((p) => (
-                  <div
-                    key={p.key}
-                    className={`p-4 rounded-xl border text-center ${
-                      darkMode
-                        ? 'bg-emerald-950/60 border-emerald-800'
-                        : 'bg-emerald-950 border-emerald-900'
-                    }`}
-                  >
-                    {!isArabic && (
-                      <p className="text-xs font-semibold text-amber-400">
-                        {p.nameAr}
+                {(() => {
+                  const computed = calculatePrayerTimes(new Date(), activeCoords.lat, activeCoords.lng, 1, madhhab === 'hanafi');
+                  const prayerList = [
+                    { key: 'fajr', nameAr: 'الفجر', nameEn: 'Fajr', time: computed.fajr },
+                    { key: 'sunrise', nameAr: 'الشروق', nameEn: 'Sunrise', time: computed.sunrise },
+                    { key: 'dhuhr', nameAr: 'الظهر', nameEn: 'Dhuhr', time: computed.dhuhr },
+                    { key: 'asr', nameAr: 'العصر', nameEn: 'Asr', time: computed.asr },
+                    { key: 'maghrib', nameAr: 'المغرب', nameEn: 'Maghrib', time: computed.maghrib },
+                    { key: 'isha', nameAr: 'العشاء', nameEn: 'Isha', time: computed.isha },
+                  ];
+                  return prayerList.map((p) => (
+                    <div
+                      key={p.key}
+                      className={`p-4 rounded-xl border text-center ${
+                        darkMode
+                          ? 'bg-emerald-950/60 border-emerald-800'
+                          : 'bg-emerald-950 border-emerald-900'
+                      }`}
+                    >
+                      {!isArabic && (
+                        <p className="text-xs font-semibold text-amber-400">
+                          {p.nameAr}
+                        </p>
+                      )}
+                      <h4 className={`font-bold text-lg ${isArabic ? 'text-amber-400' : 'text-amber-100 mt-1'}`}>
+                        {isArabic ? p.nameAr : p.nameEn}
+                      </h4>
+                      <p className="text-sm font-mono mt-2 text-emerald-200 inline-flex items-baseline justify-center gap-1.5">
+                        <span dir="ltr">{p.time.split(' ')[0]}</span>
+                        <span className="text-xs font-sans text-amber-300">
+                          {isArabic ? (p.time.endsWith('AM') ? 'ص' : 'م') : p.time.split(' ')[1]}
+                        </span>
                       </p>
-                    )}
-                    <h4 className={`font-bold text-lg ${isArabic ? 'text-amber-400' : 'text-amber-100 mt-1'}`}>
-                      {isArabic ? p.nameAr : p.nameEn}
-                    </h4>
-                    <p className="text-sm font-mono mt-2 text-emerald-200 inline-flex items-baseline justify-center gap-1.5">
-                      <span dir="ltr">{p.timeEn.split(' ')[0]}</span>
-                      <span className="text-xs font-sans text-amber-300">
-                        {isArabic ? (p.timeEn.endsWith('AM') ? 'ص' : 'م') : p.timeEn.split(' ')[1]}
-                      </span>
-                    </p>
-                  </div>
-                ))}
+                    </div>
+                  ));
+                })()}
               </div>
             </div>
 
@@ -1088,6 +1141,19 @@ export default function App() {
               onOpenNotesTab={() => setActiveTab('notes')}
             />
           </div>
+        )}
+
+        {/* ================= TUNISIAN SHRINES & SITES TAB ================= */}
+        {activeTab === 'shrines' && (
+          <TunisianShrinesTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
         )}
 
         {/* ================= QURAN & KHATMA TAB ================= */}
@@ -1372,6 +1438,32 @@ export default function App() {
         {/* ================= AQIDAH & ISLAMIC CREED TAB ================= */}
         {activeTab === 'aqidah' && (
           <AqidahTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= BALAGHAH (ARABIC RHETORIC) TAB ================= */}
+        {activeTab === 'balaghah' && (
+          <BalaghahTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= ARUD (ARABIC PROSODY) TAB ================= */}
+        {activeTab === 'arud' && (
+          <ArudTab
             isArabic={isArabic}
             darkMode={darkMode}
             notes={notes}
@@ -1905,6 +1997,20 @@ export default function App() {
         onClose={() => setShowConverterModal(false)}
         isArabic={isArabic}
         darkMode={darkMode}
+      />
+
+      {/* Google Account Sync & Cloud Backup Modal */}
+      <GoogleSyncModal
+        isOpen={showGoogleSyncModal}
+        onClose={() => setShowGoogleSyncModal(false)}
+        isArabic={isArabic}
+        currentSettings={{ cityName, madhhab, lang, darkMode }}
+        onApplyCloudSettings={(s) => {
+          if (s.cityName) setCityName(s.cityName);
+          if (s.madhhab) setMadhhab(s.madhhab);
+          if (s.lang) setLang(s.lang);
+          if (typeof s.darkMode === 'boolean') setDarkMode(s.darkMode);
+        }}
       />
     </div>
   );

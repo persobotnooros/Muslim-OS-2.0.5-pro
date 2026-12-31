@@ -1,0 +1,60 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // Global catch-all default deny
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidUserSettings(data) {
+      return data.keys().hasAll(['userId', 'cityName', 'madhhab', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'cityName', 'madhhab', 'lang', 'darkMode', 'updatedAt'])
+        && data.userId is string && data.userId.size() <= 128
+        && data.cityName is string && data.cityName.size() <= 128
+        && data.madhhab is string && data.madhhab.size() <= 64
+        && (!('lang' in data) || (data.lang is string && data.lang.size() <= 16))
+        && (!('darkMode' in data) || data.darkMode is bool)
+        && data.updatedAt == request.time;
+    }
+
+    function isValidUserProgress(data) {
+      return data.keys().hasAll(['userId', 'dataType', 'updatedAt'])
+        && data.keys().hasOnly(['userId', 'dataType', 'payloadJson', 'updatedAt'])
+        && data.userId is string && data.userId.size() <= 128
+        && data.dataType is string && data.dataType.size() <= 64
+        && (!('payloadJson' in data) || (data.payloadJson is string && data.payloadJson.size() <= 100000))
+        && data.updatedAt == request.time;
+    }
+
+    match /users/{userId} {
+      allow read, write: if isOwner(userId);
+
+      match /settings/{settingId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(settingId) && isValidUserSettings(request.resource.data) && request.resource.data.userId == userId;
+        allow update: if isOwner(userId) && isValidId(settingId) && isValidUserSettings(request.resource.data) && request.resource.data.userId == userId && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+
+      match /progress/{progressId} {
+        allow get, list: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidId(progressId) && isValidUserProgress(request.resource.data) && request.resource.data.userId == userId;
+        allow update: if isOwner(userId) && isValidId(progressId) && isValidUserProgress(request.resource.data) && request.resource.data.userId == userId && request.resource.data.userId == resource.data.userId;
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

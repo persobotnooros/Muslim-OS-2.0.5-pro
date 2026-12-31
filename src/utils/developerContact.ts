@@ -11,6 +11,8 @@ export type ContactCategoryId =
   | 'nahw'
   | 'fiqh'
   | 'aqidah'
+  | 'balaghah'
+  | 'arud'
   | 'study'
   | 'adhkar'
   | 'fasting'
@@ -79,6 +81,20 @@ export const CONTACT_CATEGORIES: ContactCategoryOption[] = [
     labelEn: 'Islamic Creed (Aqidah)',
     descAr: 'التوحيد، أركان الإيمان، التفاسير، أو المراجع',
     descEn: 'Tawheed, pillars of Iman, tafsirs, or references',
+  },
+  {
+    id: 'balaghah',
+    labelAr: 'علم البلاغة العربية',
+    labelEn: 'Arabic Rhetoric (Balaghah)',
+    descAr: 'المعاني، البيان، البديع، الشواهد القرآنية، أو الأحاديث',
+    descEn: 'Ma’ani, Bayan, Badi’, Quranic verses, or Hadiths',
+  },
+  {
+    id: 'arud',
+    labelAr: 'علم العروض والقوافي',
+    labelEn: 'Arabic Prosody (Al-Arud)',
+    descAr: 'البحور الستة عشر، التفاعيل، الزحافات والعلل، أو القوافي',
+    descEn: 'The 16 meters, tafilat, zihaf/illah, or rhyme science',
   },
   {
     id: 'study',

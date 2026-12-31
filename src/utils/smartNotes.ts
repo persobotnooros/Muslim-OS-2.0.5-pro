@@ -7,6 +7,8 @@ export type AppSectionId =
   | 'nahw'
   | 'fiqh'
   | 'aqidah'
+  | 'balaghah'
+  | 'arud'
   | 'adhkar'
   | 'fasting'
   | 'finance'
@@ -20,6 +22,8 @@ export type NoteCategory =
   | 'nahw'
   | 'fiqh'
   | 'aqidah'
+  | 'balaghah'
+  | 'arud'
   | 'prayer'
   | 'adhkar'
   | 'finance'
@@ -160,6 +164,24 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'العقيدة',
     syncTitleEn: 'Synced Aqidah & Creed Notes',
     syncTitleAr: 'ملاحظات وتذكيرات علم العقيدة',
+  },
+  {
+    id: 'balaghah',
+    labelEn: 'Arabic Rhetoric (Balaghah)',
+    labelAr: 'علم البلاغة العربية',
+    shortEn: 'Balaghah',
+    shortAr: 'البلاغة',
+    syncTitleEn: 'Synced Balaghah Study Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات علم البلاغة',
+  },
+  {
+    id: 'arud',
+    labelEn: 'Arabic Prosody (Al-Arud)',
+    labelAr: 'علم العروض والقوافي',
+    shortEn: 'Arud',
+    shortAr: 'العروض',
+    syncTitleEn: 'Synced Arud & Metrics Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات علم العروض',
   },
 ];
 
@@ -481,6 +503,47 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'tawheed',
       'tawhid',
       'qadar',
+    ],
+  },
+  {
+    section: 'balaghah',
+    keywords: [
+      'بلاغه',
+      'فصاحه',
+      'معاني',
+      'بيان',
+      'بديع',
+      'تشبيه',
+      'استعاره',
+      'كنايه',
+      'مجاز',
+      'طباق',
+      'جناس',
+      'قصر',
+      'ايجاز',
+      'اطناب',
+      'balaghah',
+      'rhetoric',
+      'metaphor',
+      'simile',
+    ],
+  },
+  {
+    section: 'arud',
+    keywords: [
+      'عروض',
+      'قافيه',
+      'بحر',
+      'بحور',
+      'تفعيله',
+      'تفاعيل',
+      'زحاف',
+      'علل',
+      'عروضي',
+      'arud',
+      'prosody',
+      'meter',
+      'rhyme',
     ],
   },
   {

@@ -1,0 +1,40 @@
+{
+  "entities": {
+    "UserSettings": {
+      "title": "User Settings",
+      "description": "User preferences including prayer calculation method, madhhab, dark mode, language, and selected city",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "cityName": { "type": "string", "maxLength": 128 },
+        "madhhab": { "type": "string", "maxLength": 64 },
+        "lang": { "type": "string", "maxLength": 16 },
+        "darkMode": { "type": "boolean" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "cityName", "madhhab", "updatedAt"]
+    },
+    "UserProgress": {
+      "title": "User Progress & Notes",
+      "description": "Saved reading progress, bookmarks, and notes for sync",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "maxLength": 128 },
+        "dataType": { "type": "string", "maxLength": 64 },
+        "payloadJson": { "type": "string", "maxLength": 100000 },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["userId", "dataType", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/settings/preferences": {
+      "schema": "UserSettings",
+      "description": "User configuration and preferences"
+    },
+    "/users/{userId}/progress/{progressId}": {
+      "schema": "UserProgress",
+      "description": "User progress data across devices"
+    }
+  }
+}
