@@ -12,7 +12,8 @@ export type AppSectionId =
   | 'adhkar'
   | 'fasting'
   | 'finance'
-  | 'knowledge';
+  | 'knowledge'
+  | 'shrines';
 
 export type NoteCategory =
   | 'fasting'
@@ -28,6 +29,7 @@ export type NoteCategory =
   | 'adhkar'
   | 'finance'
   | 'knowledge'
+  | 'shrines'
   | 'general';
 
 export interface NoteRecord {
@@ -182,6 +184,15 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'العروض',
     syncTitleEn: 'Synced Arud & Metrics Notes',
     syncTitleAr: 'ملاحظات وتذكيرات علم العروض',
+  },
+  {
+    id: 'shrines',
+    labelEn: 'Tunisian Islamic Landmarks & Zawiyas',
+    labelAr: 'معالم وتراث تونس الإسلامي',
+    shortEn: 'Tunisia Sites',
+    shortAr: 'تراث تونس',
+    syncTitleEn: 'Synced Tunisian Heritage Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات المعالم التونسية',
   },
 ];
 
@@ -574,6 +585,35 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'scholar',
       'bukhari',
       'muslim',
+    ],
+  },
+  {
+    section: 'shrines',
+    keywords: [
+      'القيروان',
+      'قيروان',
+      'الزيتونه',
+      'زيتونه',
+      'الشابه',
+      'طبلبه',
+      'زاويه',
+      'زوايا',
+      'مقام',
+      'مقامات',
+      'رباط',
+      'المنستير',
+      'عقبه بن نافع',
+      'سيدي الصحبي',
+      'زمعه البلوي',
+      'تونس',
+      'kairouan',
+      'zaytuna',
+      'zawiya',
+      'shrine',
+      'ribat',
+      'chebba',
+      'teboulba',
+      'tunisia',
     ],
   },
 ];

@@ -19,6 +19,7 @@ export type ContactCategoryId =
   | 'finance'
   | 'knowledge'
   | 'mosques'
+  | 'shrines'
   | 'notes'
   | 'settings'
   | 'general';
@@ -144,6 +145,13 @@ export const CONTACT_CATEGORIES: ContactCategoryOption[] = [
     labelEn: 'Nearest Mosque',
     descAr: 'الخريطة وتحديد مواقع المساجد',
     descEn: 'Map view and mosque locator',
+  },
+  {
+    id: 'shrines',
+    labelAr: 'المعالم الدينية ومقامات تونس',
+    labelEn: 'Tunisian Islamic Sites & Zawiyas',
+    descAr: 'الجوامع التاريخية والرباطات والزوايا والمقامات التونسية',
+    descEn: 'Historical mosques, ribats, zawiyas, and shrines in Tunisia',
   },
   {
     id: 'notes',
