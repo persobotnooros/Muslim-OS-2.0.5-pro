@@ -18,6 +18,7 @@ import {
   type MakhrajEntry,
 } from '../data/tajweedData';
 import { SyncedSectionNotes } from './SyncedSectionNotes';
+import { MakharijVisualAtlas } from './MakharijVisualAtlas';
 import type { AppSectionId, NoteRecord } from '../utils/smartNotes';
 
 interface TajweedTabProps {
@@ -281,7 +282,7 @@ export default function TajweedTab({
             }`}
           >
             <Compass className="w-4 h-4 shrink-0" />
-            <span>{isArabic ? 'خريطة المخارج الـ 17' : '17 Makharij Map'}</span>
+            <span>{isArabic ? 'صور ومخارج الحروف الـ 17' : '17 Makharij Illustrated'}</span>
           </button>
 
           <button
@@ -518,6 +519,13 @@ export default function TajweedTab({
               );
             })}
           </div>
+
+          <MakharijVisualAtlas
+            areaFilter={areaFilter}
+            onSelectArea={setAreaFilter}
+            isArabic={isArabic}
+            darkMode={darkMode}
+          />
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {filteredMakharij.map((m) => (
