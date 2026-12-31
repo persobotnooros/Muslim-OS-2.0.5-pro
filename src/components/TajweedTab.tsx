@@ -1,5 +1,6 @@
 import React, { useMemo, useState } from 'react';
 import {
+  Award,
   BookOpenCheck,
   CheckCircle2,
   Circle,
@@ -174,6 +175,77 @@ export default function TajweedTab({
           </div>
         </div>
       </div>
+
+      {/* Prominent Intellectual Property & Appreciation Notice — Dr. Ayman Rushdi Suwayd */}
+      <section
+        data-testid="ayman-suwayd-ip-notice"
+        aria-label={
+          isArabic
+            ? 'إقرار حقوق الملكية الفكرية والتقدير العلمي للدكتور أيمن رشدي سويد'
+            : 'Intellectual Property & Scholarly Appreciation for Dr. Ayman Rushdi Suwayd'
+        }
+        className={`rounded-2xl border-2 p-5 sm:p-6 shadow-md transition ${
+          darkMode
+            ? 'bg-amber-950/45 border-amber-500/80 text-amber-50'
+            : 'bg-amber-50 border-amber-400 text-emerald-950'
+        }`}
+      >
+        <div className="flex flex-col sm:flex-row sm:items-start gap-4">
+          <div
+            className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border ${
+              darkMode
+                ? 'bg-amber-500/20 border-amber-400/50 text-amber-300'
+                : 'bg-amber-100 border-amber-300 text-amber-700'
+            }`}
+          >
+            <Award className="w-6 h-6" />
+          </div>
+
+          <div className="space-y-2.5 flex-1">
+            <h3
+              className={`text-base sm:text-lg font-extrabold leading-snug ${
+                darkMode ? 'text-amber-300' : 'text-amber-900'
+              }`}
+            >
+              {isArabic
+                ? 'حقوق الملكية الفكرية والتقدير العلمي • الدكتور أيمن رشدي سويد'
+                : 'Intellectual Property & Scholarly Appreciation • Dr. Ayman Rushdi Suwayd'}
+            </h3>
+
+            <p
+              className={`text-sm sm:text-base font-bold leading-relaxed ${
+                darkMode ? 'text-amber-50/95' : 'text-emerald-950'
+              }`}
+            >
+              {isArabic
+                ? 'نُقرّ بكل وضوح وأمانة أن جميع حقوق الملكية الفكرية للمنهج العلمي والمادة المعرفية في قسم التجويد تعود لفضيلة الدكتور أيمن رشدي سويد (حفظه الله). وإن استعمالنا لهذا العلم المبارك في هذا التطبيق هو فقط لغاية تعليمية خالصة لوجه الله تعالى، خدمةً لكتاب الله الكريم وطلبته وحفظته، ولا يُقصد به أي استغلال تجاري.'
+                : 'We clearly and sincerely acknowledge that all intellectual property rights for the Tajweed methodology and scholarly material referenced in this section belong exclusively to Dr. Ayman Rushdi Suwayd. This content is shared strictly for educational purposes for the sake of Allah, serving the Book of Allah and its students, with zero commercial intent.'}
+            </p>
+
+            <p
+              className={`text-sm sm:text-base font-semibold leading-relaxed ${
+                darkMode ? 'text-emerald-100/90' : 'text-emerald-900'
+              }`}
+            >
+              {isArabic
+                ? 'وله منّا جزيل الشكر وعظيم الامتنان، سائلين الله أن يجزيه خير الجزاء، ويجعل عمله العلمي المبارك في ميزان حسناته، تعظيماً وتقديراً لما قدّمه من خدمة جليلة لعلوم التجويد والإقراء.'
+                : 'We express our deepest gratitude, honor, and highest regard for his monumental scholarly work, praying that Allah rewards him abundantly and places this blessed effort on his scale of good deeds.'}
+            </p>
+
+            <div
+              className={`pt-2 border-t text-xs sm:text-sm font-semibold ${
+                darkMode
+                  ? 'border-amber-500/35 text-amber-200/90'
+                  : 'border-amber-300/80 text-amber-900/85'
+              }`}
+            >
+              {isArabic
+                ? 'المرجع العلمي: التجويد المصور والمفصل — فضيلة الدكتور أيمن رشدي سويد (حفظه الله تعالى)'
+                : 'Primary Reference: Al-Tajwid Al-Musawwar — Dr. Ayman Rushdi Suwayd'}
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* Mode Switch & Search */}
       <div className={`p-4 rounded-2xl ${cardBg} shadow-sm flex flex-col md:flex-row gap-3 md:items-center md:justify-between`}>

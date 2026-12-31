@@ -2,14 +2,22 @@ import React, { useMemo, useState } from 'react';
 import {
   BookOpen,
   CheckCircle2,
+  ChevronLeft,
+  ChevronRight,
   Circle,
   HelpCircle,
+  Info,
   PenTool,
   RotateCcw,
   Search,
   Table2,
 } from 'lucide-react';
-import { NAHW_AJURRUMIYYAH_CHAPTERS, NAHW_QUIZ_QUESTIONS } from '../data/nahwData';
+import {
+  NAHW_AJURRUMIYYAH_CHAPTERS,
+  NAHW_GROUPS,
+  NAHW_QUIZ_QUESTIONS,
+  type NahwGroupId,
+} from '../data/nahwData';
 import { SyncedSectionNotes } from './SyncedSectionNotes';
 import type { AppSectionId, NoteRecord } from '../utils/smartNotes';
 
@@ -84,6 +92,7 @@ export default function NahwTab({
   onOpenNotesTab,
 }: NahwTabProps) {
   const [viewMode, setViewMode] = useState<NahwViewMode>('matn');
+  const [activeGroup, setActiveGroup] = useState<NahwGroupId | 'all'>('all');
   const [activeChapterId, setActiveChapterId] = useState<string>(NAHW_AJURRUMIYYAH_CHAPTERS[0].id);
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [completedChapters, setCompletedChapters] = useState<string[]>(() => {
@@ -111,12 +120,14 @@ export default function NahwTab({
   const normalizedQuery = searchQuery.trim().toLowerCase();
 
   const filteredChapters = useMemo(() => {
-    if (!normalizedQuery) return NAHW_AJURRUMIYYAH_CHAPTERS;
     return NAHW_AJURRUMIYYAH_CHAPTERS.filter((ch) => {
+      if (activeGroup !== 'all' && ch.groupId !== activeGroup) return false;
+      if (!normalizedQuery) return true;
       const hay = [
         ch.titleAr,
         ch.titleEn,
         ch.ajurrumiyyahChapterAr,
+        ch.ajurrumiyyahChapterEn,
         ...ch.sections.map(
           (s) =>
             `${s.subtitleAr} ${s.subtitleEn} ${s.matnQuoteAr} ${s.explanationAr} ${s.explanationEn} ${s.summaryPointsAr.join(' ')} ${s.examples
@@ -128,12 +139,33 @@ export default function NahwTab({
         .toLowerCase();
       return hay.includes(normalizedQuery);
     });
-  }, [normalizedQuery]);
+  }, [activeGroup, normalizedQuery]);
 
   const activeChapter = useMemo(() => {
     const found = filteredChapters.find((c) => c.id === activeChapterId);
     return found || filteredChapters[0] || NAHW_AJURRUMIYYAH_CHAPTERS[0];
   }, [filteredChapters, activeChapterId]);
+
+  const globalChapterIndex = useMemo(
+    () => NAHW_AJURRUMIYYAH_CHAPTERS.findIndex((c) => c.id === activeChapter.id),
+    [activeChapter.id]
+  );
+
+  const prevChapter =
+    globalChapterIndex > 0 ? NAHW_AJURRUMIYYAH_CHAPTERS[globalChapterIndex - 1] : null;
+  const nextChapter =
+    globalChapterIndex >= 0 && globalChapterIndex < NAHW_AJURRUMIYYAH_CHAPTERS.length - 1
+      ? NAHW_AJURRUMIYYAH_CHAPTERS[globalChapterIndex + 1]
+      : null;
+
+  const goToChapter = (chapterId: string) => {
+    const target = NAHW_AJURRUMIYYAH_CHAPTERS.find((c) => c.id === chapterId);
+    if (!target) return;
+    if (activeGroup !== 'all' && target.groupId !== activeGroup) {
+      setActiveGroup('all');
+    }
+    setActiveChapterId(chapterId);
+  };
 
   const quizScore = useMemo(() => {
     return NAHW_QUIZ_QUESTIONS.reduce(
@@ -172,8 +204,8 @@ export default function NahwTab({
           </div>
           <p className={`text-xs sm:text-sm ${mutedText}`}>
             {isArabic
-              ? 'متن الآجرومية للإمام محمد بن داود الصنهاجي (ابن آجروم) · نص المتن الأصلي · الشرح الميسر والإعراب التطبيقي'
-              : 'Matn Al-Ajurrumiyyah by Ibn Ajurrum · Original classical text · Clear grammar rules & word-by-word I’rab'}
+              ? `متن المقدمة الآجرومية كاملاً (${NAHW_AJURRUMIYYAH_CHAPTERS.length} باباً) للإمام محمد بن داود الصنهاجي (ابن آجروم) · نص المتن الأصلي المعتمد مبوّباً في ٦ محاور مع الشرح والإعراب التطبيقي`
+              : `Complete Matn Al-Ajurrumiyyah (${NAHW_AJURRUMIYYAH_CHAPTERS.length} chapters) by Ibn Ajurrum · Organized into 6 classical divisions with verbatim core text & applied I’rab`}
           </p>
         </div>
 
@@ -193,6 +225,37 @@ export default function NahwTab({
             />
           </div>
         </div>
+      </div>
+
+      {/* Scholarly Accuracy Clarification Banner */}
+      <div
+        className={`p-4 rounded-2xl border flex items-start gap-3 ${
+          darkMode
+            ? 'bg-amber-500/10 border-amber-500/35 text-amber-100'
+            : 'bg-amber-50 border-amber-300 text-emerald-950'
+        }`}
+      >
+        <Info className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+        <p className="text-xs sm:text-sm leading-relaxed">
+          {isArabic ? (
+            <>
+              <strong className="text-amber-500">تنبيه علمي ومنهجي: </strong>
+              يعرض هذا القسم <strong>متن المقدمة الآجرومية كاملاً (٢٦ باباً نثرياً)</strong> بنصّه
+              الأصلي المعتمد دون أي أبيات مختلقة. وتجدر الإشارة إلى أن{' '}
+              <strong>الآجرومية</strong> متن نثري مستقل لابن آجروم (ت ٧٢٣ هـ)، وليست هي{' '}
+              <strong>ألفية ابن مالك</strong> (منظومة الألف بيت لابن مالك ت ٦٧٢ هـ)، كما تختلف عن{' '}
+              <strong>نظم الآجرومية</strong> للعمريطي (ت ٩٨٩ هـ).
+            </>
+          ) : (
+            <>
+              <strong className="text-amber-500">Scholarly Note: </strong>
+              This section presents the <strong>complete 26 prose chapters of Matn Al-Ajurrumiyyah</strong>{' '}
+              by Ibn Ajurrum (d. 723 AH) with authentic core text and no invented verses. It is
+              distinct from <strong>Alfiyyat Ibn Malik</strong> (the 1,000-verse poem, d. 672 AH) and
+              al-Imriti’s poetic adaptation of Al-Ajurrumiyyah.
+            </>
+          )}
+        </p>
       </div>
 
       {/* Navigation Tabs + Search */}
@@ -275,11 +338,62 @@ export default function NahwTab({
 
       {/* VIEW 1: MATN & COMMENTARY */}
       {viewMode === 'matn' && (
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-          <aside className={`lg:col-span-4 p-4 rounded-2xl ${cardBg} shadow-sm space-y-2`}>
-            <h3 className={`text-sm font-bold px-2 pb-2 border-b border-emerald-500/20 ${headingText}`}>
-              {isArabic ? 'أبواب متن الآجرومية' : 'Al-Ajurrumiyyah Chapters'}
-            </h3>
+        <div className="space-y-4">
+          {/* 6 Classical Group Filter Tabs */}
+          <div className={`p-3.5 rounded-2xl ${cardBg} shadow-sm flex flex-wrap gap-2`}>
+            <button
+              type="button"
+              onClick={() => setActiveGroup('all')}
+              className={`px-3.5 py-2 rounded-xl text-xs font-bold transition ${
+                activeGroup === 'all'
+                  ? 'bg-amber-500 text-emerald-950 shadow'
+                  : darkMode
+                  ? 'bg-emerald-950/70 text-amber-100 border border-emerald-800 hover:border-amber-500/50'
+                  : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+              }`}
+            >
+              {isArabic
+                ? `جميع الأبواب (${NAHW_AJURRUMIYYAH_CHAPTERS.length})`
+                : `All Chapters (${NAHW_AJURRUMIYYAH_CHAPTERS.length})`}
+            </button>
+            {NAHW_GROUPS.map((grp) => {
+              const isSelected = activeGroup === grp.id;
+              return (
+                <button
+                  key={grp.id}
+                  type="button"
+                  onClick={() => setActiveGroup(grp.id)}
+                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition flex items-center gap-1.5 ${
+                    isSelected
+                      ? 'bg-amber-500 text-emerald-950 shadow'
+                      : darkMode
+                      ? 'bg-emerald-950/70 text-amber-100 border border-emerald-800 hover:border-amber-500/50'
+                      : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+                  }`}
+                >
+                  <span>{isArabic ? grp.titleAr : grp.titleEn}</span>
+                  <span
+                    className={`text-[10px] font-semibold opacity-80 ${
+                      isSelected ? 'text-emerald-950' : 'text-amber-500'
+                    }`}
+                  >
+                    ({isArabic ? grp.rangeAr : grp.rangeEn})
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+          <aside className={`lg:col-span-4 p-4 rounded-2xl ${cardBg} shadow-sm space-y-2 lg:max-h-[760px] lg:overflow-y-auto`}>
+            <div className="flex items-center justify-between px-2 pb-2 border-b border-emerald-500/20">
+              <h3 className={`text-sm font-bold ${headingText}`}>
+                {isArabic ? 'فهرس أبواب الآجرومية' : 'Al-Ajurrumiyyah Index'}
+              </h3>
+              <span className="text-[11px] font-bold text-amber-500">
+                {filteredChapters.length} / {NAHW_AJURRUMIYYAH_CHAPTERS.length}
+              </span>
+            </div>
             {filteredChapters.length === 0 ? (
               <p className={`text-xs p-3 ${mutedText}`}>
                 {isArabic ? 'لا توجد أبواب مطابقة لبحثك.' : 'No chapters match your search.'}
@@ -429,6 +543,64 @@ export default function NahwTab({
                 </article>
               ))}
             </div>
+
+            {/* Sequential Prev / Next Chapter Navigation */}
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-emerald-500/20">
+              <button
+                type="button"
+                disabled={!prevChapter}
+                onClick={() => prevChapter && goToChapter(prevChapter.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition ${
+                  prevChapter
+                    ? darkMode
+                      ? 'bg-emerald-950 border border-emerald-700 text-amber-200 hover:border-amber-400'
+                      : 'bg-emerald-50 border border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                    : 'opacity-40 cursor-not-allowed bg-emerald-950/30 border border-emerald-800/40'
+                }`}
+              >
+                {isArabic ? (
+                  <ChevronRight className="w-4 h-4 shrink-0" />
+                ) : (
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
+                )}
+                <span>
+                  {prevChapter
+                    ? isArabic
+                      ? `السابق (${prevChapter.order}): ${prevChapter.titleAr}`
+                      : `Previous (${prevChapter.order}): ${prevChapter.titleEn}`
+                    : isArabic
+                    ? 'بداية المتن'
+                    : 'First Chapter'}
+                </span>
+              </button>
+
+              <button
+                type="button"
+                disabled={!nextChapter}
+                onClick={() => nextChapter && goToChapter(nextChapter.id)}
+                className={`px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition ${
+                  nextChapter
+                    ? 'bg-amber-500 text-emerald-950 hover:bg-amber-400 shadow'
+                    : 'opacity-40 cursor-not-allowed bg-emerald-950/30 border border-emerald-800/40'
+                }`}
+              >
+                <span>
+                  {nextChapter
+                    ? isArabic
+                      ? `التالي (${nextChapter.order}): ${nextChapter.titleAr}`
+                      : `Next (${nextChapter.order}): ${nextChapter.titleEn}`
+                    : isArabic
+                    ? 'نهاية المتن (٢٦/٢٦)'
+                    : 'Final Chapter (26/26)'}
+                </span>
+                {isArabic ? (
+                  <ChevronLeft className="w-4 h-4 shrink-0" />
+                ) : (
+                  <ChevronRight className="w-4 h-4 shrink-0" />
+                )}
+              </button>
+            </div>
+          </div>
           </div>
         </div>
       )}

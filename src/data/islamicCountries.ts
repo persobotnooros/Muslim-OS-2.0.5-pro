@@ -145,6 +145,8 @@ export const ALL_ISLAMIC_CITIES: IslamicCountryCity[] = [
     { id: 'tn-bizerte', cityEn: 'Bizerte', cityAr: 'بنزرت', lat: 37.2746, lng: 9.8739 },
     { id: 'tn-gabes', cityEn: 'Gabes', cityAr: 'قابس', lat: 33.8815, lng: 10.0982 },
     { id: 'tn-monastir', cityEn: 'Monastir', cityAr: 'المنستير', lat: 35.7643, lng: 10.8113 },
+    { id: 'tn-mahdia', cityEn: 'Mahdia', cityAr: 'المهدية', lat: 35.5024, lng: 11.0457 },
+    { id: 'tn-chebba', cityEn: 'Chebba', cityAr: 'الشابة', lat: 35.2372, lng: 11.1150 },
     { id: 'tn-nabeul', cityEn: 'Nabeul', cityAr: 'نابل', lat: 36.4561, lng: 10.7376 },
     { id: 'tn-gafsa', cityEn: 'Gafsa', cityAr: 'قفصة', lat: 34.4250, lng: 8.7842 },
     { id: 'tn-tozeur', cityEn: 'Tozeur', cityAr: 'توزر', lat: 33.9197, lng: 8.1335 },

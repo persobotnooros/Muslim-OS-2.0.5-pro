@@ -1,5 +1,14 @@
 import React, { useEffect, useMemo, useState } from 'react';
-import { BookMarked, Check, Scale, Search, ShieldCheck } from 'lucide-react';
+import {
+  BookMarked,
+  Check,
+  ChevronDown,
+  ChevronUp,
+  Info,
+  Scale,
+  Search,
+  ShieldCheck,
+} from 'lucide-react';
 import {
   FIQH_CATEGORIES,
   FIQH_SCHOOLS,
@@ -52,6 +61,15 @@ export default function FiqhTab({
   const [category, setCategory] = useState<FiqhCategory | 'all'>('all');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [showAllOtherSchools, setShowAllOtherSchools] = useState<boolean>(true);
+  const [compactView, setCompactView] = useState<boolean>(false);
+  const [expandedIds, setExpandedIds] = useState<Record<string, boolean>>({});
+
+  const toggleTopicExpanded = (id: string) => {
+    setExpandedIds((prev) => ({
+      ...prev,
+      [id]: !(prev[id] ?? !compactView),
+    }));
+  };
 
   useEffect(() => {
     setSchoolView(normalizeSchoolFilter(madhhab));
@@ -101,8 +119,8 @@ export default function FiqhTab({
             </div>
             <p className={`text-xs sm:text-sm ${mutedText}`}>
               {isArabic
-                ? 'أحكام الطهارة والصلاة والزكاة والصيام والأسرة وفق المذاهب الخمسة المعتمدة مع الأدلة والمصادر الأمهات'
-                : 'Purification, Prayer, Zakat, Fasting, and Family rulings across all five classical schools with sources'}
+                ? `مرجع مقارن موثّق (${FIQH_TOPICS.length} مسألة أساسية) في الطهارة والصلاة والزكاة والصيام والحج والمعاملات والأسرة وفق المذاهب الخمسة المعتمدة`
+                : `Documented comparative guide (${FIQH_TOPICS.length} core issues) across Purification, Prayer, Zakat, Fasting, Hajj, Contracts & Family across 5 classical schools`}
             </p>
           </div>
 
@@ -197,22 +215,79 @@ export default function FiqhTab({
             })}
           </div>
 
-          {schoolView !== 'all' && (
-            <label className={`flex items-center gap-2 text-xs cursor-pointer ${mutedText}`}>
-              <input
-                type="checkbox"
-                checked={showAllOtherSchools}
-                onChange={(e) => setShowAllOtherSchools(e.target.checked)}
-                className="accent-amber-500"
-              />
-              <span>
-                {isArabic
-                  ? 'إظهار أقوال باقي المذاهب للمقارنة'
-                  : 'Show other schools for comparison'}
-              </span>
-            </label>
-          )}
+          <div className="flex flex-wrap items-center gap-3">
+            <span className="text-xs font-bold text-amber-500">
+              {isArabic
+                ? `${filteredTopics.length} مسألة مطابقة`
+                : `${filteredTopics.length} matching`}
+            </span>
+
+            <button
+              type="button"
+              onClick={() => {
+                setCompactView((prev) => !prev);
+                setExpandedIds({});
+              }}
+              className={`px-3 py-1.5 rounded-xl text-xs font-semibold border transition ${
+                darkMode
+                  ? 'bg-emerald-950/70 border-emerald-700 text-amber-200 hover:border-amber-400'
+                  : 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+              }`}
+            >
+              {compactView
+                ? isArabic
+                  ? 'عرض مفصل للكل'
+                  : 'Expand All'
+                : isArabic
+                ? 'عرض مختصر للفهرسة'
+                : 'Compact View'}
+            </button>
+
+            {schoolView !== 'all' && (
+              <label className={`flex items-center gap-2 text-xs cursor-pointer ${mutedText}`}>
+                <input
+                  type="checkbox"
+                  checked={showAllOtherSchools}
+                  onChange={(e) => setShowAllOtherSchools(e.target.checked)}
+                  className="accent-amber-500"
+                />
+                <span>
+                  {isArabic
+                    ? 'إظهار أقوال باقي المذاهب للمقارنة'
+                    : 'Show other schools for comparison'}
+                </span>
+              </label>
+            )}
+          </div>
         </div>
+      </div>
+
+      {/* Scholarly Source Integrity Banner */}
+      <div
+        className={`p-4 rounded-2xl border flex items-start gap-3 ${
+          darkMode
+            ? 'bg-amber-500/10 border-amber-500/35 text-amber-100'
+            : 'bg-amber-50 border-amber-300 text-emerald-950'
+        }`}
+      >
+        <Info className="w-5 h-5 text-amber-500 shrink-0 mt-0.5" />
+        <p className="text-xs sm:text-sm leading-relaxed">
+          {isArabic ? (
+            <>
+              <strong className="text-amber-500">أمانة النقل العلمي: </strong>
+              تعرض هذه المسائل <strong>ملخصات موثّقة للأقوال المعتمدة والمشهورة</strong> من أمهات كتب
+              المذاهب الخمسة مع ذكر المصدر لكل قول، دون اجتهاد شخصي أو ترجيح أو اختلاق، وتُنصح
+              في النوازل الخاصة والفتوى الفردية بمراجعة أهل العلم المعتمدين في مذهبك.
+            </>
+          ) : (
+            <>
+              <strong className="text-amber-500">Source Integrity Notice: </strong>
+              Each entry summarizes established <strong>mu’tamad / prevailing rulings</strong> cited
+              directly from classical reference manuals across all five schools, with no personal
+              ijtihad or invented rulings. Consult qualified scholars for specific personal fatwas.
+            </>
+          )}
+        </p>
       </div>
 
       {/* Focused Madhhab Profile Banner */}
@@ -259,57 +334,88 @@ export default function FiqhTab({
                     ...FIQH_SCHOOLS.filter((s) => s.id !== schoolView),
                   ]
                 : FIQH_SCHOOLS.filter((s) => s.id === schoolView);
+            const isExpanded = expandedIds[topic.id] ?? !compactView;
+            const catMeta = FIQH_CATEGORIES.find((c) => c.id === topic.category);
 
             return (
               <article key={topic.id} className={`p-5 sm:p-6 rounded-2xl ${cardBg} shadow-md space-y-4`}>
                 <div className="space-y-1.5 border-b border-emerald-500/20 pb-3.5">
-                  <h3 className="text-lg font-bold">
-                    {isArabic ? topic.titleAr : topic.titleEn}
-                  </h3>
+                  <div className="flex items-start justify-between gap-3">
+                    <div className="space-y-1">
+                      {catMeta && (
+                        <span className="text-[11px] font-bold text-amber-500">
+                          {isArabic ? catMeta.labelAr : catMeta.labelEn}
+                        </span>
+                      )}
+                      <h3 className="text-lg font-bold">
+                        {isArabic ? topic.titleAr : topic.titleEn}
+                      </h3>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => toggleTopicExpanded(topic.id)}
+                      aria-expanded={isExpanded}
+                      className={`p-2 rounded-xl border shrink-0 transition ${
+                        darkMode
+                          ? 'bg-emerald-950/70 border-emerald-800 text-amber-300 hover:border-amber-500'
+                          : 'bg-emerald-50 border-emerald-200 text-emerald-900 hover:bg-emerald-100'
+                      }`}
+                    >
+                      {isExpanded ? (
+                        <ChevronUp className="w-4 h-4" />
+                      ) : (
+                        <ChevronDown className="w-4 h-4" />
+                      )}
+                    </button>
+                  </div>
                   <p className={`text-xs sm:text-sm ${mutedText}`}>
                     {isArabic ? topic.questionSummaryAr : topic.questionSummaryEn}
                   </p>
-                  <p
-                    className={`text-xs leading-relaxed pt-1 ${
-                      darkMode ? 'text-amber-300/90' : 'text-emerald-900'
-                    }`}
-                  >
-                    <strong>{isArabic ? 'مأخذ المسألة والدليل: ' : 'Evidence Basis: '}</strong>
-                    {isArabic ? topic.evidenceAr : topic.evidenceEn}
-                  </p>
+                  {isExpanded && (
+                    <p
+                      className={`text-xs leading-relaxed pt-1 ${
+                        darkMode ? 'text-amber-300/90' : 'text-emerald-900'
+                      }`}
+                    >
+                      <strong>{isArabic ? 'مأخذ المسألة والدليل: ' : 'Evidence Basis: '}</strong>
+                      {isArabic ? topic.evidenceAr : topic.evidenceEn}
+                    </p>
+                  )}
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
-                  {orderedSchools.map((school) => {
-                    const ruling = topic.rulings[school.id];
-                    const isFocused = schoolView === school.id;
-                    return (
-                      <div
-                        key={school.id}
-                        className={`p-4 rounded-xl border space-y-2 ${
-                          isFocused
-                            ? darkMode
-                              ? 'bg-amber-500/15 border-amber-400/70 md:col-span-2'
-                              : 'bg-amber-50 border-amber-400 md:col-span-2'
-                            : innerCardBg
-                        }`}
-                      >
-                        <div className="flex flex-wrap items-center justify-between gap-2">
-                          <h4 className="text-xs sm:text-sm font-bold text-amber-500 flex items-center gap-1.5">
-                            <BookMarked className="w-3.5 h-3.5 shrink-0" />
-                            <span>{isArabic ? school.nameAr : school.nameEn}</span>
-                          </h4>
-                          <span className={`text-[11px] font-medium ${mutedText}`}>
-                            {isArabic ? ruling.sourceBookAr : ruling.sourceBookEn}
-                          </span>
+                {isExpanded && (
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+                    {orderedSchools.map((school) => {
+                      const ruling = topic.rulings[school.id];
+                      const isFocused = schoolView === school.id;
+                      return (
+                        <div
+                          key={school.id}
+                          className={`p-4 rounded-xl border space-y-2 ${
+                            isFocused
+                              ? darkMode
+                                ? 'bg-amber-500/15 border-amber-400/70 md:col-span-2'
+                                : 'bg-amber-50 border-amber-400 md:col-span-2'
+                              : innerCardBg
+                          }`}
+                        >
+                          <div className="flex flex-wrap items-center justify-between gap-2">
+                            <h4 className="text-xs sm:text-sm font-bold text-amber-500 flex items-center gap-1.5">
+                              <BookMarked className="w-3.5 h-3.5 shrink-0" />
+                              <span>{isArabic ? school.nameAr : school.nameEn}</span>
+                            </h4>
+                            <span className={`text-[11px] font-medium ${mutedText}`}>
+                              {isArabic ? ruling.sourceBookAr : ruling.sourceBookEn}
+                            </span>
+                          </div>
+                          <p className="text-xs sm:text-sm leading-relaxed">
+                            {isArabic ? ruling.rulingAr : ruling.rulingEn}
+                          </p>
                         </div>
-                        <p className="text-xs sm:text-sm leading-relaxed">
-                          {isArabic ? ruling.rulingAr : ruling.rulingEn}
-                        </p>
-                      </div>
-                    );
-                  })}
-                </div>
+                      );
+                    })}
+                  </div>
+                )}
               </article>
             );
           })}

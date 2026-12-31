@@ -3,6 +3,7 @@ export type AppSectionId =
   | 'prayer'
   | 'quran'
   | 'tajweed'
+  | 'mutun'
   | 'nahw'
   | 'fiqh'
   | 'adhkar'
@@ -14,6 +15,7 @@ export type NoteCategory =
   | 'fasting'
   | 'quran'
   | 'tajweed'
+  | 'mutun'
   | 'nahw'
   | 'fiqh'
   | 'prayer'
@@ -120,6 +122,15 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'التجويد',
     syncTitleEn: 'Synced Tajweed Study Notes',
     syncTitleAr: 'ملاحظات وتذكيرات التجويد المفصل',
+  },
+  {
+    id: 'mutun',
+    labelEn: 'Mutun (Tuhfah & Jazariyyah)',
+    labelAr: 'المتون (التحفة والجزرية)',
+    shortEn: 'Mutun',
+    shortAr: 'المتون',
+    syncTitleEn: 'Synced Mutun Memorization Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات حفظ المتون',
   },
   {
     id: 'nahw',
@@ -377,6 +388,28 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'qalqalah',
       'idgham',
       'suwayd',
+    ],
+  },
+  {
+    section: 'mutun',
+    keywords: [
+      'متون',
+      'متن',
+      'الجزرية',
+      'جزرية',
+      'تحفة الأطفال',
+      'تحفة',
+      'الشاطبية',
+      'شاطبية',
+      'الدرة',
+      'طيبة النشر',
+      'منظومة',
+      'mutun',
+      'matn',
+      'jazariyyah',
+      'tuhfah',
+      'shatibiyyah',
+      'durrah',
     ],
   },
   {

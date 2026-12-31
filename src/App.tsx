@@ -5,7 +5,6 @@ import {
   Calendar,
   Clock,
   Heart,
-  Calculator,
   Sparkles,
   Settings,
   User,
@@ -36,6 +35,11 @@ import {
   Mic,
   PenTool,
   Scale,
+  ScrollText,
+  Copy,
+  Check,
+  AlertTriangle,
+  MessageCircle,
 } from 'lucide-react';
 import {
   MADHHABS,
@@ -54,6 +58,9 @@ import {
 } from './data/islamicCountries';
 import ShamelaHadithTab from './components/ShamelaHadithTab';
 import TajweedTab from './components/TajweedTab';
+import MutunTab from './components/MutunTab';
+import ContactDeveloperTab from './components/ContactDeveloperTab';
+import ZakatMawarithTab from './components/ZakatMawarithTab';
 import NahwTab from './components/NahwTab';
 import FiqhTab from './components/FiqhTab';
 import DualHijriCalendar from './components/DualHijriCalendar';
@@ -96,10 +103,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'nahw' | 'fiqh' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'nahw', 'fiqh', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'contact', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -132,6 +139,27 @@ export default function App() {
     }
   });
   const [gpsStatusMsg, setGpsStatusMsg] = useState<string | null>(null);
+  const [copiedDevPhone, setCopiedDevPhone] = useState<boolean>(false);
+
+  const handleCopyDevPhone = async () => {
+    const num = '0021653991109';
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(num);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = num;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        document.body.removeChild(ta);
+      }
+      setCopiedDevPhone(true);
+      setTimeout(() => setCopiedDevPhone(false), 2200);
+    } catch {
+      // Ignore clipboard failure
+    }
+  };
 
   const isArabic = lang === 'ar';
   const isRtl = isRtlLang(lang);
@@ -281,20 +309,6 @@ export default function App() {
     { role: 'assistant', text: getAiGreeting(normalizeLanguageCode(localStorage.getItem('muslim_os_lang')) === 'ar') }
   ]);
   const [aiLoading, setAiLoading] = useState<boolean>(false);
-
-  // Zakat Calculator State
-  const [zakatCash, setZakatCash] = useState<string>('');
-  const [zakatGold, setZakatGold] = useState<string>('');
-  const [zakatSilver, setZakatSilver] = useState<string>('');
-  const [zakatBusiness, setZakatBusiness] = useState<string>('');
-  const [zakatResult, setZakatResult] = useState<number | null>(null);
-
-  // Inheritance Calculator State
-  const [estateValue, setEstateValue] = useState<string>('100000');
-  const [hasSons, setHasSons] = useState<boolean>(true);
-  const [hasDaughters, setHasDaughters] = useState<boolean>(true);
-  const [hasSpouse, setHasSpouse] = useState<boolean>(true);
-  const [inheritanceResult, setInheritanceResult] = useState<any | null>(null);
 
   // Android APK / Remote AI Server URL State
   const [apiBaseUrlInput, setApiBaseUrlInput] = useState<string>(() => getSavedApiBaseUrl());
@@ -526,57 +540,6 @@ export default function App() {
     }
   };
 
-  // Calculate Zakat
-  const calculateZakat = () => {
-    const cash = parseFloat(zakatCash) || 0;
-    const gold = parseFloat(zakatGold) || 0;
-    const silver = parseFloat(zakatSilver) || 0;
-    const biz = parseFloat(zakatBusiness) || 0;
-    // Simple valuation (Gold ~ $65/g, Silver ~ $0.8/g, Nisab ~ 85g gold approx $5500)
-    const totalWealth = cash + (gold * 65) + (silver * 0.8) + biz;
-    const nisabThreshold = 5500;
-    if (totalWealth >= nisabThreshold) {
-      setZakatResult(totalWealth * 0.025);
-    } else {
-      setZakatResult(0);
-    }
-  };
-
-  // Calculate Inheritance
-  const calculateInheritance = () => {
-    const total = parseFloat(estateValue) || 0;
-    const hasChildren = hasSons || hasDaughters;
-    const spouseShare = hasSpouse ? (hasChildren ? total * 0.125 : total * 0.25) : 0;
-    const remaining = Math.max(0, total - spouseShare);
-
-    let sonsShare = 0;
-    let daughtersShare = 0;
-    if (hasSons && hasDaughters) {
-      // Simplified illustrative 2:1 ratio
-      sonsShare = remaining * (2 / 3);
-      daughtersShare = remaining * (1 / 3);
-    } else if (hasSons) {
-      sonsShare = remaining;
-    } else if (hasDaughters) {
-      daughtersShare = remaining * 0.5;
-    }
-
-    setInheritanceResult({
-      totalEstate: total,
-      spouseShare,
-      sonsShare,
-      daughtersShare,
-      methodology:
-        madhhab === 'jafari'
-          ? isArabic
-            ? 'الفقه الجعفري الاثنا عشري (حساب تقديري)'
-            : "Twelver Ja'fari Jurisprudence (Illustrative)"
-          : isArabic
-          ? `الفقه السني (${selectedMadhhabLabel}) — حساب تقديري`
-          : `Sunni Jurisprudence (${selectedMadhhabLabel}) — Illustrative`,
-    });
-  };
-
   return (
     <div className={`min-h-screen ${darkMode ? 'bg-emerald-950 text-amber-50' : 'bg-[#fdfbf7] text-emerald-950'} font-sans transition-colors duration-300`} dir={isRtl ? 'rtl' : 'ltr'}>
       {gmpQuotaExceeded && (
@@ -766,15 +729,17 @@ export default function App() {
             { id: 'prayer', label: t.nav.prayer, icon: Clock },
             { id: 'quran', label: t.nav.quran, icon: BookOpen },
             { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
+            { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
             { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
-            { id: 'finance', label: t.nav.finance, icon: Calculator },
+            { id: 'finance', label: t.nav.finance, icon: BookMarked },
             { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
             { id: 'mosques', label: t.nav.mosques, icon: MapPin },
             { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
             { id: 'ai', label: t.nav.ai, icon: BotIcon },
+            { id: 'contact', label: t.nav.contact, icon: MessageCircle },
             { id: 'settings', label: t.nav.settings, icon: Settings },
           ].map((tab: { id: string; label: string; icon: any; badge?: number }) => {
             const Icon = tab.icon;
@@ -1331,182 +1296,35 @@ export default function App() {
           </div>
         )}
 
-        {/* ================= FINANCE & LAW TAB (Zakat & Inheritance) ================= */}
+        {/* ================= ZAKAT & INHERITANCE ENCYCLOPEDIA TAB ================= */}
         {activeTab === 'finance' && (
-          <div className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {/* Zakat Calculator */}
-              <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md space-y-4`}>
-                <div className="flex items-center gap-2 border-b pb-3 border-emerald-500/20">
-                  <Calculator className="w-5 h-5 text-amber-500" />
-                  <h3 className="text-xl font-bold">{t.finance.zakatTitle}</h3>
-                </div>
-                <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                  {isArabic
-                    ? `تحسب زكاة المال بنسبة 2.5% عند بلوغ النصاب (حوالي 85 غرام ذهب) وفق: ${selectedMadhhabLabel}.`
-                    : `Calculates 2.5% Zakat on qualifying wealth exceeding Nisab threshold according to ${selectedMadhhabLabel}.`}
-                </p>
-
-                <div className="space-y-3">
-                  <div>
-                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      {isArabic ? 'النقد والأرصدة البنكية ($)' : 'Cash & Bank Balances ($)'}
-                    </label>
-                    <input
-                      type="number"
-                      value={zakatCash}
-                      onChange={(e) => setZakatCash(e.target.value)}
-                      placeholder={isArabic ? 'مثال: 10000' : 'e.g. 10000'}
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-                  <div>
-                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      {isArabic ? 'الذهب المدّخر (بالغرام)' : 'Gold Holdings (grams)'}
-                    </label>
-                    <input
-                      type="number"
-                      value={zakatGold}
-                      onChange={(e) => setZakatGold(e.target.value)}
-                      placeholder={isArabic ? 'مثال: 50' : 'e.g. 50'}
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-                  <div>
-                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      {isArabic ? 'الفضة المدّخرة (بالغرام)' : 'Silver Holdings (grams)'}
-                    </label>
-                    <input
-                      type="number"
-                      value={zakatSilver}
-                      onChange={(e) => setZakatSilver(e.target.value)}
-                      placeholder={isArabic ? 'مثال: 200' : 'e.g. 200'}
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-                  <div>
-                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      {isArabic ? 'عروض التجارة والأصول ($)' : 'Business Assets & Inventory ($)'}
-                    </label>
-                    <input
-                      type="number"
-                      value={zakatBusiness}
-                      onChange={(e) => setZakatBusiness(e.target.value)}
-                      placeholder={isArabic ? 'مثال: 5000' : 'e.g. 5000'}
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/40 text-sm focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-                  <button
-                    type="button"
-                    onClick={calculateZakat}
-                    className="w-full py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
-                  >
-                    {t.finance.calculateZakat}
-                  </button>
-
-                  {zakatResult !== null && (
-                    <div className="p-4 rounded-xl bg-emerald-950 border border-amber-500/50 text-center mt-3">
-                      <p className="text-xs text-emerald-100">
-                        {isArabic ? 'إجمالي الزكاة المستحقة (2.5%):' : 'Total Zakat Due (2.5%):'}
-                      </p>
-                      <p className="text-2xl font-mono font-bold text-amber-400 mt-1" dir="ltr">
-                        ${zakatResult.toFixed(2)}
-                      </p>
-                      {zakatResult === 0 && (
-                        <p className="text-[11px] text-emerald-200/80 mt-1">
-                          {isArabic
-                            ? 'المبلغ لم يبلغ النصاب الشرعي بعد (حوالي 5500$).'
-                            : 'Total wealth is below the approximate Nisab threshold ($5,500).'}
-                        </p>
-                      )}
-                    </div>
-                  )}
-                </div>
-              </div>
-
-              {/* Inheritance Calculator */}
-              <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md space-y-4`}>
-                <div className="flex items-center gap-2 border-b pb-3 border-emerald-500/20">
-                  <ShieldCheck className="w-5 h-5 text-amber-500" />
-                  <h3 className="text-xl font-bold">{t.finance.inheritanceTitle}</h3>
-                </div>
-                <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                  {isArabic
-                    ? `تقدير مبدئي لأنصبة الورثة وفق: ${selectedMadhhabLabel}. يُنصح بمراجعة مختص في الفرائض للحالات الدقيقة.`
-                    : `Calculates illustrative fixed shares and residuary according to ${selectedMadhhabLabel}. Consult a scholar for complex estates.`}
-                </p>
-
-                <div className="space-y-3">
-                  <div>
-                    <label className={`text-xs font-semibold ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      {isArabic ? 'صافي قيمة التركة ($)' : 'Total Net Estate Value ($)'}
-                    </label>
-                    <input
-                      type="number"
-                      value={estateValue}
-                      onChange={(e) => setEstateValue(e.target.value)}
-                      className="w-full mt-1 px-3 py-2 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 text-sm focus:outline-none focus:border-amber-500"
-                    />
-                  </div>
-                  <div className="flex flex-wrap gap-4">
-                    <label className={`flex items-center gap-2 text-xs cursor-pointer ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      <input type="checkbox" checked={hasSpouse} onChange={(e) => setHasSpouse(e.target.checked)} className="accent-amber-500" />
-                      {isArabic ? 'يوجد زوج/زوجة' : 'Has Surviving Spouse'}
-                    </label>
-                    <label className={`flex items-center gap-2 text-xs cursor-pointer ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      <input type="checkbox" checked={hasSons} onChange={(e) => setHasSons(e.target.checked)} className="accent-amber-500" />
-                      {isArabic ? 'يوجد أبناء ذكور' : 'Has Sons'}
-                    </label>
-                    <label className={`flex items-center gap-2 text-xs cursor-pointer ${darkMode ? 'text-emerald-100' : 'text-emerald-900'}`}>
-                      <input type="checkbox" checked={hasDaughters} onChange={(e) => setHasDaughters(e.target.checked)} className="accent-amber-500" />
-                      {isArabic ? 'يوجد بنات' : 'Has Daughters'}
-                    </label>
-                  </div>
-                  <button
-                    type="button"
-                    onClick={calculateInheritance}
-                    className="w-full py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
-                  >
-                    {t.finance.calculateInheritance}
-                  </button>
-
-                  {inheritanceResult && (
-                    <div className="p-4 rounded-xl bg-emerald-950 border border-amber-500/50 space-y-2 mt-3 text-xs text-emerald-100">
-                      <p className="font-bold text-amber-400">{inheritanceResult.methodology}</p>
-                      <div className="flex justify-between border-t border-emerald-800 pt-1">
-                        <span>{isArabic ? 'نصيب الزوج/الزوجة:' : 'Spouse Share:'}</span>
-                        <span className="font-mono font-bold" dir="ltr">${inheritanceResult.spouseShare.toFixed(2)}</span>
-                      </div>
-                      <div className="flex justify-between border-t border-emerald-800 pt-1">
-                        <span>{isArabic ? 'نصيب الأبناء الذكور:' : 'Sons Share:'}</span>
-                        <span className="font-mono font-bold" dir="ltr">${inheritanceResult.sonsShare.toFixed(2)}</span>
-                      </div>
-                      <div className="flex justify-between border-t border-emerald-800 pt-1">
-                        <span>{isArabic ? 'نصيب البنات:' : 'Daughters Share:'}</span>
-                        <span className="font-mono font-bold" dir="ltr">${inheritanceResult.daughtersShare.toFixed(2)}</span>
-                      </div>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-
-            <SyncedSectionNotes
-              sectionId="finance"
-              notes={notes}
-              isArabic={isArabic}
-              darkMode={darkMode}
-              onToggleComplete={handleToggleNoteComplete}
-              onDeleteNote={handleDeleteNote}
-              onQuickAdd={handleQuickAddNote}
-              onOpenNotesTab={() => setActiveTab('notes')}
-            />
-          </div>
+          <ZakatMawarithTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
         )}
 
         {/* ================= TAJWEED (AYMAN SUWAYD) TAB ================= */}
         {activeTab === 'tajweed' && (
           <TajweedTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= MUTUN (TUHFAH & JAZARIYYAH) TAB ================= */}
+        {activeTab === 'mutun' && (
+          <MutunTab
             isArabic={isArabic}
             darkMode={darkMode}
             notes={notes}
@@ -1646,6 +1464,11 @@ export default function App() {
           </div>
         )}
 
+        {/* ================= CONTACT DEVELOPER TAB ================= */}
+        {activeTab === 'contact' && (
+          <ContactDeveloperTab isArabic={isArabic} darkMode={darkMode} />
+        )}
+
         {/* ================= SETTINGS TAB ================= */}
         {activeTab === 'settings' && (
           <div className="space-y-6 max-w-2xl mx-auto">
@@ -1691,6 +1514,187 @@ export default function App() {
                 <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-100 leading-relaxed flex items-start gap-2">
                   <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
                   <span>{t.settings.fiqhDisclaimer}</span>
+                </div>
+              </div>
+
+              {/* Dedicated Highlighted Developer WhatsApp Contact Section */}
+              <div
+                className={`p-5 rounded-2xl border-2 shadow-md space-y-4 ${
+                  darkMode
+                    ? 'bg-emerald-950/90 border-[#25D366]/70'
+                    : 'bg-[#25D366]/10 border-[#25D366]/60'
+                }`}
+              >
+                <div className="flex items-center gap-4">
+                  <div
+                    className="w-14 h-14 rounded-2xl bg-[#25D366] text-white flex items-center justify-center shadow-lg shrink-0"
+                    aria-hidden="true"
+                  >
+                    <WhatsAppIcon className="w-8 h-8" />
+                  </div>
+                  <div className="min-w-0 flex-1 space-y-0.5">
+                    <p
+                      className={`text-xs font-bold uppercase tracking-wide ${
+                        darkMode ? 'text-[#25D366]' : 'text-[#128C7E]'
+                      }`}
+                    >
+                      {isArabic ? 'التواصل مع المطور • واتساب' : 'Developer Contact • WhatsApp'}
+                    </p>
+                    <p
+                      className={`text-xl sm:text-2xl font-mono font-extrabold tracking-wider select-all ${
+                        darkMode ? 'text-white' : 'text-emerald-950'
+                      }`}
+                      dir="ltr"
+                    >
+                      0021653991109
+                    </p>
+                    <p
+                      className={`text-xs font-medium ${
+                        darkMode ? 'text-emerald-200/80' : 'text-emerald-900/80'
+                      }`}
+                    >
+                      <span dir="ltr">Elayba Nizar - Tunisia</span>
+                    </p>
+                  </div>
+                </div>
+
+                <div className="flex flex-col sm:flex-row gap-2.5">
+                  <a
+                    href="https://wa.me/21653991109"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex-1 min-h-[44px] px-4 py-2.5 rounded-xl bg-[#25D366] hover:bg-[#1ebe5d] text-white font-bold text-sm shadow transition flex items-center justify-center gap-2"
+                  >
+                    <WhatsAppIcon className="w-5 h-5 shrink-0" />
+                    <span>{isArabic ? 'مراسلة المطور عبر واتساب' : 'Chat on WhatsApp'}</span>
+                  </a>
+                  <button
+                    type="button"
+                    onClick={handleCopyDevPhone}
+                    className={`min-h-[44px] px-4 py-2.5 rounded-xl border font-bold text-sm transition flex items-center justify-center gap-2 shrink-0 ${
+                      darkMode
+                        ? 'bg-emerald-900 border-emerald-700 text-amber-200 hover:bg-emerald-800'
+                        : 'bg-white border-emerald-300 text-emerald-950 hover:bg-emerald-50'
+                    }`}
+                  >
+                    {copiedDevPhone ? (
+                      <>
+                        <Check className="w-4 h-4 text-[#25D366] shrink-0" />
+                        <span>{isArabic ? 'تم نسخ الرقم' : 'Copied'}</span>
+                      </>
+                    ) : (
+                      <>
+                        <Copy className="w-4 h-4 shrink-0" />
+                        <span>{isArabic ? 'نسخ الرقم' : 'Copy Number'}</span>
+                      </>
+                    )}
+                  </button>
+                </div>
+
+                <button
+                  type="button"
+                  onClick={() => setActiveTab('contact')}
+                  className={`w-full min-h-[44px] px-4 py-2.5 rounded-xl border font-bold text-sm transition flex items-center justify-center gap-2 ${
+                    darkMode
+                      ? 'bg-amber-500/20 border-amber-400/60 text-amber-200 hover:bg-amber-500/30'
+                      : 'bg-amber-50 border-amber-400 text-emerald-950 hover:bg-amber-100'
+                  }`}
+                >
+                  <MessageCircle className="w-4 h-4 shrink-0 text-amber-500" />
+                  <span>
+                    {isArabic
+                      ? 'إرسال رسالة مبوّبة حسب أقسام التطبيق'
+                      : 'Send a Categorized Message by App Section'}
+                  </span>
+                </button>
+              </div>
+
+              {/* Prominent Original Developer Attribution & Quranic Warning Notice */}
+              <div
+                className={`p-5 sm:p-6 rounded-2xl border-2 shadow-lg space-y-4 ${
+                  darkMode
+                    ? 'bg-red-950/45 border-amber-400/90 text-amber-50'
+                    : 'bg-amber-50 border-red-500/70 text-emerald-950'
+                }`}
+                data-testid="developer-attribution-warning"
+              >
+                <div className="flex items-start gap-3">
+                  <div
+                    className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                      darkMode ? 'bg-red-600/30 text-amber-300' : 'bg-red-100 text-red-700'
+                    }`}
+                    aria-hidden="true"
+                  >
+                    <AlertTriangle className="w-6 h-6" />
+                  </div>
+                  <div className="space-y-1">
+                    <h3
+                      className={`text-base sm:text-lg font-extrabold leading-snug ${
+                        darkMode ? 'text-amber-300' : 'text-red-800'
+                      }`}
+                    >
+                      {isArabic
+                        ? 'تنبيه شرعي وأمانة علمية • حفظ اسم ومعلومات المطور الأصلي'
+                        : 'Integrity & Attribution Notice • Preserve Original Developer Credit'}
+                    </h3>
+                    <p className="text-sm sm:text-base font-bold leading-relaxed">
+                      {isArabic
+                        ? 'أي مطوّر آخر يريد إضافة جزء للتطبيق أو تعديله أو البناء عليه، يجب عليه المحافظة على اسم ومعلومات المطور الأصلي كاملةً (Dev by Elayba Nizar - Tunisia • واتساب: 0021653991109). وإلا فإن ذلك يُعدّ سرقةً وتعدّياً على حق غيره، وإثمها كبير، لأن هذا التطبيق أُنشئ خالصاً لوجه الله تعالى وصدقةً جاريةً للمسلمين.'
+                        : 'Any other developer who wishes to add a section to or build upon this app must preserve the original developer’s name and contact details (Dev by Elayba Nizar - Tunisia • WhatsApp: 0021653991109). Removing or hiding them is considered theft and a grave sin, as this app was created purely for the sake of Allah as a free Sadaqah Jariyah.'}
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className={`p-4 rounded-xl border text-center space-y-4 ${
+                    darkMode
+                      ? 'bg-emerald-950/85 border-amber-400/50 text-amber-200'
+                      : 'bg-white border-amber-400 text-emerald-950'
+                  }`}
+                  dir="rtl"
+                >
+                  <div className="space-y-1.5">
+                    <p className="font-arabic text-lg sm:text-xl font-bold leading-loose">
+                      ﴿لَا تَحْسَبَنَّ الَّذِينَ يَفْرَحُونَ بِمَا أَتَوا وَّيُحِبُّونَ أَن يُحْمَدُوا بِمَا لَمْ يَفْعَلُوا فَلَا تَحْسَبَنَّهُم بِمَفَازَةٍ مِّنَ الْعَذَابِ ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ﴾
+                    </p>
+                    <p
+                      className={`text-xs font-bold ${
+                        darkMode ? 'text-amber-300/90' : 'text-red-800'
+                      }`}
+                    >
+                      [سورة آل عمران: الآية ١٨٨ — في وعيد من ينسب لنفسه عمل غيره]
+                    </p>
+                  </div>
+
+                  <div
+                    className={`pt-3 border-t space-y-1.5 ${
+                      darkMode ? 'border-amber-400/25' : 'border-amber-300'
+                    }`}
+                  >
+                    <p className="font-arabic text-lg sm:text-xl font-bold leading-loose">
+                      ﴿وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا جَزَاءً بِمَا كَسَبَا نَكَالًا مِّنَ اللَّهِ ۗ وَاللَّهُ عَزِيزٌ حَكِيمٌ﴾
+                    </p>
+                    <p
+                      className={`text-xs font-bold ${
+                        darkMode ? 'text-amber-300/90' : 'text-red-800'
+                      }`}
+                    >
+                      [سورة المائدة: الآية ٣٨ — في عظم جرم السرقة]
+                    </p>
+                  </div>
+                </div>
+
+                <div
+                  className={`pt-2 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-bold ${
+                    darkMode
+                      ? 'border-amber-400/30 text-amber-200'
+                      : 'border-red-300 text-emerald-900'
+                  }`}
+                >
+                  <span dir="ltr">Dev by Elayba Nizar - Tunisia</span>
+                  <span dir="ltr" className="font-mono">
+                    WhatsApp: 0021653991109
+                  </span>
                 </div>
               </div>
 
@@ -1884,4 +1888,17 @@ export default function App() {
 
 function BotIcon(props: any) {
   return <Sparkles {...props} />;
+}
+
+function WhatsAppIcon({ className = 'w-5 h-5' }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20.52 3.48A11.86 11.86 0 0 0 12.06 0C5.47 0 .1 5.37.1 11.96c0 2.11.55 4.17 1.6 5.99L0 24l6.2-1.62a11.94 11.94 0 0 0 5.86 1.5h.01c6.59 0 11.96-5.37 11.96-11.96 0-3.2-1.25-6.2-3.51-8.44ZM12.07 21.86h-.01a9.9 9.9 0 0 1-5.05-1.38l-.36-.22-3.68.96.98-3.58-.24-.37a9.89 9.89 0 0 1-1.52-5.31c0-5.47 4.45-9.92 9.92-9.92 2.65 0 5.14 1.03 7.01 2.91a9.86 9.86 0 0 1 2.91 7.01c0 5.47-4.45 9.9-9.96 9.9Zm5.44-7.43c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.65.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.08-.15-.67-1.62-.92-2.22-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.22 3.08.15.2 2.1 3.21 5.09 4.5.71.31 1.27.49 1.7.63.72.23 1.37.2 1.88.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z" />
+    </svg>
+  );
 }

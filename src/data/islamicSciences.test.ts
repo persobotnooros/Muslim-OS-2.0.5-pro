@@ -6,6 +6,7 @@ import {
   TAJWEED_QUIZ_QUESTIONS,
 } from './tajweedData';
 import {
+  NAHW_GROUPS,
   NAHW_AJURRUMIYYAH_CHAPTERS,
   NAHW_QUIZ_QUESTIONS,
 } from './nahwData';
@@ -39,12 +40,17 @@ test('Tajweed dataset covers all 17 Makharij across the 5 main articulation area
   }
 });
 
-test('Nahw Al-Ajurrumiyyah dataset includes verbatim Matn quotes, I’rab breakdowns, and quizzes', () => {
-  assert.equal(NAHW_AJURRUMIYYAH_CHAPTERS.length, 5);
-  for (const chapter of NAHW_AJURRUMIYYAH_CHAPTERS) {
+test('Nahw Al-Ajurrumiyyah dataset includes all 26 chapters, 6 groups, verbatim Matn quotes, I’rab breakdowns, and quizzes', () => {
+  assert.equal(NAHW_GROUPS.length, 6);
+  const validGroupIds = new Set(NAHW_GROUPS.map((g) => g.id));
+
+  assert.equal(NAHW_AJURRUMIYYAH_CHAPTERS.length, 26);
+  NAHW_AJURRUMIYYAH_CHAPTERS.forEach((chapter, idx) => {
+    assert.equal(chapter.order, idx + 1);
+    assert.ok(validGroupIds.has(chapter.groupId), `Invalid groupId on ${chapter.id}`);
     assert.ok(chapter.sections.length >= 1);
     for (const section of chapter.sections) {
-      assert.ok(section.matnQuoteAr.includes('«'));
+      assert.ok(section.matnQuoteAr.includes('«'), `Missing verbatim quote marker on ${chapter.id}`);
       assert.ok(section.summaryPointsAr.length >= 2);
       assert.ok(section.examples.length >= 1);
       for (const ex of section.examples) {
@@ -52,19 +58,23 @@ test('Nahw Al-Ajurrumiyyah dataset includes verbatim Matn quotes, I’rab breakd
         assert.ok(ex.irabBreakdownAr.length > 0);
       }
     }
-  }
-  assert.ok(NAHW_QUIZ_QUESTIONS.length >= 4);
+  });
+
+  assert.ok(NAHW_QUIZ_QUESTIONS.length >= 8);
   for (const q of NAHW_QUIZ_QUESTIONS) {
     assert.ok(q.correctIndex >= 0 && q.correctIndex < q.optionsAr.length);
     assert.equal(q.optionsAr.length, q.optionsEn.length);
   }
 });
 
-test('Fiqh comparative dataset covers all 5 Madhhabs with source books on every topic', () => {
+test('Fiqh comparative dataset covers all 5 Madhhabs across 18 detailed topics with source books', () => {
   const schoolIds: FiqhSchoolId[] = ['hanafi', 'maliki', 'shafii', 'hanbali', 'jafari'];
   assert.equal(FIQH_SCHOOLS.length, 5);
-  assert.ok(FIQH_CATEGORIES.some((c) => c.id === 'all'));
-  assert.ok(FIQH_TOPICS.length >= 6);
+  assert.deepEqual(
+    FIQH_CATEGORIES.map((c) => c.id),
+    ['all', 'taharah', 'salah', 'zakah_siyam', 'hajj', 'muamalat_family']
+  );
+  assert.equal(FIQH_TOPICS.length, 18);
 
   for (const topic of FIQH_TOPICS) {
     assert.ok(topic.evidenceAr.length > 0);
@@ -77,10 +87,12 @@ test('Fiqh comparative dataset covers all 5 Madhhabs with source books on every 
   }
 });
 
-test('filterFiqhTopics filters accurately by category and Arabic/English query', () => {
-  const salahOnly = filterFiqhTopics(FIQH_TOPICS, 'salah', '');
-  assert.ok(salahOnly.length >= 2);
-  assert.ok(salahOnly.every((t) => t.category === 'salah'));
+test('filterFiqhTopics filters accurately across all 5 categories and Arabic/English queries', () => {
+  assert.equal(filterFiqhTopics(FIQH_TOPICS, 'taharah', '').length, 4);
+  assert.equal(filterFiqhTopics(FIQH_TOPICS, 'salah', '').length, 5);
+  assert.equal(filterFiqhTopics(FIQH_TOPICS, 'zakah_siyam', '').length, 4);
+  assert.equal(filterFiqhTopics(FIQH_TOPICS, 'hajj', '').length, 2);
+  assert.equal(filterFiqhTopics(FIQH_TOPICS, 'muamalat_family', '').length, 3);
 
   const qSearch = filterFiqhTopics(FIQH_TOPICS, 'all', 'الوضوء');
   assert.ok(qSearch.length >= 2);
