@@ -22,6 +22,7 @@ import {
   Pause,
   SkipBack,
   SkipForward,
+  Compass,
 } from 'lucide-react';
 import { SURAHS } from '../data/islamicData';
 import { buildQuranComUrl } from '../utils/mosqueUtils';
@@ -59,6 +60,12 @@ import {
   type TafsirAyahEntry,
   type TafsirEdition,
 } from '../utils/quranApi';
+import {
+  TajweedColoredText,
+  TajweedColorLegend,
+  type TajweedRuleKind,
+} from '../utils/tajweedColorizer';
+import { RecitationRecorder } from './RecitationRecorder';
 
 interface QuranTabProps {
   isArabic: boolean;
@@ -120,6 +127,11 @@ export default function QuranTab({
     return Number.isFinite(saved) && saved >= 20 && saved <= 44 ? saved : 28;
   });
   const [showTranslation, setShowTranslation] = useState<boolean>(!isArabic);
+  const [tajweedColorMode, setTajweedColorMode] = useState<boolean>(true);
+  const [tajweedFilterRule, setTajweedFilterRule] = useState<'all' | TajweedRuleKind>('all');
+  const [autoFollowRecitation, setAutoFollowRecitation] = useState<boolean>(true);
+  const [continuousRecitation, setContinuousRecitation] = useState<boolean>(true);
+  const ayahRefs = useRef<Map<string, HTMLElement>>(new Map());
 
   // Riwayah & Reciters Audio selection
   const [selectedReciterId, setSelectedReciterId] = useState<string>(() => {
@@ -367,6 +379,60 @@ export default function QuranTab({
     return pageContent?.ayahs || [];
   }, [readerSource, surahContent, pageContent]);
 
+  // Recitation Tracking: Proportional ayah position during whole-Surah playback
+  const estimatedSurahAyah = useMemo(() => {
+    if (playingKey?.startsWith('surah:') && audioProgress.duration > 0 && activeAyahs.length > 0) {
+      const hasPrecedingBasmala = playingSurahNum !== 1 && playingSurahNum !== 9;
+      const basmalaWeight = hasPrecedingBasmala ? 35 : 0;
+      const totalWeight = activeAyahs.reduce((sum, a) => sum + (a.text.length + 15), basmalaWeight);
+      const progressFraction = Math.max(0, Math.min(1, audioProgress.currentTime / audioProgress.duration));
+
+      let accumulated = basmalaWeight / totalWeight;
+      if (progressFraction <= accumulated) {
+        return activeAyahs[0].numberInSurah;
+      }
+      for (const a of activeAyahs) {
+        accumulated += (a.text.length + 15) / totalWeight;
+        if (progressFraction <= accumulated) {
+          return a.numberInSurah;
+        }
+      }
+      return activeAyahs[activeAyahs.length - 1].numberInSurah;
+    }
+    return null;
+  }, [playingKey, audioProgress.currentTime, audioProgress.duration, activeAyahs, playingSurahNum]);
+
+  // Active reciting ayah number (exact in verse-by-verse mode, estimated in full-Surah mode)
+  const activeRecitingAyahNumber = useMemo(() => {
+    if (playingKey && playingKey.includes(':') && !playingKey.startsWith('surah:')) {
+      const parts = playingKey.split(':');
+      return Number(parts[1]);
+    }
+    return estimatedSurahAyah;
+  }, [playingKey, estimatedSurahAyah]);
+
+  const activeRecitingSurahNumber = useMemo(() => {
+    if (playingKey && playingKey.includes(':') && !playingKey.startsWith('surah:')) {
+      const parts = playingKey.split(':');
+      return Number(parts[0]);
+    }
+    return playingSurahNum;
+  }, [playingKey, playingSurahNum]);
+
+  const activeRecitingAyahKey = useMemo(() => {
+    if (!activeRecitingSurahNumber || !activeRecitingAyahNumber) return null;
+    return `${activeRecitingSurahNumber}:${activeRecitingAyahNumber}`;
+  }, [activeRecitingSurahNumber, activeRecitingAyahNumber]);
+
+  // Auto-scroll follow active recitation
+  useEffect(() => {
+    if (!autoFollowRecitation || !activeRecitingAyahKey) return;
+    const el = ayahRefs.current.get(activeRecitingAyahKey);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }
+  }, [activeRecitingAyahKey, autoFollowRecitation]);
+
   const currentTafsirEntry = useMemo(() => {
     if (!selectedAyah || tafsirEntries.length === 0) return null;
     const exact = tafsirEntries.find((e) => e.ayah === selectedAyah.numberInSurah);
@@ -586,6 +652,18 @@ export default function QuranTab({
         });
       };
       audio.onended = () => {
+        if (continuousRecitation) {
+          const idx = activeAyahs.findIndex(
+            (a) =>
+              a.surahNumber === ayah.surahNumber &&
+              a.numberInSurah === ayah.numberInSurah
+          );
+          if (idx >= 0 && idx < activeAyahs.length - 1) {
+            const nextAyah = activeAyahs[idx + 1];
+            void handlePlayAyahAudio(nextAyah);
+            return;
+          }
+        }
         setPlayingKey(null);
         setIsAudioPaused(false);
       };
@@ -604,6 +682,14 @@ export default function QuranTab({
     } finally {
       setAudioLoadingKey(null);
     }
+  };
+
+  const startContinuousRecitation = (fromAyah?: QuranAyah) => {
+    if (activeAyahs.length === 0) return;
+    const startAyah = fromAyah || selectedAyah || activeAyahs[0];
+    setContinuousRecitation(true);
+    setAutoFollowRecitation(true);
+    void handlePlayAyahAudio(startAyah);
   };
 
   // Actions
@@ -933,17 +1019,66 @@ export default function QuranTab({
                 </div>
               </div>
 
-              <button
-                type="button"
-                onClick={() => {
-                  setSelectedModalRiwayahId(activeReciter.riwayahId);
-                  setShowRiwayahModal(true);
-                }}
-                className="px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 shrink-0 transition"
-              >
-                <Volume2 className="w-3.5 h-3.5" />
-                <span>{isArabic ? 'تغيير القارئ والرواية' : 'Change Reciter / Riwayah'}</span>
-              </button>
+              <div className="flex flex-wrap items-center gap-2">
+                {/* Active Reciting Verse Tracker Pill */}
+                {activeRecitingAyahNumber && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (activeRecitingAyahKey) {
+                        ayahRefs.current.get(activeRecitingAyahKey)?.scrollIntoView({
+                          behavior: 'smooth',
+                          block: 'center',
+                        });
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs shadow transition shrink-0"
+                    title={isArabic ? 'انقر للانتقال للآية التي تُتلى حالياً' : 'Click to jump to currently recited Ayah'}
+                  >
+                    <Volume2 className="w-3.5 h-3.5 animate-pulse" />
+                    <span>
+                      {isArabic
+                        ? `تتبع التلاوة: الآية ﴿${toArabicDigits(activeRecitingAyahNumber)}﴾`
+                        : `Tracking Ayah ${activeRecitingAyahNumber}`}
+                    </span>
+                  </button>
+                )}
+
+                {/* Auto-Follow Toggle */}
+                <button
+                  type="button"
+                  onClick={() => setAutoFollowRecitation((v) => !v)}
+                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition flex items-center gap-1.5 shrink-0 ${
+                    autoFollowRecitation
+                      ? 'bg-emerald-600 text-white border-emerald-500'
+                      : 'bg-emerald-900/60 text-amber-200 border-emerald-700 hover:border-amber-400'
+                  }`}
+                  title={isArabic ? 'تفعيل أو إيقاف التمرير التلقائي مع التلاوة' : 'Toggle auto-scroll with recitation'}
+                >
+                  <Compass className="w-3.5 h-3.5" />
+                  <span>
+                    {autoFollowRecitation
+                      ? isArabic
+                        ? 'التتبع التلقائي: مفعّل'
+                        : 'Auto-Follow: ON'
+                      : isArabic
+                      ? 'التتبع التلقائي: معطّل'
+                      : 'Auto-Follow: OFF'}
+                  </span>
+                </button>
+
+                <button
+                  type="button"
+                  onClick={() => {
+                    setSelectedModalRiwayahId(activeReciter.riwayahId);
+                    setShowRiwayahModal(true);
+                  }}
+                  className="px-3 py-1.5 rounded-xl bg-emerald-900 hover:bg-emerald-800 border border-amber-500/40 text-amber-300 text-xs font-bold flex items-center gap-1.5 shrink-0 transition"
+                >
+                  <Volume2 className="w-3.5 h-3.5" />
+                  <span>{isArabic ? 'تغيير القارئ والرواية' : 'Change Reciter / Riwayah'}</span>
+                </button>
+              </div>
             </div>
 
             {/* Seek / Time Progress */}
@@ -1374,6 +1509,63 @@ export default function QuranTab({
                 </button>
               </div>
 
+              {/* Tajweed Color-Coding Toggle (self-test hide/show) */}
+              <button
+                type="button"
+                onClick={() => setTajweedColorMode((v) => !v)}
+                className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold transition ${
+                  tajweedColorMode
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : darkMode
+                    ? 'bg-emerald-950 text-amber-200 border-emerald-700 hover:border-amber-400'
+                    : 'bg-white text-emerald-900 border-emerald-300 hover:bg-emerald-50'
+                }`}
+              >
+                {tajweedColorMode
+                  ? isArabic
+                    ? 'إخفاء ألوان التجويد (اختبار)'
+                    : 'Hide Tajweed Colors'
+                  : isArabic
+                  ? 'إظهار تلوين التجويد'
+                  : 'Show Tajweed Colors'}
+              </button>
+
+              {/* Play & Track Recitation Button */}
+              <button
+                type="button"
+                onClick={() => startContinuousRecitation()}
+                className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 font-extrabold text-xs flex items-center gap-1.5 transition shadow"
+                title={isArabic ? 'بدء التلاوة المتواصلة وتتبع الآيات تلقائياً' : 'Start continuous verse recitation & tracking'}
+              >
+                <Play className="w-3.5 h-3.5 fill-current" />
+                <span>{isArabic ? 'تتبع التلاوة آية بآية' : 'Track Recitation'}</span>
+              </button>
+
+              {/* Auto-Follow Toggle in Reader Toolbar */}
+              <button
+                type="button"
+                onClick={() => setAutoFollowRecitation((v) => !v)}
+                className={`px-2.5 py-1.5 rounded-lg border text-xs font-bold transition flex items-center gap-1 ${
+                  autoFollowRecitation
+                    ? 'bg-emerald-600 text-white border-emerald-500'
+                    : darkMode
+                    ? 'bg-emerald-950 text-amber-200 border-emerald-700'
+                    : 'bg-white text-emerald-900 border-emerald-300'
+                }`}
+                title={isArabic ? 'التمرير التلقائي مع تلاوة الآيات' : 'Auto-scroll following the recitation'}
+              >
+                <Compass className="w-3.5 h-3.5" />
+                <span>
+                  {autoFollowRecitation
+                    ? isArabic
+                      ? 'التتبع: مفعّل'
+                      : 'Follow: ON'
+                    : isArabic
+                    ? 'التتبع: معطّل'
+                    : 'Follow: OFF'}
+                </span>
+              </button>
+
               {/* Font size */}
               <div className="flex items-center gap-1 border border-emerald-600/40 rounded-lg px-1.5 py-1 text-xs">
                 <button
@@ -1505,6 +1697,16 @@ export default function QuranTab({
                 {/* MUSHAF FLOW MODE */}
                 {!readerLoading && !readerError && readerLayout === 'mushaf' && activeAyahs.length > 0 && (
                   <div className="space-y-4">
+                    {tajweedColorMode && (
+                      <TajweedColorLegend
+                        isArabic={isArabic}
+                        darkMode={darkMode}
+                        activeFilter={tajweedFilterRule}
+                        onSelectFilter={setTajweedFilterRule}
+                        onToggleEnabled={() => setTajweedColorMode((v) => !v)}
+                        enabled={tajweedColorMode}
+                      />
+                    )}
                     {/* Bismillah banner for Surah view (except Surah 1 where it is Ayah 1, and Surah 9) */}
                     {readerSource === 'surah' &&
                       activeSurahNumber !== 1 &&
@@ -1528,8 +1730,14 @@ export default function QuranTab({
                           selectedAyah?.numberInSurah === ayah.numberInSurah;
                         const showInlineSurahHeader =
                           readerSource === 'page' && ayah.numberInSurah === 1;
+                        const isThisAyahReciting =
+                          activeRecitingAyahNumber === ayah.numberInSurah &&
+                          activeRecitingSurahNumber === ayah.surahNumber &&
+                          (playingKey !== null || isAudioPaused);
+                        const ayahKey = `${ayah.surahNumber}:${ayah.numberInSurah}`;
+
                         return (
-                          <React.Fragment key={`${ayah.surahNumber}-${ayah.numberInSurah}`}>
+                          <React.Fragment key={ayahKey}>
                             {showInlineSurahHeader && (
                               <span className="block my-4 py-2.5 px-4 rounded-xl bg-emerald-950 text-amber-300 border border-amber-500/40 text-center text-xl">
                                 <span className="block">{formatSurahTitleAr(ayah.surahNameAr || '')}</span>
@@ -1542,23 +1750,46 @@ export default function QuranTab({
                             )}
                             <button
                               type="button"
+                              ref={(el) => {
+                                if (el) ayahRefs.current.set(ayahKey, el);
+                                else ayahRefs.current.delete(ayahKey);
+                              }}
                               onClick={() => handleSelectAyah(ayah, true)}
-                              className={`inline text-right rounded-lg px-1 transition cursor-pointer ${
-                                isSelected
+                              className={`inline text-right rounded-xl px-1.5 py-0.5 transition-all duration-200 cursor-pointer ${
+                                isThisAyahReciting
                                   ? darkMode
-                                    ? 'bg-amber-500/25 text-amber-100'
-                                    : 'bg-amber-200/75 text-emerald-950'
+                                    ? 'bg-amber-400/30 text-amber-100 ring-2 ring-amber-400 shadow-xl font-bold'
+                                    : 'bg-amber-100 text-emerald-950 ring-2 ring-amber-500 shadow-md font-bold'
+                                  : isSelected
+                                  ? darkMode
+                                    ? 'bg-amber-500/25 text-amber-100 ring-1 ring-amber-400/40'
+                                    : 'bg-amber-200/75 text-emerald-950 ring-1 ring-amber-400'
                                   : darkMode
                                     ? 'hover:bg-emerald-800/60'
                                     : 'hover:bg-amber-100/70'
                               }`}
                               title={
                                 isArabic
-                                  ? `انقر لعرض تفسير الآية ${ayah.numberInSurah}`
-                                  : `Click to open Tafsir for Ayah ${ayah.numberInSurah}`
+                                  ? `الآية ${ayah.numberInSurah} • انقر للتفسير أو التلاوة`
+                                  : `Ayah ${ayah.numberInSurah} • Click for Tafsir`
                               }
                             >
-                              {ayah.text}{' '}
+                              {isThisAyahReciting && (
+                                <span
+                                  className="inline-flex items-center gap-1 mx-1 px-2 py-0.5 rounded-full bg-amber-500 text-emerald-950 text-[10px] font-black animate-pulse align-middle"
+                                  aria-label={isArabic ? 'يتلو الآن' : 'Reciting'}
+                                >
+                                  <Volume2 className="w-3 h-3" />
+                                  <span>{isArabic ? 'يتلو الآن' : 'Reciting'}</span>
+                                </span>
+                              )}
+                              <TajweedColoredText
+                                text={ayah.text}
+                                enabled={tajweedColorMode}
+                                darkMode={darkMode}
+                                filterRule={tajweedFilterRule}
+                                isArabic={isArabic}
+                              />{' '}
                               <span className="text-amber-600 dark:text-amber-400 text-[0.78em] font-semibold mx-0.5 whitespace-nowrap">
                                 ﴿{toArabicDigits(ayah.numberInSurah)}﴾
                               </span>{' '}
@@ -1570,8 +1801,8 @@ export default function QuranTab({
 
                     <p className="text-[11px] text-center opacity-70 pt-3 border-t border-amber-500/25">
                       {isArabic
-                        ? 'انقر على أي آية لعرض تفسيرها مباشرة من المكتبة المدمجة.'
-                        : 'Click any verse to open its Tafsir immediately in the panel.'}
+                        ? 'انقر على أي آية لعرض تفسيرها، أو استخدم زر تتبع التلاوة لمتابعة القراءة تلقائياً.'
+                        : 'Click any verse for Tafsir, or use Track Recitation for automatic synchronized reading.'}
                     </p>
                   </div>
                 )}
@@ -1597,22 +1828,40 @@ export default function QuranTab({
                       const audioKey = `${ayah.surahNumber}:${ayah.numberInSurah}`;
                       const isPlaying = playingKey === audioKey;
                       const isAudioLoading = audioLoadingKey === audioKey;
+                      const isThisAyahReciting =
+                        activeRecitingAyahNumber === ayah.numberInSurah &&
+                        activeRecitingSurahNumber === ayah.surahNumber &&
+                        (playingKey !== null || isAudioPaused);
 
                       return (
                         <div
                           key={audioKey}
-                          className={`py-4 px-2 rounded-xl transition ${
-                            isSelected
+                          ref={(el) => {
+                            if (el) ayahRefs.current.set(audioKey, el);
+                            else ayahRefs.current.delete(audioKey);
+                          }}
+                          className={`py-4 px-3 rounded-2xl transition-all duration-200 border-2 ${
+                            isThisAyahReciting
+                              ? 'border-amber-400 ring-2 ring-amber-400/50 bg-amber-500/15 dark:bg-amber-950/70 shadow-xl'
+                              : isSelected
                               ? darkMode
-                                ? 'bg-amber-500/15'
-                                : 'bg-amber-100/60'
-                              : ''
+                                ? 'border-amber-500/40 bg-amber-500/10'
+                                : 'border-amber-300 bg-amber-50/70'
+                              : 'border-transparent'
                           }`}
                         >
                           <div className="flex items-center justify-between gap-2 mb-2 text-xs">
-                            <span className="px-2 py-0.5 rounded bg-emerald-950 text-amber-300 font-bold" dir="ltr">
-                              {ayah.surahNumber}:{ayah.numberInSurah}
-                            </span>
+                            <div className="flex items-center gap-2">
+                              <span className="px-2 py-0.5 rounded bg-emerald-950 text-amber-300 font-bold" dir="ltr">
+                                {ayah.surahNumber}:{ayah.numberInSurah}
+                              </span>
+                              {isThisAyahReciting && (
+                                <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-amber-500 text-emerald-950 font-black text-[10px] animate-pulse">
+                                  <Volume2 className="w-3 h-3" />
+                                  <span>{isArabic ? 'يتلو الآن' : 'Reciting'}</span>
+                                </span>
+                              )}
+                            </div>
                             <div className="flex items-center gap-1.5">
                               <button
                                 type="button"
@@ -1662,7 +1911,13 @@ export default function QuranTab({
                             dir="rtl"
                             style={{ fontSize: `${fontSize}px` }}
                           >
-                            {ayah.text}{' '}
+                            <TajweedColoredText
+                              text={ayah.text}
+                              enabled={tajweedColorMode}
+                              darkMode={darkMode}
+                              filterRule={tajweedFilterRule}
+                              isArabic={isArabic}
+                            />{' '}
                             <span className="text-amber-600 dark:text-amber-400 text-[0.75em]">
                               ﴿{toArabicDigits(ayah.numberInSurah)}﴾
                             </span>
@@ -1681,6 +1936,18 @@ export default function QuranTab({
                         </div>
                       );
                     })}
+                  </div>
+                )}
+
+                {!readerLoading && !readerError && activeAyahs.length > 0 && (
+                  <div className="pt-4 mt-4 border-t border-amber-500/20">
+                    <RecitationRecorder
+                      isArabic={isArabic}
+                      darkMode={darkMode}
+                      referenceAudioUrl={buildSurahAudioUrl(activeReciter, activeSurahNumber)}
+                      referenceLabelAr={`قارئ المقارنة: ${activeReciter.nameAr}`}
+                      referenceLabelEn={`Reference: ${activeReciter.nameEn}`}
+                    />
                   </div>
                 )}
               </div>
@@ -1870,6 +2137,26 @@ export default function QuranTab({
                   <p className="font-arabic text-base sm:text-lg leading-loose text-right" dir="rtl">
                     {selectedAyah.text} ﴿{toArabicDigits(selectedAyah.numberInSurah)}﴾
                   </p>
+                  <div className="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-amber-500/20 text-xs">
+                    <button
+                      type="button"
+                      onClick={() => void handlePlayAyahAudio(selectedAyah)}
+                      className="px-2.5 py-1 rounded-lg bg-emerald-700 hover:bg-emerald-600 text-white font-bold inline-flex items-center gap-1 transition"
+                      title={isArabic ? 'تشغيل تلاوة هذه الآية' : 'Play this Ayah audio'}
+                    >
+                      <Play className="w-3 h-3 fill-current" />
+                      <span>{isArabic ? 'استماع للآية' : 'Play Ayah'}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => startContinuousRecitation(selectedAyah)}
+                      className="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold inline-flex items-center gap-1 transition"
+                      title={isArabic ? 'بدء التتبع التلقائي للتلاوة من هذه الآية' : 'Track continuous recitation from this Ayah'}
+                    >
+                      <Volume2 className="w-3 h-3" />
+                      <span>{isArabic ? 'تتبع التلاوة من هنا' : 'Track from here'}</span>
+                    </button>
+                  </div>
                 </div>
               )}
 

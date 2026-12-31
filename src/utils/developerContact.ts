@@ -11,6 +11,7 @@ export type ContactCategoryId =
   | 'nahw'
   | 'fiqh'
   | 'aqidah'
+  | 'study'
   | 'adhkar'
   | 'fasting'
   | 'finance'
@@ -78,6 +79,13 @@ export const CONTACT_CATEGORIES: ContactCategoryOption[] = [
     labelEn: 'Islamic Creed (Aqidah)',
     descAr: 'التوحيد، أركان الإيمان، التفاسير، أو المراجع',
     descEn: 'Tawheed, pillars of Iman, tafsirs, or references',
+  },
+  {
+    id: 'study',
+    labelAr: 'أدوات طالب العلم والمراجعة',
+    labelEn: 'Student Toolkit & Review',
+    descAr: 'متتبع الأوراد، البطاقات، دفتر الفوائد، مؤقت الجلسات، أو الاختبارات',
+    descEn: 'Wird tracker, flashcards, Fawaid notebook, timer, or quizzes',
   },
   {
     id: 'prayer',

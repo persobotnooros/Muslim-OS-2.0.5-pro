@@ -17,6 +17,7 @@ import {
   Search,
   RefreshCw,
   Award,
+  GraduationCap,
   BookMarked,
   Send,
   HelpCircle,
@@ -64,6 +65,7 @@ import ZakatMawarithTab from './components/ZakatMawarithTab';
 import NahwTab from './components/NahwTab';
 import FiqhTab from './components/FiqhTab';
 import AqidahTab from './components/AqidahTab';
+import StudyToolkitTab from './components/StudyToolkitTab';
 import DualHijriCalendar from './components/DualHijriCalendar';
 import DateConverterModal from './components/DateConverterModal';
 import InteractiveQiblaCompass from './components/InteractiveQiblaCompass';
@@ -104,10 +106,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'aqidah', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'contact', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'aqidah', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'contact', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -734,6 +736,7 @@ export default function App() {
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
             { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
             { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
+            { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
             { id: 'finance', label: t.nav.finance, icon: BookMarked },
@@ -1334,6 +1337,7 @@ export default function App() {
             onDeleteNote={handleDeleteNote}
             onQuickAddNote={handleQuickAddNote}
             onOpenNotesTab={() => setActiveTab('notes')}
+            onOpenAppTab={(tab) => setActiveTab(tab)}
           />
         )}
 
@@ -1376,6 +1380,11 @@ export default function App() {
             onQuickAddNote={handleQuickAddNote}
             onOpenNotesTab={() => setActiveTab('notes')}
           />
+        )}
+
+        {/* ================= STUDENT TOOLKIT TAB ================= */}
+        {activeTab === 'study' && (
+          <StudyToolkitTab isArabic={isArabic} darkMode={darkMode} />
         )}
 
         {/* ================= KNOWLEDGE & HADITH TAB ================= */}

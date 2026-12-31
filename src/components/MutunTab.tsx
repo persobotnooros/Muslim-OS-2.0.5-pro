@@ -26,6 +26,8 @@ import {
   type MatnVerse,
 } from '../data/mutunData';
 import { SyncedSectionNotes } from './SyncedSectionNotes';
+import { MutunMemorizerPanel } from './MutunMemorizerPanel';
+import { GRADUATED_MUTUN_ROADMAP } from '../data/studyToolkitData';
 import type { AppSectionId, NoteRecord } from '../utils/smartNotes';
 
 interface MutunTabProps {
@@ -36,13 +38,14 @@ interface MutunTabProps {
   onDeleteNote: (id: string) => void;
   onQuickAddNote: (content: string, contextSection?: Exclude<AppSectionId, 'dashboard'>) => void;
   onOpenNotesTab: () => void;
+  onOpenAppTab?: (tab: 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'knowledge') => void;
 }
 
 const STORAGE_MUTUN_DONE = 'muslim_os_mutun_done_v1';
 const STORAGE_MUTUN_BOOKMARKS = 'muslim_os_mutun_bookmarks_v1';
 const STORAGE_MUTUN_BOOKMARK_META = 'muslim_os_mutun_bookmark_meta_v1';
 
-type MutunViewMode = 'study' | 'bookmarks' | 'quiz';
+type MutunViewMode = 'study' | 'memorizer' | 'roadmap' | 'bookmarks' | 'quiz';
 type MemorizeMaskMode = 'none' | 'ajuz' | 'full';
 
 interface BookmarkSnapshot {
@@ -72,6 +75,7 @@ export default function MutunTab({
   onDeleteNote,
   onQuickAddNote,
   onOpenNotesTab,
+  onOpenAppTab,
 }: MutunTabProps) {
   const [activeMatnId, setActiveMatnId] = useState<MatnId>('tuhfah');
   const [viewMode, setViewMode] = useState<MutunViewMode>('study');
@@ -450,6 +454,40 @@ export default function MutunTab({
             >
               <BookOpen className="w-4 h-4 shrink-0" />
               <span>{isArabic ? 'المتن والتفسير' : 'Text & Tafsir'}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'memorizer'}
+              onClick={() => setViewMode('memorizer')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+                viewMode === 'memorizer'
+                  ? 'bg-amber-500 text-emerald-950 shadow'
+                  : darkMode
+                  ? 'bg-emerald-950/70 text-amber-100 border border-emerald-800 hover:bg-emerald-800/70'
+                  : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+              }`}
+            >
+              <RotateCcw className="w-4 h-4 shrink-0" />
+              <span>{isArabic ? 'مُحفّظ الأبيات اليومي' : 'Daily Memorizer'}</span>
+            </button>
+
+            <button
+              type="button"
+              role="tab"
+              aria-selected={viewMode === 'roadmap'}
+              onClick={() => setViewMode('roadmap')}
+              className={`px-4 py-2 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+                viewMode === 'roadmap'
+                  ? 'bg-amber-500 text-emerald-950 shadow'
+                  : darkMode
+                  ? 'bg-emerald-950/70 text-amber-100 border border-emerald-800 hover:bg-emerald-800/70'
+                  : 'bg-emerald-50 text-emerald-900 border border-emerald-200 hover:bg-emerald-100'
+              }`}
+            >
+              <ScrollText className="w-4 h-4 shrink-0" />
+              <span>{isArabic ? 'خريطة المتون المتدرجة' : 'Learning Roadmap'}</span>
             </button>
 
             <button
@@ -1044,6 +1082,102 @@ export default function MutunTab({
                     </p>
                   )}
                 </div>
+              );
+            })}
+          </div>
+        </div>
+      )}
+
+      {/* DAILY MEMORIZER PANEL */}
+      {viewMode === 'memorizer' && (
+        <MutunMemorizerPanel
+          matnId={activeMatn.id}
+          matnTitleAr={activeMatn.titleAr}
+          matnTitleEn={activeMatn.titleEn}
+          chapters={loadedChapters}
+          isArabic={isArabic}
+          darkMode={darkMode}
+        />
+      )}
+
+      {/* GRADUATED MUTUN ROADMAP */}
+      {viewMode === 'roadmap' && (
+        <div className="space-y-4" data-testid="mutun-graduated-roadmap">
+          <div className={`p-5 rounded-2xl ${cardBg} shadow-sm space-y-1.5`}>
+            <h3 className={`text-base sm:text-lg font-extrabold ${headingText}`}>
+              {isArabic
+                ? 'خريطة المتون المتدرجة لطالب العلم (مبتدئ ← متوسط ← متقدم)'
+                : 'Graduated Mutun Learning Roadmap'}
+            </h3>
+            <p className={`text-xs sm:text-sm ${mutedText}`}>
+              {isArabic
+                ? 'مسارات تعليمية متدرجة وموثوقة في التجويد والعقيدة والحديث والفقه والنحو مع انتقال مباشر للأقسام والمتون المدمجة في التطبيق.'
+                : 'Structured progression across Tajweed, Aqidah, Hadith, Fiqh, and Nahw with direct links into built-in modules.'}
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+            {GRADUATED_MUTUN_ROADMAP.map((item) => {
+              const lvlLabel =
+                item.level === 'beginner'
+                  ? isArabic
+                    ? 'مستوى مبتدئ'
+                    : 'Beginner'
+                  : item.level === 'intermediate'
+                  ? isArabic
+                    ? 'مستوى متوسط'
+                    : 'Intermediate'
+                  : isArabic
+                  ? 'مستوى متقدم'
+                  : 'Advanced';
+              const lvlCls =
+                item.level === 'beginner'
+                  ? 'bg-emerald-500/20 text-emerald-500 border-emerald-500/40'
+                  : item.level === 'intermediate'
+                  ? 'bg-amber-500/20 text-amber-500 border-amber-500/40'
+                  : 'bg-sky-500/20 text-sky-400 border-sky-500/40';
+              return (
+                <article key={item.id} className={`p-4 sm:p-5 rounded-2xl ${cardBg} shadow-sm flex flex-col gap-2.5`}>
+                  <div className="flex items-center justify-between gap-2">
+                    <span className={`text-[11px] font-bold ${mutedText}`}>
+                      {isArabic ? item.disciplineAr : item.disciplineEn}
+                    </span>
+                    <span className={`px-2.5 py-0.5 rounded-lg border text-[10px] font-bold ${lvlCls}`}>
+                      {lvlLabel}
+                    </span>
+                  </div>
+                  <h4 className={`text-sm sm:text-base font-extrabold ${headingText}`}>
+                    {isArabic ? item.titleAr : item.titleEn}
+                  </h4>
+                  <p className="text-[11px] font-semibold text-amber-500">{item.authorAr}</p>
+                  <p className={`text-xs leading-relaxed flex-1 ${mutedText}`}>
+                    {isArabic ? item.summaryAr : item.summaryEn}
+                  </p>
+                  {item.builtInMatnId ? (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        selectMatn(item.builtInMatnId!);
+                        setViewMode('memorizer');
+                      }}
+                      className="mt-1 px-3 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold transition"
+                    >
+                      {isArabic ? 'افتح المتن في المحفّظ' : 'Open in Memorizer'}
+                    </button>
+                  ) : item.builtInTab && onOpenAppTab ? (
+                    <button
+                      type="button"
+                      onClick={() => onOpenAppTab(item.builtInTab!)}
+                      className={`mt-1 px-3 py-2 rounded-xl border text-xs font-bold transition ${
+                        darkMode
+                          ? 'bg-emerald-950 border-emerald-700 text-amber-300 hover:border-amber-400'
+                          : 'bg-emerald-50 border-emerald-300 text-emerald-950 hover:bg-emerald-100'
+                      }`}
+                    >
+                      {isArabic ? 'الانتقال للقسم' : 'Go to Section'}
+                    </button>
+                  ) : null}
+                </article>
               );
             })}
           </div>

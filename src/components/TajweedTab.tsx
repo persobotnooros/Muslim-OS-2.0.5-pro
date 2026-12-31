@@ -19,6 +19,7 @@ import {
 } from '../data/tajweedData';
 import { SyncedSectionNotes } from './SyncedSectionNotes';
 import { MakharijVisualAtlas } from './MakharijVisualAtlas';
+import { TajweedLetterLab } from './TajweedLetterLab';
 import type { AppSectionId, NoteRecord } from '../utils/smartNotes';
 
 interface TajweedTabProps {
@@ -33,7 +34,7 @@ interface TajweedTabProps {
 
 const STORAGE_TAJWEED_PROGRESS = 'muslim_os_tajweed_done';
 
-type TajweedViewMode = 'lessons' | 'makharij' | 'quiz';
+type TajweedViewMode = 'lessons' | 'makharij' | 'lab' | 'quiz';
 type MakhrajAreaFilter = 'all' | MakhrajEntry['areaId'];
 
 export default function TajweedTab({
@@ -288,6 +289,23 @@ export default function TajweedTab({
           <button
             type="button"
             role="tab"
+            aria-selected={viewMode === 'lab'}
+            onClick={() => setViewMode('lab')}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+              viewMode === 'lab'
+                ? 'bg-amber-500 text-emerald-950 shadow'
+                : darkMode
+                ? 'bg-emerald-950/70 text-amber-100 hover:bg-emerald-800/70 border border-emerald-800'
+                : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
+            }`}
+          >
+            <Sparkles className="w-4 h-4 shrink-0" />
+            <span>{isArabic ? 'مختبر الحروف والصفات' : 'Letter & Sifaat Lab'}</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
             aria-selected={viewMode === 'quiz'}
             onClick={() => setViewMode('quiz')}
             className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
@@ -303,7 +321,7 @@ export default function TajweedTab({
           </button>
         </div>
 
-        {viewMode !== 'quiz' && (
+        {(viewMode === 'lessons' || viewMode === 'makharij') && (
           <div className="relative w-full md:w-72">
             <Search className="w-4 h-4 text-amber-500 absolute top-1/2 -translate-y-1/2 start-3 pointer-events-none" />
             <input
@@ -557,6 +575,11 @@ export default function TajweedTab({
             ))}
           </div>
         </div>
+      )}
+
+      {/* VIEW 2.5: INTERACTIVE LETTER & SIFAAT LAB */}
+      {viewMode === 'lab' && (
+        <TajweedLetterLab isArabic={isArabic} darkMode={darkMode} />
       )}
 
       {/* VIEW 3: QUIZ */}
