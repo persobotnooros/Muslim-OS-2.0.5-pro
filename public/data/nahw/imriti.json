@@ -1,0 +1,2231 @@
+{
+  "id": "imriti",
+  "titleAr": "الدرة البهية نظم الآجرومية",
+  "titleEn": "Al-Durrah al-Bahiyyah (Nazm al-Ajurrumiyyah)",
+  "authorAr": "الإمام شرف الدين يحيى بن موسى العمريطي (ت ٩٨٩ هـ)",
+  "authorEn": "Imam Sharaf al-Din Yahya al-Imriti (d. 989 AH)",
+  "meterAr": "بحر الرجز",
+  "totalVerses": 254,
+  "chapters": [
+    {
+      "id": "imriti-01-intro",
+      "order": 1,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-intro",
+      "titleAr": "المقدمة ومنهج النظم",
+      "titleEn": "Introduction & Poetic Method",
+      "summaryAr": "حمد الله والصلاة على النبي ﷺ وبيان أهمية علم النحو وسبب نظم الآجرومية مع تهذيبها وزيادة فوائد تتممها.",
+      "summaryEn": "Opening praise, blessings upon the Prophet ﷺ, virtue of Arabic grammar for understanding Quran & Sunnah, and method of versifying Al-Ajurrumiyyah.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 1,
+          "sadrAr": "الحمد لله الّذِي قَدْ وَفَّقَا",
+          "ajuzAr": "لِلْعِلْمِ خَيْرَ خَلْقِهِ وَلِلْتُّقَى",
+          "tafsirAr": "يفتتح الناظم منظومته بحمد الله الذي وفّق خيرة خلقه للعلم النافع والتقوى، وفي ذلك براعة استهلال.",
+          "tafsirEn": "Opens by praising Allah who guided the best of creation to beneficial knowledge and piety."
+        },
+        {
+          "number": 2,
+          "sadrAr": "حَتَّى نَحَتْ قُلُوبُهُمْ لِنَحْوِهِ",
+          "ajuzAr": "فَمِنْ عَظيمِ شَأْنِهِ لَمْ تَحْوِهِ",
+          "tafsirAr": "حتى مالت قلوب أهل العلم إلى نحوه وقصده، ومع ذلك لم تُحط بعظمة شأنه جل وعلا.",
+          "tafsirEn": "Their hearts turned toward Him (\"nahwahu\"), yet could not encompass His majesty."
+        },
+        {
+          "number": 3,
+          "sadrAr": "فَأُشْرِبَتْ مَعْنَى ضَمِيرِ الشَّانِ",
+          "ajuzAr": "فَأَعْرَبَتْ فِي الْحَانِ بِالأَلْحَانِ",
+          "tafsirAr": "فامتلأت قلوبهم بمحبة الله ومعنى ضمير الشأن في التوحيد، فنطقت بذكره في أحوال المحبة.",
+          "tafsirEn": "Filled with devotion to Allah, expressing it gracefully."
+        },
+        {
+          "number": 4,
+          "sadrAr": "ثُمَّ الصَّلاَةُ مَعَ سَلاَمٍ لاَئِقِ",
+          "ajuzAr": "عَلَى النَّبِيِّ أَفْصَحِ الْخَلاَئِقِ",
+          "tafsirAr": "ثم يُثنّي بالصلاة والسلام اللائقَين على النبي ﷺ أفصح الخلائق لساناً.",
+          "tafsirEn": "Follows with fitting prayers and peace upon the most eloquent Prophet ﷺ."
+        },
+        {
+          "number": 5,
+          "sadrAr": "مُحَمَّدٍ وَالآلِ وَالأَصْحابِ",
+          "ajuzAr": "مَنْ أَتْقَنُوا الْقُرْءَانَ بِالإعْرَابِ",
+          "tafsirAr": "وعلى آله وأصحابه الذين أتقنوا تلاوة القرآن وفهمه بضبط الإعراب.",
+          "tafsirEn": "And upon his family and companions who mastered the Quran and its I’rab."
+        },
+        {
+          "number": 6,
+          "sadrAr": "وَبَعْدُ فَاعْلَمْ أَنَّهُ لَمَّا اقْتَصَرْ",
+          "ajuzAr": "جُلُّ الْوَرَى عَلَى الْكَلاَمِ المَخْتَصَرْ",
+          "tafsirAr": "أما بعد؛ فاعلم أن أكثر الناس في هذا الزمان اقتصروا على طلب الكلام المختصر لقلة الهمم.",
+          "tafsirEn": "Transitions to note that most people seek concise manuals."
+        },
+        {
+          "number": 7,
+          "sadrAr": "وَكَانَ مَطْلُوبًا أَشَدَّ الطَّلَبِ",
+          "ajuzAr": "مِنَ الْوَرَى حِفْظُ اللِّسَانِ الْعَرَبي",
+          "tafsirAr": "وكان حفظ اللسان العربي من اللحن والخطأ من أشد الأمور المطلوبة من الخلق.",
+          "tafsirEn": "Guarding the Arabic tongue from solecism is among the highest needs."
+        },
+        {
+          "number": 8,
+          "sadrAr": "كَيْ يَفْهَمُوا مَعَانِيَ الْقُرْءَانِ",
+          "ajuzAr": "وَالسُّنَّةِ الدَّقِيقَةِ المَعَانِي",
+          "tafsirAr": "لأن صحة اللسان العربي وسيلة لفهم معاني القرآن الكريم والسنة النبوية الدقيقة.",
+          "tafsirEn": "Essential for understanding the precise meanings of Quran and Sunnah."
+        },
+        {
+          "number": 9,
+          "sadrAr": "وَالنَّحْوُ أَوْلَى أَوَّلًا أَنْ يُعْلَمَا",
+          "ajuzAr": "إذِ الْكَلاَمُ دونَهُ لَنْ يُفْهَمَا",
+          "tafsirAr": "فعلم النحو أولى ما يُبدأ بتعلمه، إذ لا يُفهم كلام العرب ولا الشرع إلا به.",
+          "tafsirEn": "Grammar comes first because speech cannot be accurately understood without it."
+        },
+        {
+          "number": 10,
+          "sadrAr": "وَكَانَ خَيْرُ كُتْبِهِ الصَّغِيْرَهْ",
+          "ajuzAr": "كرَّاسَةً لَطِيفَةً شَهِيرَهْ",
+          "tafsirAr": "وكان من أفضل المختصرات النحوية الصغيرة كراسةً لطيفةً اشتهرت بين أهل العلم.",
+          "tafsirEn": "Identifies a concise, widely acclaimed primer among short grammar books."
+        },
+        {
+          "number": 11,
+          "sadrAr": "فِي عُرْبِهَا وَعُجْمِهَا وَالرُّومِ",
+          "ajuzAr": "أَلَّفَهَا الْحَبْرُ ابْنُ آجُرُّومِ",
+          "tafsirAr": "ذاع صيتها بين العرب والعجم والروم، ألّفها العالم الحبر ابن آجروم الصنهاجي.",
+          "tafsirEn": "Celebrated across Arab and non-Arab lands, authored by Ibn Ajurrum."
+        },
+        {
+          "number": 12,
+          "sadrAr": "وَانْتَفَعَتْ أَجِلَّةٌ بِعِلْمِهَا",
+          "ajuzAr": "مَعْ ما تَرَاهُ مِنْ لَطِيفِ حَجْمِهَا",
+          "tafsirAr": "وقد انتفع كبار العلماء بعلمها وبركتها مع صغر حجمها ولطف عبارتها.",
+          "tafsirEn": "Even senior scholars benefited from its concise pages."
+        },
+        {
+          "number": 13,
+          "sadrAr": "نَظَمْتُهَا نَظْمًا بَدِيعًا مُقْتَدِي",
+          "ajuzAr": "بِالأَصْلِ في تَقْريبهِ لِلمُبْتَدِى",
+          "tafsirAr": "فنظمها العمريطي نظماً بديعاً مقتدياً بالأصل في تقريب النحو للمبتدئ.",
+          "tafsirEn": "Al-Imriti versified it faithfully to make memorization easy for beginners."
+        },
+        {
+          "number": 14,
+          "sadrAr": "وَقَدْ حَذَفْتُ مِنْهُ ما عَنْهُ غِنَى",
+          "ajuzAr": "وَزِدْتُهُ فَوَائِدًا بِهَا الغِنَى",
+          "tafsirAr": "وحذف ما يُستغنى عنه من الإطناب، وزاد فوائد نافعة تغني طالب العلم.",
+          "tafsirEn": "Omitted redundancies and added indispensable clarifying points."
+        },
+        {
+          "number": 15,
+          "sadrAr": "مُتَمِّمًا لِغَالِبِ الأَبْوَابِ",
+          "ajuzAr": "فَجَاءَ مِثْلَ الشَّرْحِ لِلْكِتَابِ",
+          "tafsirAr": "متمماً غالب الأبواب النحوية حتى جاء نظمه بمثابة الشرح المختصر للآجرومية.",
+          "tafsirEn": "Completed most chapters so the poem serves as both verse text and concise commentary."
+        },
+        {
+          "number": 16,
+          "sadrAr": "سُئِلْتُ فِيهِ مِنْ صَدِيقٍ صَادِقِ",
+          "ajuzAr": "يَفْهَمُ قَوْلِي لاِعْتِقَادٍ واثِقِ",
+          "tafsirAr": "يذكر أنه نُظم استجابةً لطلب صديق صادق يقبل القول بحسن اعتقاد وثقة.",
+          "tafsirEn": "Composed at the request of a sincere companion with pure scholarly intent."
+        },
+        {
+          "number": 17,
+          "sadrAr": "إذِ الْفَتَى حَسْبَ اعْتِقَادِهِ رُفِعْ",
+          "ajuzAr": "وَكُلُّ مَنْ لَمْ يَعْتَقِدْ لَمْ يَنْتَفِعْ",
+          "tafsirAr": "فإن الطالب يرتفع قدره وانتفاعه بقدر حسن ظنه واعتقاده، ومن أساء الظن لم ينتفع.",
+          "tafsirEn": "A student rises according to earnest conviction; without it benefit is lost."
+        },
+        {
+          "number": 18,
+          "sadrAr": "فَنَسْأَلُ المَنَّانَ أَنْ يُجِيرَنَا",
+          "ajuzAr": "مِنَ الرِّيَا مُضَاعِفًا أُجُورَنَا",
+          "tafsirAr": "يسأل الله المنّان الإخلاص والسلامة من الرياء وأن يضاعف له وللقارئين الأجور.",
+          "tafsirEn": "Prays for sincerity, protection from ostentation, and multiplied reward."
+        },
+        {
+          "number": 19,
+          "sadrAr": "وَأَنْ يَكُونَ نَافِعًا بِعِلْمِهِ",
+          "ajuzAr": "مَنِ اعْتَنَى بِحِفْظِهِ وَفَهْمِهِ",
+          "tafsirAr": "ويدعو الله أن ينتفع بهذا النظم كل من اعتنى بحفظه وفهم معانيه.",
+          "tafsirEn": "Prays that everyone who memorizes and understands it benefits deeply."
+        }
+      ]
+    },
+    {
+      "id": "imriti-02-kalam",
+      "order": 2,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-kalam",
+      "titleAr": "باب الكلام",
+      "titleEn": "Al-Kalam (Speech & Word Classes)",
+      "summaryAr": "تعريف الكلام والكلمة والكَلِم والقول، وعلامات كل من الاسم والفعل والحرف.",
+      "summaryEn": "Defines Kalam, Kalimah, Kalim, and Qawl, followed by distinguishing markers for nouns, verbs, and particles.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 20,
+          "sadrAr": "كَلاَمُهُمْ لَفْظٌ مُفِيدٌ مُسْنَدُ",
+          "ajuzAr": "وَالْكِلْمَةُ اللَّفْظُ المُفِيدُ المُفْرَدُ",
+          "tafsirAr": "الكلام في اصطلاح النحاة: لفظٌ مفيدٌ فائدةً تامةً مُسندٌ؛ والكلمة هي اللفظ المفيد المفرد.",
+          "tafsirEn": "Kalam is an articulated, self-sufficient, predicative utterance; Kalimah is a single meaningful word."
+        },
+        {
+          "number": 21,
+          "sadrAr": "لاِسْمٍ وَفِعْلٍ ثُمَّ حَرْفٍ تَنْقَسِمْ",
+          "ajuzAr": "وَهَذِهِ ثَلاَثَةٌ هِيَ الْكَلِمْ",
+          "tafsirAr": "تنقسم الكلمة إلى اسم وفعل وحرف، ومجموع الثلاثة فصاعداً يُسمى كَلِماً.",
+          "tafsirEn": "Word classes are noun, verb, and particle; three or more together form Kalim."
+        },
+        {
+          "number": 22,
+          "sadrAr": "وَالْقَوْلُ لَفْظٌ قَدْ أفَادَ مُطْلَقًا",
+          "ajuzAr": "كَقُمْ وَقَدْ وَإِنَّ زَيْدًا ارْتَقَى",
+          "tafsirAr": "والقول يعمّ الكلام والكلمة والكلم، نحو (قُمْ) و(قَدْ) و(إن زيداً ارتقى).",
+          "tafsirEn": "Qawl covers any meaningful utterance, whether complete speech, a word, or a phrase."
+        },
+        {
+          "number": 23,
+          "sadrAr": "فَالاِسْمُ بِالتَّنْوِينِ والْخَفْضِ عُرِفْ",
+          "ajuzAr": "وحَرْفِ خَفْضٍ وَبِلاَمٍ وَأَلِفْ",
+          "tafsirAr": "يُعرف الاسم بأربع علامات: التنوين، والخفض (الجر)، ودخول حرف الجر، ودخول الألف واللام.",
+          "tafsirEn": "Nouns are identified by Tanwin, genitive inflection, prepositions, or Al-."
+        },
+        {
+          "number": 24,
+          "sadrAr": "وَالْفِعْلُ مَعْرُوفٌ بِقَدْ وَالسِّينِ",
+          "ajuzAr": "وَتَاءِ تَأْنِيثٍ مَعَ التَّسْكِينِ",
+          "tafsirAr": "ويُعرف الفعل بدخول (قد) أو (السين) أو تاء التأنيث الساكنة في آخره.",
+          "tafsirEn": "Verbs accept qad, sa-, or silent feminine -t."
+        },
+        {
+          "number": 25,
+          "sadrAr": "وَتَا فَعَلْتَ مُطْلَقًا كَجِئْتَ لِي",
+          "ajuzAr": "وَالنُّونِ وَالْيَا فِي افْعَلَنَّ وافْعَلِي",
+          "tafsirAr": "وكذلك تاء الفاعل (تاء فعلتَ) للماضي، ونون التوكيد وياء المخاطبة للأمر والمضارع.",
+          "tafsirEn": "Also subject-ta (past), emphatic Nun, and feminine 2nd-person Ya (command/present)."
+        },
+        {
+          "number": 26,
+          "sadrAr": "وَالْحَرْفُ لَمْ يَصْلُحْ لَهُ عَلاَمَهْ",
+          "ajuzAr": "إلاَّ انْتِفَا قَبُولِهِ الْعَلاَمَهْ",
+          "tafsirAr": "والحرف علامته عدمية: لا يقبل علامات الأسماء ولا علامات الأفعال.",
+          "tafsirEn": "Particles are distinguished negatively by rejecting all noun and verb markers."
+        }
+      ]
+    },
+    {
+      "id": "imriti-03-irab",
+      "order": 3,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-irab-mabni",
+      "titleAr": "باب الإعراب",
+      "titleEn": "Al-I’rab & Al-Bina’ (Inflection & Indeclinability)",
+      "summaryAr": "تعريف الإعراب وأقسامه الأربعة، وما يدخل الأسماء والأفعال منها، والفرق بين المعرب والمبني.",
+      "summaryEn": "Defines I’rab, its four states, distribution across nouns and verbs, and the principle of indeclinability.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 27,
+          "sadrAr": "إِعْرَابُهُمْ تَغْييرُ آخِرِ الْكَلِمْ",
+          "ajuzAr": "تَقْدِيرًا أو لَفْظًا لِعَامِلٍ عُلِمْ",
+          "tafsirAr": "الإعراب: تغيير أواخر الكلم لفظاً أو تقديراً بسبب اختلاف العوامل الداخلة عليها.",
+          "tafsirEn": "I’rab is the explicit or implied change of word endings due to governing operators."
+        },
+        {
+          "number": 28,
+          "sadrAr": "أَقْسَامُهُ أَرْبَعَةٌ فَلْتُعْتَبَرْ",
+          "ajuzAr": "رَفْعٌ وَنَصْبٌ وَكَذَا جَزْمٌ وَجرْ",
+          "tafsirAr": "أقسام الإعراب أربعة: الرفع والنصب والجزم والجر (الخفض).",
+          "tafsirEn": "Four inflectional states: Raf’, Nasb, Jazm, and Jarr."
+        },
+        {
+          "number": 29,
+          "sadrAr": "وَالكُلُّ غَيْر الجَزمِ فِي الأَسمَا يَقَعْ",
+          "ajuzAr": "وَكُلُّهَا فِي الْفِعْلِ وَالْخَفْضُ امْتَنَعْ",
+          "tafsirAr": "يدخل الأسماءَ الرفعُ والنصبُ والجرُّ ولا جزم فيها؛ ويدخل الأفعالَ الرفعُ والنصبُ والجزمُ ولا جر فيها.",
+          "tafsirEn": "Nouns take Raf’/Nasb/Jarr (no Jazm); present verbs take Raf’/Nasb/Jazm (no Jarr)."
+        },
+        {
+          "number": 30,
+          "sadrAr": "وَسَائِرُ الأَسْمَاءِ حَيْثُ لاَ شَبَهْ",
+          "ajuzAr": "قَرَّبَهَا مِنَ الحُرُوْفِ مُعْرَبَهْ",
+          "tafsirAr": "الأصل في الأسماء الإعراب ما لم تشبه الحرف شبهاً يُقربها منه.",
+          "tafsirEn": "Nouns are default declinable unless closely resembling particles."
+        },
+        {
+          "number": 31,
+          "sadrAr": "وَغَيْرُذِي الأَسْمَاء مَبْنِيُّ خَلاَ",
+          "ajuzAr": "مُضَارِعٍ مِنْ كُلِّ نُونٍ قَدْ خَلاَ",
+          "tafsirAr": "وبقية الألفاظ (غير الأسماء المعربة) مبنية، إلا الفعل المضارع الخالي من نوني التوكيد والإناث فهو معرب.",
+          "tafsirEn": "Other words are indeclinable except the present verb free of emphatic or feminine Nun."
+        }
+      ]
+    },
+    {
+      "id": "imriti-04-raf",
+      "order": 4,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-signs-irab",
+      "titleAr": "باب علامات الرفع",
+      "titleEn": "Signs of Raf’ (Nominative)",
+      "summaryAr": "علامات الرفع الأربع: الضمة (الأصلية) والواو والألف وثبوت النون، ومواضع كل علامة.",
+      "summaryEn": "Four signs of Raf’: Damma (primary) plus Waw, Alif, and keeping Nun with their grammatical domains.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 32,
+          "sadrAr": "لِلرَّفْعِ مِنْهَا ضّمَّةٌ وَاوٌ أَلِفْ",
+          "ajuzAr": "َكذَاكَ نُوْنٌ ثَابِتٌ لاَ مُنْحَذِفْ",
+          "tafsirAr": "للرفع أربع علامات: الضمة (الأصلية)، والواو، والألف، وثبوت النون.",
+          "tafsirEn": "Raf’ has four markers: Damma, Waw, Alif, and retained Nun."
+        },
+        {
+          "number": 33,
+          "sadrAr": "فَالضَّمُّ فِي اسْمٍ مُفْرَدٍ كَأَحْمَدِ",
+          "ajuzAr": "وَجَمْعِ تَكْسِيرٍ كَجَاءَ الأَعْبُدِ",
+          "tafsirAr": "تكون الضمة علامة رفع في الاسم المفرد كـ(أحمد) وفي جمع التكسير كـ(الأعبد).",
+          "tafsirEn": "Damma marks singular nouns and broken plurals."
+        },
+        {
+          "number": 34,
+          "sadrAr": "وَجَمْعِ تَأْنِيثٍ كَمُسْلِمَاتِ",
+          "ajuzAr": "وَكُلِّ فِعْلٍ مُعْرَبٍ كَيَاتِي",
+          "tafsirAr": "وكذلك في جمع المؤنث السالم كـ(مسلمات)، والفعل المضارع المعرب المعتل أو الصحيح كـ(يأتي).",
+          "tafsirEn": "Also sound feminine plurals and unattached present verbs."
+        },
+        {
+          "number": 35,
+          "sadrAr": "وَالْوَاوُفِي جَمْعِ الذُّكُورِ السَّالِمِ",
+          "ajuzAr": "كَالصَّالِحُونَ هُمْ أُولُو المَكَارِمِ",
+          "tafsirAr": "وتكون الواو علامة رفع في جمع المذكر السالم مثل: (الصالحون هم أولو المكارم).",
+          "tafsirEn": "Waw marks sound masculine plurals."
+        },
+        {
+          "number": 36,
+          "sadrAr": "كَمَاأَتَتْ فِي الخَمْسَةِ الأَسْمَاءِ",
+          "ajuzAr": "وَهْيَ الَّتِي تَأْتِي عَلَى الْوِلاءِ",
+          "tafsirAr": "كما تكون الواو علامة رفع في الأسماء الخمسة التي تُسرد متوالية.",
+          "tafsirEn": "Waw also marks the Five Nouns listed next."
+        },
+        {
+          "number": 37,
+          "sadrAr": "أَبٌ أَخٌ حَمٌ وَفُوكَ ذُو جَرَى",
+          "ajuzAr": "كُلٌّ مُضَافًا مُفْرَدًا مُكَبَّرَا",
+          "tafsirAr": "الأسماء الخمسة: أبٌ، أخٌ، حمٌ، فو، ذو مال؛ بشرط أن تكون مضافةً مفردةً مكبّرةً (غير مضافة لياء المتكلم).",
+          "tafsirEn": "Five Nouns (ab, akh, ham, fu, dhu) require being singular, un-diminished, and annexed to other than -i."
+        },
+        {
+          "number": 38,
+          "sadrAr": "وَفِي مُثَنَّى نَحْوُ زَيْدَانِ الأَلِفْ",
+          "ajuzAr": "وَالنُّونُ فِي المُضَارعِ الَّذِي عُرِفْ",
+          "tafsirAr": "وتكون الألف علامة رفع للمثنى نحو (زيدان)، وثبوت النون علامة رفع للأفعال الخمسة.",
+          "tafsirEn": "Alif marks duals; retained Nun marks the Five Verbs."
+        },
+        {
+          "number": 39,
+          "sadrAr": "بِيَفْعَلاَنِ تَفْعَلاَنِ أَنْتُمَا",
+          "ajuzAr": "وَيَفْعَلُونَ تَفْعَلُونَ مَعْهُمَا",
+          "tafsirAr": "صيغ الأفعال الخمسة: يفعلان وتفعلان للمثنى الغائب والمخاطب، ويفعلون وتفعلون للجمع.",
+          "tafsirEn": "Four of the Five Verbs: dual 3rd/2nd person and plural masc. 3rd/2nd person."
+        },
+        {
+          "number": 40,
+          "sadrAr": "وَتَفْعَلِينَ تَرْحَمِينَ حَالِي",
+          "ajuzAr": "وَاشْتَهَرَتْ بِالْخَمْسَةِ الأَفْعَالِ",
+          "tafsirAr": "والصيغة الخامسة: تفعلين للمخاطبة المؤنثة نحو (ترحمين حالي)، واشتُهرت بالأفعال الخمسة.",
+          "tafsirEn": "Fifth form: 2nd-person fem. singular (taf’alina)."
+        }
+      ]
+    },
+    {
+      "id": "imriti-05-nasb",
+      "order": 5,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-signs-irab",
+      "titleAr": "باب علامات النصب",
+      "titleEn": "Signs of Nasb (Accusative)",
+      "summaryAr": "علامات النصب الخمس: الفتحة والألف والكسرة والياء وحذف النون ومواضعها.",
+      "summaryEn": "Five signs of Nasb: Fatha, Alif, Kasra, Ya, and dropping Nun.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 41,
+          "sadrAr": "لِلنَّصْبِ خَمْسٌ وَهْيَ فَتْحَةٌ أَلِفْ",
+          "ajuzAr": "كَسْرٌ وَيَاءٌ ثُمَّ نُونٌ تَنْحَذِفْ",
+          "tafsirAr": "للنصب خمس علامات: الفتحة (الأصلية)، والألف، والكسرة، والياء، وحذف النون.",
+          "tafsirEn": "Nasb has five markers: Fatha, Alif, Kasra, Ya, and dropped Nun."
+        },
+        {
+          "number": 42,
+          "sadrAr": "فَانْصِبْ بِفَتْحٍ مَا بِضَمٍّ قَدْ رُفِعْ",
+          "ajuzAr": "إِلاَّ كَهِنْدَاتٍ فَفَتْحُهُ مُنِعْ",
+          "tafsirAr": "ينصب بالفتحة كل ما رُفع بالضمة إلا جمع المؤنث السالم نحو (هندات) فيُمنع فتحه.",
+          "tafsirEn": "Everything raised by Damma takes Fatha in Nasb except sound feminine plurals."
+        },
+        {
+          "number": 43,
+          "sadrAr": "وَاجْعَلْ لِنَصْبِ الخَمْسَةِ الأسْمَا أَلِفْ",
+          "ajuzAr": "وَانْصِبْ بِكَسْرٍ جَمْعَ تَأْنِيثٍ عُرِفْ",
+          "tafsirAr": "وتُنصب الأسماء الخمسة بالألف، ويُنصب جمع المؤنث السالم بالكسرة نيابة عن الفتحة.",
+          "tafsirEn": "Five Nouns take Alif in Nasb; sound feminine plurals take Kasra."
+        },
+        {
+          "number": 44,
+          "sadrAr": "وَالنَّصْبُ فِي الاِسْمِ الَّذِي قَدْ ثُنِّيَا",
+          "ajuzAr": "وَجَمْعِ تَذْكِيرٍ مُصَحَّحٍ بِيَا",
+          "tafsirAr": "ويُنصب المثنى وجمع المذكر السالم بالياء المفتوح ما قبلها في المثنى والمكسور في الجمع.",
+          "tafsirEn": "Duals and sound masculine plurals take Ya in Nasb."
+        },
+        {
+          "number": 45,
+          "sadrAr": "وَالْخَمْسَةُ الأفْعَالُ حَيْثُ تَنْتَصِبْ",
+          "ajuzAr": "فَحَذْفُ نُونِ الرَّفْعِ مُطْلَقًا يَجِبْ",
+          "tafsirAr": "وتُنصب الأفعال الخمسة بحذف نون الرفع وجوباً إذا دخل عليها ناصب.",
+          "tafsirEn": "Five Verbs drop their Nun in Nasb."
+        }
+      ]
+    },
+    {
+      "id": "imriti-06-khafd",
+      "order": 6,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-signs-irab",
+      "titleAr": "باب علامات الخفض (وفيه الممنوع من الصرف)",
+      "titleEn": "Signs of Khafd & Diptotes",
+      "summaryAr": "علامات الخفض الثلاث: الكسرة والياء والفتحة، مع تفصيل علل منع الاسم من الصرف.",
+      "summaryEn": "Three signs of Khafd (Kasra, Ya, Fatha) including the full breakdown of diptote causes.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 46,
+          "sadrAr": "عَلاَمَةُ الخَفْضِ الَّتِي بِهَا انْضَبَطْ",
+          "ajuzAr": "كَسْرٌ وَيَاءٌ ثُمَّ فَتْحَةٌ فَقَطْ",
+          "tafsirAr": "علامات الخفض (الجر) ثلاث فقط: الكسرة (الأصلية)، والياء، والفتحة.",
+          "tafsirEn": "Khafd has three markers: Kasra, Ya, and Fatha."
+        },
+        {
+          "number": 47,
+          "sadrAr": "فَاخْفِضْ بِكَسْرٍ مَا مِنَ الأَسْمَا عُرِفْ",
+          "ajuzAr": "فِي رَفْعِهِ بِالضَّمِّ حَيْثُ يَنْصَرِفْ",
+          "tafsirAr": "يُخفض بالكسرة كل اسم رُفع بالضمة بشرط أن يكون منصرفاً (يقبل التنوين).",
+          "tafsirEn": "Triptote nouns raised by Damma take Kasra in genitive."
+        },
+        {
+          "number": 48,
+          "sadrAr": "وَاخْفِضْ بِيَاءٍ كُلَّ مَا بِهَا نُصِبْ",
+          "ajuzAr": "وَالْخَمْسَةَ الأَسْمَا بِشَرْطِهَا تُصِبْ",
+          "tafsirAr": "ويُخفض بالياء كل ما نُصب بها (المثنى وجمع المذكر السالم)، وكذا الأسماء الخمسة بشروطها.",
+          "tafsirEn": "Duals, sound masc. plurals, and Five Nouns take Ya in genitive."
+        },
+        {
+          "number": 49,
+          "sadrAr": "وَاخْفِضْ بِفَتْحِ كُلَّ مَا لَمْ يَنْصَرِفْ",
+          "ajuzAr": "مِمَّا بِوَصْفِ الفِعْلِ صَارَ يَتَّصِفْ",
+          "tafsirAr": "ويُخفض بالفتحة نيابة عن الكسرة كل اسم ممنوع من الصرف لأشباهه الفعل في وجود علتين.",
+          "tafsirEn": "Diptotes take Fatha in genitive due to two causes (or one decisive cause) resembling verbs."
+        },
+        {
+          "number": 50,
+          "sadrAr": "بِأَنْ يَحُوزَ الاُِسْمُ عِلَّتَيْنِ",
+          "ajuzAr": "أَوْ عِلَّةً تُغْنِي عَنِ اثْنَتَيْنِ",
+          "tafsirAr": "الممنوع من الصرف ما اجتمع فيه علتان فرعيتان أو علة واحدة تقوم مقام علتين.",
+          "tafsirEn": "Diptote status arises from two secondary causes or one standalone cause."
+        },
+        {
+          "number": 51,
+          "sadrAr": "فَأَلِفُ التَّأْنِيثِ أَغْنَتْ وَحْدَهَا",
+          "ajuzAr": "وَصِيغَةُ الجَمْعِ الَّذِي قَدِ انْتَهى",
+          "tafsirAr": "العلة الواحدة المغنية عن علتين اثنتان: ألف التأنيث (المقصورة أو الممدودة)، وصيغة منتهى الجموع.",
+          "tafsirEn": "Two standalone causes: feminine Alif (maqsura/mamduda) and ultimate broken plural (mafa’il/mafa’il)."
+        },
+        {
+          "number": 52,
+          "sadrAr": "وَالْعِلَّتَانِ الْوَصْفُ مَعْ عَدْلٍ عُرِفْ",
+          "ajuzAr": "أَوْوَزْنِ فِعْلٍ أَوْ بِنُونٍ وَأَلِفْ",
+          "tafsirAr": "تُمنع الصفة من الصرف مع إحدى ثلاث علل: العدل (مثنى، أُخر)، أو وزن الفعل (أحمر)، أو الألف والنون (عطشان).",
+          "tafsirEn": "Adjectives become diptotes with deviation, verb pattern, or -an suffix."
+        },
+        {
+          "number": 53,
+          "sadrAr": "وَهَذِهِ الثَّلاِثُ تَمْنَعُ الْعَلَمْ",
+          "ajuzAr": "وَزَادَ تَرْكِيبًا وَأَسْمَاءَ الْعَجَمْ",
+          "tafsirAr": "وتُمنع العلمية مع تلك الثلاث، وتزيد في العلم: التركيب المزجي (بعلبك) والعجمة (إبراهيم).",
+          "tafsirEn": "Proper names share those three plus compound fusion and foreign origin."
+        },
+        {
+          "number": 54,
+          "sadrAr": "كَذَاكَ تَأْنِيثٌ بِمَا عَدَا الأَلِفْ",
+          "ajuzAr": "فَإِنْ يُضَفْ أَوْيَأْتِ بَعْدَ أَلْ صُرِفْ",
+          "tafsirAr": "ومع العلمية: التأنيث بغير الألف (التاء أو المعنوي). ويُصرف الممنوع بالكسرة إذا أُضيف أو دخلته (أل).",
+          "tafsirEn": "Also feminine proper names. Any diptote reverts to Kasra when annexed or prefixed by Al-."
+        }
+      ]
+    },
+    {
+      "id": "imriti-07-jazm",
+      "order": 7,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-signs-irab",
+      "titleAr": "باب علامات الجزم والإعراب التقديري",
+      "titleEn": "Signs of Jazm & Implied Inflection",
+      "summaryAr": "علامتا الجزم (السكون والحذف)، وأحكام المعتل من الأفعال والأسماء والإعراب التقديري.",
+      "summaryEn": "Jazm markers (Sukun and deletion) plus explicit vs. implied inflection on weak verbs and nouns.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 55,
+          "sadrAr": "والجَزْمُ فِي الأَفْعَالِ بِالسُّكُونِ",
+          "ajuzAr": "أَوْحَذْفِ حَرْفِ عِلَّةٍ أَوْنُونِ",
+          "tafsirAr": "للجزم في الأفعال علامتان (ثلاث باعتبار القسمين): السكون، والحذف (حرف العلة أو النون).",
+          "tafsirEn": "Jazm marks verbs by Sukun or deletion (weak letter or Nun)."
+        },
+        {
+          "number": 56,
+          "sadrAr": "فَحَذْفُ نُونِ الرَّفْعِ قَطْعًا يَلْزَمُ",
+          "ajuzAr": "فِي الخَمْسَةِ الأَفْعَالِ حَيْثُ تُجْزَمُ",
+          "tafsirAr": "تُجزم الأفعال الخمسة بحذف نون الرفع قطعاً إذا دخل عليها جازم.",
+          "tafsirEn": "Five Verbs are always jussived by dropping Nun."
+        },
+        {
+          "number": 57,
+          "sadrAr": "وَبِالسُّكُونِ اجْزِمْ مُضَارِعًا سَلِمْ",
+          "ajuzAr": "مِنْ كَوْنِهِ بِحَرْفِ عِلَّةٍ خُتِمْ",
+          "tafsirAr": "ويُجزم بالسكون الفعل المضارع الصحيح الآخر الذي لم يتصل بآخره حرف علة.",
+          "tafsirEn": "Sound present verbs are jussived with Sukun."
+        },
+        {
+          "number": 58,
+          "sadrAr": "إمَّا بِوَاوٍ أَوْ بِيَاءٍ أَوْ أَلِفْ",
+          "ajuzAr": "وَجَزْمُ مُعْتَلٍّ بِهَا أَنْ تَنْحَذِفْ",
+          "tafsirAr": "أحرف العلة الواو والياء والألف، ويُجزم المضارع المعتل الآخر بحذف حرف العلة.",
+          "tafsirEn": "Defective verbs ending in Waw, Ya, or Alif are jussived by dropping the weak letter."
+        },
+        {
+          "number": 59,
+          "sadrAr": "وَنَصْبُ ذِي وَاوٍ وَيَاءٍ يَظْهَرُ",
+          "ajuzAr": "وَمَا سوَاهُ فِي الثَّلاَثِ قَدَّرُوا",
+          "tafsirAr": "في حالة النصب: تظهر الفتحة على المعتل بالواو والياء، وتُقدر الحركات فيما سوى ذلك للتعذر أو الثقل.",
+          "tafsirEn": "In Nasb, Fatha appears on -w/-y verbs; other weak cases are implied."
+        },
+        {
+          "number": 60,
+          "sadrAr": "فَنَحْوُ يَغْزُو يَهْتَدِي يخْشى خُتِمْ",
+          "ajuzAr": "بِعِلَّةٍ وغَيْرُهُ مِنْهَا سَلِمْ",
+          "tafsirAr": "مثال المعتل بالواو والياء والألف: يغزو، يهتدي، يخشى؛ وما لم ينته بها فهو صحيح الآخر.",
+          "tafsirEn": "Examples of defective verbs: yaghzu, yahtadi, yakhsha."
+        },
+        {
+          "number": 61,
+          "sadrAr": "وَعِلَّةُ الأَسْمَاءِ يَاءٌ وَأَلِفْ",
+          "ajuzAr": "فَنَحْوُ قَاضٍ والْفَتَى بِهَا عُرِفْ",
+          "tafsirAr": "الأسماء المعتلة نوعان: المنقوص آخره ياء لازمة مكسور ما قبلها كـ(قاضٍ)، والمقصور آخره ألف كـ(الفتى).",
+          "tafsirEn": "Defective nouns are -i (Qadin) and -a (al-Fata)."
+        },
+        {
+          "number": 62,
+          "sadrAr": "إِعْرَابُ كُلٍّ مِنْهُمَا مُقَدَّرَ",
+          "ajuzAr": "فِيهَا وَلكِنْ نَصْبُ قاضٍ يَظْهَرَ",
+          "tafsirAr": "يُقدّر الإعراب في المقصور كله، وفي المنقوص رفعاً وجراً، وتظهر الفتحة على المنقوص في النصب لخفتها.",
+          "tafsirEn": "All cases are implied in Maqsur; Raf’/Jarr implied in Manqus while Fatha appears in Nasb."
+        },
+        {
+          "number": 63,
+          "sadrAr": "وَقَدَّرُوا ثَلاَثَةَ الأَقْسَامِ",
+          "ajuzAr": "فِي الْمِيمِ قَبْلَ الْيَاءِ مِنْ غُلاَمِي",
+          "tafsirAr": "يُقدر الإعراب بأنواعه الثلاثة (رفعاً ونصباً وجراً) على الاسم المضاف إلى ياء المتكلم كـ(غلامي) لاشتغال المحل.",
+          "tafsirEn": "Nouns annexed to 1st-person -i take implied vowels due to the required Kasra."
+        },
+        {
+          "number": 64,
+          "sadrAr": "وَالْوَاوُ فِي كَمُسْلِمِيَّ أُضْمِرَتْ",
+          "ajuzAr": "وَالنُّونُ في لَتُبْلَوُنَّ قُدِّرَتْ",
+          "tafsirAr": "كما تُقدر الواو في جمع المذكر المضاف لياء المتكلم كـ(مسلميَّ) للقلب والإدغام، والنون في نحو (لتُبلوُنّ).",
+          "tafsirEn": "Also Waw in muslimiyya (assimilated) and dropped Nun in emphatic plurals."
+        }
+      ]
+    },
+    {
+      "id": "imriti-08-murabat",
+      "order": 8,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-signs-irab",
+      "titleAr": "فصل: المعربات بالحركات والحروف",
+      "titleEn": "Words Inflected by Vowels vs. Letters",
+      "summaryAr": "تقسيم المعربات إلى ما يُعرب بالحركات (٤ أنواع) وما يُعرب بالحروف (٤ أنواع) واستثناءاتها.",
+      "summaryEn": "Classification of inflected words into four vowel-inflected and four letter-inflected types.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 65,
+          "sadrAr": "المُعْرَبَاتُ كُلُّهَا قَدْ تُعْرَبُ",
+          "ajuzAr": "بِالْحَرَكَاتِ أَوْ حُرُوفٍ تَقْرُبُ",
+          "tafsirAr": "خلاصة المعربات: تنقسم قسمين؛ قسم يُعرب بالحركات، وقسم يُعرب بالحروف.",
+          "tafsirEn": "Summary: inflected words divide into vowel-inflected and letter-inflected classes."
+        },
+        {
+          "number": 66,
+          "sadrAr": "فَأَوَّلُ الْقِسْمَيْنِ مِنْهَا أَرْبَعُ",
+          "ajuzAr": "وَهْيَ الَّتِي مَرَّتْ بِضَمٍّ تُرْفَعُ",
+          "tafsirAr": "القسم المعرب بالحركات أربعة أنواع (المفرد، جمع التكسير، جمع المؤنث السالم، المضارع المجرد) وكلها تُرفع بالضمة.",
+          "tafsirEn": "Four vowel-inflected classes all take Damma in Raf’."
+        },
+        {
+          "number": 67,
+          "sadrAr": "وَكُلُّ مَا بِضَمَّةٍ قَدِ ارْتَفَعْ",
+          "ajuzAr": "فَنَصْبُهُ بِالْفَتْحِ مُطْلَقًا يَقَعْ",
+          "tafsirAr": "الأصل أن كل ما رُفع بالضمة يُنصب بالفتحة على الإطلاق.",
+          "tafsirEn": "Normally, whatever takes Damma in Raf’ takes Fatha in Nasb."
+        },
+        {
+          "number": 68,
+          "sadrAr": "وَخَفْضُ الاِسْمِ مِنْهُ بِالْكَسْرِ الْتُزِمْ",
+          "ajuzAr": "وَالْفِعْلُ مِنْهُ بِالسُّكُونِ مُنْجَزِمْ",
+          "tafsirAr": "ويُخفض الاسم من تلك الأربعة بالكسرة، ويُجزم المضارع الصحيح بالسكون.",
+          "tafsirEn": "Nouns in this group take Kasra in Jarr; sound verbs take Sukun in Jazm."
+        },
+        {
+          "number": 69,
+          "sadrAr": "لكِنْ كَهِنْدَاتٍ لِنَصْبِهِ انْكَسَرْ",
+          "ajuzAr": "وَغَيْرُ مَصْرُوفٍ بِفَتْحَةٍ يُجَرّ",
+          "tafsirAr": "خرج عن الأصل ثلاثة أشياء: الأولان هنا: جمع المؤنث السالم كـ(هندات) يُنصب بالكسرة، والممنوع من الصرف يُجر بالفتحة.",
+          "tafsirEn": "Two exceptions: fem. sound plural takes Kasra in Nasb; diptote takes Fatha in Jarr."
+        },
+        {
+          "number": 70,
+          "sadrAr": "وَكُلُّ فِعْلٍ كَانَ مُعْتَلاٌّ جُزِمْ",
+          "ajuzAr": "بِحَذْفِ حَرْفِ عِلَّةٍ كَمَا عُلِمْ",
+          "tafsirAr": "والاستثناء الثالث: المضارع المعتل الآخر يُجزم بحذف حرف العلة بدلاً من السكون.",
+          "tafsirEn": "Third exception: defective present verb drops its weak letter in Jazm."
+        },
+        {
+          "number": 71,
+          "sadrAr": "وَالمُعْرَبَاتُ بِالحُرُوفِ أَرْبَعُ",
+          "ajuzAr": "وَهْيَ المُثَنَّى وَذُكُورٌ تُجْمَعُ",
+          "tafsirAr": "والقسم الثاني المعرب بالحروف أربعة أنواع: المثنى، وجمع المذكر السالم...",
+          "tafsirEn": "Four letter-inflected classes start with duals and sound masculine plurals."
+        },
+        {
+          "number": 72,
+          "sadrAr": "جَمْعًا صَحِيحًا كَالْمِثَالِ الخَالِي",
+          "ajuzAr": "وَخَمْسَةُ الأَسْمَاءِ وَالأَفْعَالِ",
+          "tafsirAr": "تتمة الأربعة: الأسماء الخمسة، والأفعال الخمسة.",
+          "tafsirEn": "Completes the four: Five Nouns and Five Verbs."
+        },
+        {
+          "number": 73,
+          "sadrAr": "أَمَّا المُثَنَّى فَلِرَفْعِهِ الأَلِفْ",
+          "ajuzAr": "وَنَصْبُهُ وَجَرُّهُ بِالْيَا عُرفْ",
+          "tafsirAr": "المثنى يُرفع بالألف ويُنصب ويُجر بالياء المفتوح ما قبلها.",
+          "tafsirEn": "Duals take Alif in Raf’ and Ya in Nasb/Jarr."
+        },
+        {
+          "number": 74,
+          "sadrAr": "وَكَالْمُثَنَّى الجَمْعُ فِي نَصْبٍ وَجَرّ",
+          "ajuzAr": "وَرَفْعُهُ بِالْوَاوِ مَرَّ وَاسْتَقَرّ",
+          "tafsirAr": "جمع المذكر السالم يُوافق المثنى في النصب والجر بالياء (المكسور ما قبلها)، ويُرفع بالواو.",
+          "tafsirEn": "Sound masc. plurals take Waw in Raf’ and Ya in Nasb/Jarr."
+        },
+        {
+          "number": 75,
+          "sadrAr": "وَالْخَمْسَةُ الاسْمَا كَهَذَا الجَمْعِ فِي",
+          "ajuzAr": "رَفْعٍ وَخَفْضٍ وَانْصِبَنْ بِالأَلِفِ",
+          "tafsirAr": "الأسماء الخمسة مثل جمع المذكر في الرفع بالواو، وتُجر بالياء وتُنصب بالألف.",
+          "tafsirEn": "Five Nouns take Waw (Raf’), Alif (Nasb), Ya (Jarr)."
+        },
+        {
+          "number": 76,
+          "sadrAr": "وَالْخَمْسَةُ الأَفْعَالُ رَفْعُهَا عَرِفْ",
+          "ajuzAr": "بِنونِهَا وَفِي سوَاهُ تَنْحَذِفْ",
+          "tafsirAr": "الأفعال الخمسة تُرفع بثبوت النون، وتُنصب وتُجزم بحذفها.",
+          "tafsirEn": "Five Verbs take Nun in Raf’ and drop it in Nasb and Jazm."
+        }
+      ]
+    },
+    {
+      "id": "imriti-09-marifah",
+      "order": 9,
+      "groupId": "intro_irab",
+      "unifiedTopicId": "u-marifah",
+      "titleAr": "باب النكرة والمعرفة",
+      "titleEn": "Indefinite & Definite Nouns",
+      "summaryAr": "حد النكرة وأقسام المعارف الستة: المضمر، العلم، الإشارة، الموصول، المعرف بأل، والمضاف إليها.",
+      "summaryEn": "Defines indefinite nouns and all six definite categories: pronouns, proper names, demonstratives, relatives, Al-, and Idafah.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 77,
+          "sadrAr": "وَإِنْ تُرِدْ تَعْرِيفَ الاِسْمِ النَّكِرَهْ",
+          "ajuzAr": "فَهْوَ الَّذِي يَقْبَلُ أَلْ مُؤَثِّرَهْ",
+          "tafsirAr": "أضاف العمريطي هذا الباب استكمالاً للفائدة: الاسم النكرة كل ما يقبل دخول (أل) المؤثرة للتعريف.",
+          "tafsirEn": "Imriti adds this helpful chapter: an indefinite noun accepts defining Al-."
+        },
+        {
+          "number": 78,
+          "sadrAr": "وَغَيرُهُ مَعَارِفٌ وتُحْصَرُ",
+          "ajuzAr": "فِي سِتَّةٍ فَالأَوَّلُ مُضْمَرُ",
+          "tafsirAr": "وما عدا النكرة فهو معرفة، وتنحصر المعارف في ستة أنواع، أولها وأعرفها الضمير (عدا لفظ الجلالة).",
+          "tafsirEn": "All others are definite in six categories, led by pronouns."
+        },
+        {
+          "number": 79,
+          "sadrAr": "يُكْنَى بِهِ عَنْ ظَاهِرٍ فَيَنْتَمِي",
+          "ajuzAr": "لِلْغَيْبِ والْحُضُورِ والتَّكَلمِ",
+          "tafsirAr": "الضمير اسم يُكنى به عن الظاهر للدلالة على الغيبة أو الخطاب أو التكلم.",
+          "tafsirEn": "Pronouns substitute explicit nouns for 3rd, 2nd, or 1st person."
+        },
+        {
+          "number": 80,
+          "sadrAr": "وَقَسَّمُوهُ ثَانيًا لِمُتَّصِلْ",
+          "ajuzAr": "مُسْتَتِرٍ أَوْبَارِزٍ أَوْ مُنْفَصِلْ",
+          "tafsirAr": "وينقسم الضمير إلى متصل (بارز أو مستتر) وإلى منفصل.",
+          "tafsirEn": "Pronouns divide into attached (overt or hidden) and detached."
+        },
+        {
+          "number": 81,
+          "sadrAr": "ثَانِي المَعَارِفِ الشَّهِيرُ بِالْعَلَمْ",
+          "ajuzAr": "كَجَعْفَرٍ وَمَكَّةٍ وَكَالحَرَمْ",
+          "tafsirAr": "ثاني المعارف: العَلَم، وهو ما وُضع لمُعيّن بغير قرينة، كـ(جعفر) و(مكة) و(الحرم).",
+          "tafsirEn": "Second: proper names designating specific people or places."
+        },
+        {
+          "number": 82,
+          "sadrAr": "وَأُمُّ عَمْرٍو وَأَبِي سَعِيدِ",
+          "ajuzAr": "وَنَحْوُ كَهْفِ الظُّلْمِ وَالرَّشِيدِ",
+          "tafsirAr": "وأمثلة الكنية واللقب: أم عمرو، أبو سعيد، كهف الظُلم، الرشيد.",
+          "tafsirEn": "Examples of kunya (patronymic) and laqab (honorific/nickname)."
+        },
+        {
+          "number": 83,
+          "sadrAr": "فَمَا أَتَى مِنْهُ بِأُمٍّ أَوْ بِأَبْ",
+          "ajuzAr": "فَكُنْيَةٌ وَغَيْرُهُ اسْمٌ أَوْ لَقَبْ",
+          "tafsirAr": "تقسيم العلم: ما صُدّر بأب أو أم فهو كنية، وغيره إما اسم أو لقب.",
+          "tafsirEn": "Prefixed by Ab/Umm is kunya; otherwise ism or laqab."
+        },
+        {
+          "number": 84,
+          "sadrAr": "فَمَا بِمَدْحٍ أَوْ بِذَمٍّ مُشْعِرُ",
+          "ajuzAr": "فَلَقَبٌ وَالاِسْمُ مَا لاَ يُشْعِرُ",
+          "tafsirAr": "ما أشعر بمدح أو ذم فهو لقب (كالرشيد)، وما لم يُشعر بذلك فهو اسم (كجعفر).",
+          "tafsirEn": "Laqab conveys praise or blame; ism is a plain given name."
+        },
+        {
+          "number": 85,
+          "sadrAr": "ثَالِثُهَا إِشَارَةٌ كَذَا وَذِي",
+          "ajuzAr": "رَابِعُهَا مَوْصُولُ الاِسْمِ كَالَّذِي",
+          "tafsirAr": "ثالث المعارف: اسم الإشارة كـ(ذا) و(ذي)، ورابعها: الاسم الموصول كـ(الذي).",
+          "tafsirEn": "Third: demonstratives; fourth: relative pronouns."
+        },
+        {
+          "number": 86,
+          "sadrAr": "خَامِسُهَا مُعَرَّفٌ بِحَرْفِ أَلْ",
+          "ajuzAr": "كَمَا تَقُولُ فِي مَحَلِّ المَحَلْ",
+          "tafsirAr": "خامس المعارف: المعرّف بأداة التعريف (أل) نحو (المحلّ) في قولك: في محلّ المحلّ.",
+          "tafsirEn": "Fifth: nouns made definite by Al-."
+        },
+        {
+          "number": 87,
+          "sadrAr": "سَادِسُهَا مَا كَانَ مِنْ مُضَافِ",
+          "ajuzAr": "لِوَاحِدٍ مِن هذِهِ الأَصْنَافِ",
+          "tafsirAr": "سادس المعارف: المضاف إلى واحد من هذه المعارف الخمس السابقة.",
+          "tafsirEn": "Sixth: a noun annexed to any of the previous five definite types."
+        },
+        {
+          "number": 88,
+          "sadrAr": "كَقَوْلِكَ ابْنِي وَابْنُ زَيْدٍ وَابْنُ ذِي",
+          "ajuzAr": "وَابْنُ الَّذِي ضَرَبْتُهُ وَابْنُ الْبَذِي",
+          "tafsirAr": "أمثلة المضاف للمعارف الخمسة: ابني (للضمير)، ابن زيد (للعلم)، ابن ذي (للإشارة)، ابن الذي (للموصول)، ابن البذي (لأل).",
+          "tafsirEn": "Examples of Idafah to each of the five definite categories."
+        }
+      ]
+    },
+    {
+      "id": "imriti-10-afal",
+      "order": 10,
+      "groupId": "verbs",
+      "unifiedTopicId": "u-verbs-irab",
+      "titleAr": "باب الأفعال",
+      "titleEn": "The Three Verb Types & Foundations",
+      "summaryAr": "أقسام الفعل الثلاثة، وبناء الماضي والأمر على صورهما، وحروف المضارعة (أنيت) وضبط أولها.",
+      "summaryEn": "Past, imperative, and present verbs; fixed states of past/imperative and prefix rules of present verbs.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 89,
+          "sadrAr": "أَفْعَالُهُمْ ثَلاَثَةٌ فِي الوَاقِعِ",
+          "ajuzAr": "مَاضٍ وَفِعْلُ الأَمْرِ وَالْمُضَارعِ",
+          "tafsirAr": "الأفعال ثلاثة أقسام بالاستقراء: ماضٍ، وفعل أمر، ومضارع.",
+          "tafsirEn": "Verbs fall into three categories: past, imperative, and present."
+        },
+        {
+          "number": 90,
+          "sadrAr": "فَالْمَاضِ مَفْتُوحُ الأَخَيرِ إِنْ قُطِعْ",
+          "ajuzAr": "عَنْ مُضْمَرٍ مُحرَّكٍ بِهِ رُفِعْ",
+          "tafsirAr": "الفعل الماضي مبني على الفتح ما لم يتصل بضمير رفع متحرك أو واو جماعة.",
+          "tafsirEn": "Past verbs stay built on Fatha unless attached to a voweled subject pronoun or plural Waw."
+        },
+        {
+          "number": 91,
+          "sadrAr": "فَإنْ أَتى مَعْ ذَا الضَّمِيرُ سُكِّنَا",
+          "ajuzAr": "وَضَمُّهُ مَعْ وَاوِ جَمْعٍ عُيِّنَا",
+          "tafsirAr": "فإن اتصل بالماضي ضمير رفع متحرك بُني على السكون (ضربتُ)، ومع واو الجماعة يُبنى على الضم (ضربوا).",
+          "tafsirEn": "Past takes Sukun before voweled subject pronouns and Damma before plural Waw."
+        },
+        {
+          "number": 92,
+          "sadrAr": "وَالأَمْرُ مَبْنِيٌّ عَلَى السُّكُونِ",
+          "ajuzAr": "أَوْ حَذْفِ حَرْفِ عِلَّةٍ أَوْ نُونِ",
+          "tafsirAr": "وفعل الأمر مبني دائماً: إما على السكون، أو حذف حرف العلة، أو حذف النون (على ما يُجزم به مضارعه).",
+          "tafsirEn": "Imperative is built on Sukun, dropping weak letter, or dropping Nun."
+        },
+        {
+          "number": 93,
+          "sadrAr": "وَافْتَتِحُوا مُضَارِعًا بِوَاحِدِ",
+          "ajuzAr": "مِنَ الحُرُوفِ الأَرْبَعِ الزَّوَائِدِ",
+          "tafsirAr": "يُعرف الفعل المضارع بافتتاحه بأحد حروف المضارعة الأربعة الزوائد.",
+          "tafsirEn": "Present verbs open with one of four extra prefix letters."
+        },
+        {
+          "number": 94,
+          "sadrAr": "هَمْزٌ وَنُونٌ وَكَذَا يَاءٌ وتَا",
+          "ajuzAr": "يَجْمَعُهَا قَوْلِي أَنَيْتُ يَافَتَى",
+          "tafsirAr": "حروف المضارعة الأربعة يجمعها قولك (أنيتُ): الهمزة والنون والياء والتاء.",
+          "tafsirEn": "The four prefix letters form the mnemonic Anaytu (a, n, y, t)."
+        },
+        {
+          "number": 95,
+          "sadrAr": "وحَيْثُ كَانَتْ فِي رُبَاعِيٍّ تُضَمّ",
+          "ajuzAr": "وَفَتْحُهَا فِيما سِوَاهُ مُلْتَزَمْ",
+          "tafsirAr": "تُضم حروف المضارعة إذا كان الماضي رباعياً (أكرمَ -> يُكرم)، وتُفتح في الثلاثي والخماسي والسداسي.",
+          "tafsirEn": "Prefix takes Damma in 4-letter root verbs and Fatha otherwise."
+        }
+      ]
+    },
+    {
+      "id": "imriti-11-irab-fil",
+      "order": 11,
+      "groupId": "verbs",
+      "unifiedTopicId": "u-verbs-irab",
+      "titleAr": "باب إعراب الفعل (النواصب والجوازم)",
+      "titleEn": "Verb Inflection: Nawasib & Jawazim",
+      "summaryAr": "رفع المضارع المتجرد، ونواصبه العشرة، وجوازمه التي تجزم فعلاً أو فعلين واقتران الجواب بالفاء.",
+      "summaryEn": "Present verb Raf’ when bare, the 10 Nawasib, 1-verb and 2-verb Jawazim, and Fa in conditional apodosis.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 96,
+          "sadrAr": "رَفْعُ المُضَارعِ الَّذِي تَجَرَّدَا",
+          "ajuzAr": "عَنْ نَاصِبٍ وَجَازِمٍ تَأَبَّدَا",
+          "tafsirAr": "الفعل المضارع مرفوع أبداً ما دام متجرداً عن عامل ناصب أو جازم.",
+          "tafsirEn": "Present verb stays nominative whenever free of Nawasib and Jawazim."
+        },
+        {
+          "number": 97,
+          "sadrAr": "فانْصِبْ بِعَشْرٍ وَهْيَ أَنْ وَلَنْ وَكَيْ",
+          "ajuzAr": "كَذَا إِذَنْ إِنْ صُدِّرَتْ وَلاَمُ كَيْ",
+          "tafsirAr": "نواصب المضارع عشرة عند الآجرومي: أن، لن، كي، إذن (بشروطها ومنها التصدير)، ولام كي.",
+          "tafsirEn": "First five Nawasib: an, lan, kay, idhan (when fronted), and lam kay."
+        },
+        {
+          "number": 98,
+          "sadrAr": "وَلاَمْ جَحْدٍ وَكَذَا حَتَّى وَأَوْ",
+          "ajuzAr": "وَالْوَاوُ وَالْفَا فِي جَوَابٍ وَعَنَوْا",
+          "tafsirAr": "وبقية النواصب: لام الجحود (بعد كون منفي)، حتى، أو، والواو والفاء في الجواب.",
+          "tafsirEn": "Remaining five: lam al-juhud, hatta, aw, and Waw/Fa of response."
+        },
+        {
+          "number": 99,
+          "sadrAr": "بِهِ جَوَابًا بَعْدَ نَفْيٍ أَوْ طَلَبْ",
+          "ajuzAr": "كَلاَ تَرُمْ عِلْمًا وتَتْرُكِ التَّعَبْ",
+          "tafsirAr": "يُشترط للنصب بفاء السببية وواو المعية أن تقعا في جواب نفي محض أو طلب (أمر، نهي، استفهام...).",
+          "tafsirEn": "Causal Fa and accompaniment Waw govern Nasb only after pure negation or request."
+        },
+        {
+          "number": 100,
+          "sadrAr": "وَجَزْمُهُ بِلَمْ وَلَمَّا قَدْ وَجَبْ",
+          "ajuzAr": "وَلاَ وَلاَمٍ دَلَّتَا عَلَى الطَّلَبْ",
+          "tafsirAr": "الجوازم لفعل واحد أربعة: لم، ولمّا، ولا الناهية والدعائية، ولام الأمر والدعاء.",
+          "tafsirEn": "Single-verb Jawazim: lam, lamma, prohibitive/precative la and lam."
+        },
+        {
+          "number": 101,
+          "sadrAr": "كَذَاكَ إِنْ ومَا وَمَنْ وَإِذَ مَا",
+          "ajuzAr": "أَيٌّ مَتَى أَيَّانَ أَيْنَ مَهْمَا",
+          "tafsirAr": "الجوازم لفعلين (أدوات الشرط): إنْ، ما، مَنْ، إذما، أيّ، متى، أيان، أين، مهما.",
+          "tafsirEn": "Conditional particles governing two verbs: in, ma, man, idhma, ayy, mata, ayyana, ayna, mahma."
+        },
+        {
+          "number": 102,
+          "sadrAr": "وَحَيْثُمَا وَكَيْفَمَا وَأَنَّى",
+          "ajuzAr": "كَإِنْ يَقُمْ زَيْدٌ وَعَمْرٌو قمْنَا",
+          "tafsirAr": "وتتمة جوازم الفعلين: حيثما، كيفما، وأنّى، نحو: إنْ يقم زيدٌ وعمرٌو قُمْنا.",
+          "tafsirEn": "Completes two-verb Jawazim: haythuma, kayfama, anna with example."
+        },
+        {
+          "number": 103,
+          "sadrAr": "وَاجْزِمْ بِإِنْ وَمَا بِهَا قَدْ أُلْحِقَا",
+          "ajuzAr": "فِعْلَيْنِ لَفْظًا أَوْ مَحَلًاّ مُطْلَقَا",
+          "tafsirAr": "تجزم أدوات الشرط الفعلين (الشرط والجواب) لفظاً إن كانا مضارعين، أو محلاً إن كانا ماضيين أو أحدهما.",
+          "tafsirEn": "Governs both clauses explicitly (present) or positionally (past/nominal)."
+        },
+        {
+          "number": 104,
+          "sadrAr": "وَلْيَقْتَرِنْ بِالْفَا جَوَابٌ لَوْوَقَعْ",
+          "ajuzAr": "بَعْدَ الأَدَاةِ مَوْضِعَ الشَّرْطِ امْتَنَعْ",
+          "tafsirAr": "يجب اقتران جواب الشرط بالفاء إذا امتنع وقوعه شرطاً (كالجملة الاسمية والطلبية والمنفية بلن وما...).",
+          "tafsirEn": "Apodosis takes Fa whenever it cannot serve directly as a conditional verb clause."
+        }
+      ]
+    },
+    {
+      "id": "imriti-12-marfuat-fail",
+      "order": 12,
+      "groupId": "marfuat",
+      "unifiedTopicId": "u-fail",
+      "titleAr": "باب مرفوعات الأسماء والفاعل",
+      "titleEn": "Nominative Nouns & The Subject (Al-Fa’il)",
+      "summaryAr": "تعداد المرفوعات السبعة، وتعريف الفاعل وتجريد فعله، وتفصيل الفاعل الظاهر والمضمر الاثني عشر.",
+      "summaryEn": "Lists the 7 nominatives, then details Al-Fa’il (singular verb rule, apparent nouns, and 12 pronouns).",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 105,
+          "sadrAr": "مَرْفُوعُ الاسْمَا سَبْعَةٌ نَأْتي بِهَا",
+          "ajuzAr": "مَعْلُومَةَ الأَسْمَاءِ مِنْ تَبْوِيبِهَا",
+          "tafsirAr": "مرفوعات الأسماء سبعة أبواب ستُذكر مرتبةً في الأبواب الآتية.",
+          "tafsirEn": "Introduces the seven nominative noun classes to follow."
+        },
+        {
+          "number": 106,
+          "sadrAr": "فَالْفَاعِلُ اسْمٌ مُطْلَقًا قَدِ ارْتَفَعْ",
+          "ajuzAr": "بِفِعْلِهِ وَالْفِعْلُ قَبْلَهُ وَقَعْ",
+          "tafsirAr": "الفاعل: اسم مرفوع أُسند إليه فعل تام أو شبهه مذكور قبله.",
+          "tafsirEn": "Fa’il is a nominative noun preceded by its active verb."
+        },
+        {
+          "number": 107,
+          "sadrAr": "وَوَاجِبٌ فِي الْفِعْلِ أَنْ يُجَرَّدَا",
+          "ajuzAr": "إِذَا لِجَمْعٍ أَوْ مُثَنَّى أُسْنِدَا",
+          "tafsirAr": "يجب تجريد الفعل من علامتي التثنية والجمع إذا أُسند إلى فاعل ظاهر مثنى أو جمع.",
+          "tafsirEn": "The verb stays singular before overt dual or plural subjects."
+        },
+        {
+          "number": 108,
+          "sadrAr": "فَقُلْ أَتَى الزَّيْدَانِ وَازَّيْدُونَا",
+          "ajuzAr": "كَجَاءَ زَيْدٌ وَيَجِي أَخُونَا",
+          "tafsirAr": "مثال تجريد الفعل: أتى الزيدان والزيدون، ومفرداً: جاء زيد ويجي أخونا.",
+          "tafsirEn": "Examples: ata al-Zaydani and al-Zayduna (verb stays singular)."
+        },
+        {
+          "number": 109,
+          "sadrAr": "وَقَسَّمُوهُ ظَاهِرًا وَمُضْمَرًَا",
+          "ajuzAr": "فَالظَّاهِرَ اللَّفْظُ الَّذِي قَدْ ذكِرَا",
+          "tafsirAr": "ينقسم الفاعل إلى اسم ظاهر (قد سبق تمثيله) وإلى مضمر.",
+          "tafsirEn": "Fa’il splits into apparent nouns and pronouns."
+        },
+        {
+          "number": 110,
+          "sadrAr": "وَالمُضْمَرُ اثْنَا عَشَرَ نَوْعًا قُسِّمَا",
+          "ajuzAr": "كَقُمْتُ قُمْنَا قُمْتَ قُمْتِ قُمْتُمَا",
+          "tafsirAr": "الفاعل المضمر اثنا عشر نوعاً: للمتكلم (قمتُ، قمنا)، وللمخاطب (قمتَ، قمتِ، قمتما...).",
+          "tafsirEn": "Twelve pronoun forms beginning with 1st and 2nd person."
+        },
+        {
+          "number": 111,
+          "sadrAr": "قُمْتُنَّ قُمْتُمْ قَامَ قَامَتْ قاما",
+          "ajuzAr": "قَامُوا وَقُمْنَ نَحْوُ صُمْتُمْ عَامَا",
+          "tafsirAr": "تتمة الاثني عشر: (قمتن، قمتم، قام، قامت، قاما، قاموا، قمن) كقولك: صمتم عاماً.",
+          "tafsirEn": "Completes the 12 subject pronouns across plural and 3rd person."
+        },
+        {
+          "number": 112,
+          "sadrAr": "وَهَذِهِ ضَمَائرٌ مُتَّصِلَهْ",
+          "ajuzAr": "وَمِثْلُهَا الضَّمَائِرُ المُنْفَصِلَهْ",
+          "tafsirAr": "هذه الضمائر الاثنا عشر متصلة، ويُقاس عليها الضمائر المنفصلة الاثنا عشر في نحو الاستثناء والحصر.",
+          "tafsirEn": "Those 12 are attached; there are 12 matching detached pronouns."
+        },
+        {
+          "number": 113,
+          "sadrAr": "وَغَيْرُ ذَيْنِ بِالْقِيَاسِ يُعْلَمُ",
+          "ajuzAr": "كَلَمْ يَقُمْ إِلاَّ أَنَا أَوْ أَنْتُمُ",
+          "tafsirAr": "ما عدا الظاهر وما ذُكر من الضمائر يُقاس عليه، كـ(لم يقم إلا أنا أو أنتمُ).",
+          "tafsirEn": "Other detached subject constructions follow the pattern: lam yaqum illa ana."
+        }
+      ]
+    },
+    {
+      "id": "imriti-13-naib-fail",
+      "order": 13,
+      "groupId": "marfuat",
+      "unifiedTopicId": "u-naib-fail",
+      "titleAr": "باب نائب الفاعل",
+      "titleEn": "The Deputy Subject (Passive Voice)",
+      "summaryAr": "إقامة المفعول به أو غيره مقام الفاعل المحذوف، وكيفية بناء الفعل الماضي والمضارع للمجهول.",
+      "summaryEn": "Substituting the direct object (or adverb/prepositional phrase) for an omitted subject and passive verb forms.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 114,
+          "sadrAr": "أَقِمْ مَقَامَ الْفَاعِلِ الَّذِي حُذِفْ",
+          "ajuzAr": "مَفْعُولَهُ فِي كُلِّ مَالَهُ عُرِفْ",
+          "tafsirAr": "نائب الفاعل: إذا حُذف الفاعل أُقيم المفعول به مقامه وأخذ جميع أحكامه من الرفع وتجريد الفعل.",
+          "tafsirEn": "When the subject is omitted, the direct object takes its nominative place and rules."
+        },
+        {
+          "number": 115,
+          "sadrAr": "أَوْ مَصْدَرًا أَوْ ظَرْفًا أَوْ مَجْرُورَا",
+          "ajuzAr": "إِنْ لَمْ تَجِدْ مَفْعُولَهُ المَذْكُورَا",
+          "tafsirAr": "وإن لم يوجد مفعول به ناب عن الفاعل المصدر أو الظرف أو الجار والمجرور بشرط الصلاحية.",
+          "tafsirEn": "Absent a direct object, a masdar, adverb, or prepositional phrase deputizes."
+        },
+        {
+          "number": 116,
+          "sadrAr": "وَأَوَّلُ الْفِعْلِ الَّذِي هُنَا يُضَمّ",
+          "ajuzAr": "وَكَسْرُ مَاقَبْلَ الأَخَيْرِ مُلْتَزَمْ",
+          "tafsirAr": "صياغة المبني للمجهول: يُضم أول الفعل مطلقاً، ويُكسر ما قبل آخره في الماضي.",
+          "tafsirEn": "Passive formation: always Damma on first letter; Kasra before last in past tense."
+        },
+        {
+          "number": 117,
+          "sadrAr": "فِي كُلِّ مَاضٍ وَهْوَ فِي المُضَارعِ",
+          "ajuzAr": "مُنْفَتِحٌ كَيُدَّعَى وَكَادُّعِي",
+          "tafsirAr": "وفي الفعل المضارع يُضم أوله ويُفتح ما قبل آخره نحو (يُدّعى)، كما أن المبدوء بتاء أو همزة وصل يُضم ثانيه أو ثالثه (ادُّعي).",
+          "tafsirEn": "In present tense, Fatha precedes the final letter (yud’a); extra vowels follow."
+        },
+        {
+          "number": 118,
+          "sadrAr": "وَأَوَّلُ الفِعْلِ الَّذِي كَبَاعَا",
+          "ajuzAr": "مُنْكَسِرٌ وَهْوَ الَّذِي قَدْ شَاعَا",
+          "tafsirAr": "وأما الفعل الأجوف الثلاثي كـ(باع وقال) فيُكسر أوله في المشهور الفصيح نحو (بِيعَ وقِيلَ).",
+          "tafsirEn": "Hollow triliteral verbs like ba’a take initial Kasra (bi’a)."
+        },
+        {
+          "number": 119,
+          "sadrAr": "وَذَاكَ إِمَّا مُضْمَرٌ أَوْ مُظْهَرُ",
+          "ajuzAr": "ثَانِيهِمَا كَيُكْرَمُ المُبَشِّرُ",
+          "tafsirAr": "وينقسم نائب الفاعل كالفاعل إلى ظاهر ومضمر، ومثال الظاهر (يُكرَمُ المبشرُ).",
+          "tafsirEn": "Deputy subject is likewise apparent or pronominal."
+        },
+        {
+          "number": 120,
+          "sadrAr": "أَمَّا الضَّمِيْرُ فَهْوَ نَحْوُ قَوْلِنَا",
+          "ajuzAr": "دُعِيتُ أُدْعى مَادُعِي إِلاَّ أَنَا",
+          "tafsirAr": "ومثال المضمر المتصل والمنفصل: دُعيتُ، أُدعى، ما دُعي إلا أنا.",
+          "tafsirEn": "Pronominal examples: du’itu (attached) and ma du’iya illa ana (detached)."
+        }
+      ]
+    },
+    {
+      "id": "imriti-14-mubtada",
+      "order": 14,
+      "groupId": "marfuat",
+      "unifiedTopicId": "u-mubtada",
+      "titleAr": "باب المبتدأ والخبر",
+      "titleEn": "Topic (Mubtada) & Predicate (Khabar)",
+      "summaryAr": "حد المبتدأ والخبر، والضمائر المنفصلة المرفوعة الاثني عشر، وأنواع الخبر المفرد والظرف والجار والمجرور والجملتين.",
+      "summaryEn": "Defines Mubtada and Khabar, the 12 detached nominative pronouns, and single vs. non-single predicates.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 121,
+          "sadrAr": "المُبْتَدَا اسْمٌ رَفْعُهُ مُؤَبَّدُ",
+          "ajuzAr": "عَنْ كُلِّ لَفْظٍ عَامِلٍ مُجَرَّدُ",
+          "tafsirAr": "المبتدأ: اسم مرفوع أبداً (بالابتداء) ومجرد عن العوامل اللفظية غير الزائدة.",
+          "tafsirEn": "Mubtada is an always-nominative noun free of overt verbal governors."
+        },
+        {
+          "number": 122,
+          "sadrAr": "وَالْخَبَرُ اسْمُ ذُو ارْتِفَاعٍ أُسْنِدَا",
+          "ajuzAr": "مُطَابِقًا فِي لَفْظِهِ لِلْمُبْتَدَا",
+          "tafsirAr": "الخبر: الجزء المتمم للفائدة المسند إلى المبتدأ، ويطابقه في الإفراد والتثنية والجمع والتذكير والتأنيث.",
+          "tafsirEn": "Khabar is the nominative predicate matching Mubtada in number and gender."
+        },
+        {
+          "number": 123,
+          "sadrAr": "كَقَوْلِنَا زَيْدٌ عَظَيمُ الشَّانِ",
+          "ajuzAr": "وَقَوْلِنَا الزَّيْدَانِ قائِمَانِ",
+          "tafsirAr": "أمثلة تطابق المبتدأ والخبر: زيدٌ عظيمُ الشانِ، والزيدانِ قائمانِ.",
+          "tafsirEn": "Agreement examples in singular and dual."
+        },
+        {
+          "number": 124,
+          "sadrAr": "وَمِثْلُهُ الزَّيْدُونَ قائِمُونَا",
+          "ajuzAr": "وَمِنْهُ أَيْضًا قَائِمٌ أَخُونَا",
+          "tafsirAr": "وكذلك في الجمع: الزيدون قائمون، ومنه الخبر المقدم أو الوصف المستغني بفاعله: قائمٌ أخونا.",
+          "tafsirEn": "Plural example and predicate-participle construction."
+        },
+        {
+          "number": 125,
+          "sadrAr": "وَالْمُبْتَدَا اسْمٌ ظَاهِرٌ كَمَا مَضى",
+          "ajuzAr": "أَو مُضْمَرٌ كَأَنْتَ أَهْلٌ لِلقَضَا",
+          "tafsirAr": "ينقسم المبتدأ إلى ظاهر كما مر، وإلى مضمر منفصل نحو (أنت أهلٌ للقضا).",
+          "tafsirEn": "Mubtada is either apparent noun or detached pronoun."
+        },
+        {
+          "number": 126,
+          "sadrAr": "وَلاَ يَجُوزُ الاِبْتِدَا بِمَا اتَّصَلْ",
+          "ajuzAr": "مِنَ الضَّمِيرِ بَلْ بِكُلِّ مَا انْفَصَلْ",
+          "tafsirAr": "لا يجوز الابتداء بالضمير المتصل لأنه كالجزء من الكلمة، بل لا يكون المبتدأ المضمر إلا منفصلاً.",
+          "tafsirEn": "Attached pronouns cannot initiate a sentence; only detached ones can."
+        },
+        {
+          "number": 127,
+          "sadrAr": "أَنَا وَنَحْنُ أَنْتَ أَنْتِ أَنْتُمَا",
+          "ajuzAr": "أَنْتُنَّ أَنْتُمْ وَهْوَ وَهْيَ هُمْ هُمَا",
+          "tafsirAr": "الضمائر المنفصلة المرفوعة أحد عشر هنا: أنا، نحن، أنتَ، أنتِ، أنتما، أنتن، أنتم، هو، هي، هم، هما...",
+          "tafsirEn": "Enumerates 11 of the 12 detached nominative pronouns."
+        },
+        {
+          "number": 128,
+          "sadrAr": "وَهُنَّ أَيْضًا فَالجَمِيعُ اثْنَا عَشَرْ",
+          "ajuzAr": "وَقَدْ مَضى مِنْهَا مِثَالٌ مُعْتَبَرْ",
+          "tafsirAr": "والثاني عشر: (هنَّ)، فتكتمل اثني عشر ضميراً، وقد تقدّم التمثيل لبعضها.",
+          "tafsirEn": "Completes the 12 with hunna."
+        },
+        {
+          "number": 129,
+          "sadrAr": "وَمُفْرَدًا وَغَيْرُهُ يَأْتِي الخَبَرْ",
+          "ajuzAr": "فَالأَوَّلُ اللَّفْظُ الَّذِي فِي النَّظْمِ مَرّ",
+          "tafsirAr": "ينقسم الخبر إلى مفرد (ما ليس جملة ولا شبه جملة) كما في الأمثلة السابقة، وإلى غير مفرد.",
+          "tafsirEn": "Khabar is either single-term (Mufrad) or non-single."
+        },
+        {
+          "number": 130,
+          "sadrAr": "وَغَيْرُهُ فِي أَرْبَعٍ مَحْصُورُ",
+          "ajuzAr": "لاَ غَيْرُ وَهْيَ الظَّرْفُ وَالْمَجْرُورُ",
+          "tafsirAr": "الخبر غير المفرد محصور في أربعة أنواع لا غير: الظرف، والجار والمجرور...",
+          "tafsirEn": "Non-single predicates comprise exactly four structures, starting with adverbs and prepositional phrases."
+        },
+        {
+          "number": 131,
+          "sadrAr": "وَفَاعِلٌ مَعْ فِعْلِهِ الَّذِي صَدَرَ",
+          "ajuzAr": "وَالْمُبْتَدَا مَعْ مَالَهُ مِنَ الخَبَرْ",
+          "tafsirAr": "والنوعان الآخران: الجملة الفعلية (الفعل مع فاعله) والجملة الاسمية (المبتدأ مع خبره).",
+          "tafsirEn": "The other two are verbal clauses and nominal clauses."
+        },
+        {
+          "number": 132,
+          "sadrAr": "كَأَنْتَ عِنْدِي وَالْفَتَى بِدَارِي",
+          "ajuzAr": "وَابْنِي قَرَا وَذَا أَبُوهُ قَارِي",
+          "tafsirAr": "أمثلة الأربعة بالترتيب: أنتَ عندي (ظرف)، الفتى بداري (جار ومجرور)، ابني قرا (فعلية)، ذا أبوه قاري (اسمية).",
+          "tafsirEn": "One example each for adverb, prepositional, verbal, and nominal predicates."
+        }
+      ]
+    },
+    {
+      "id": "imriti-15-kana",
+      "order": 15,
+      "groupId": "marfuat",
+      "unifiedTopicId": "u-kana",
+      "titleAr": "كان وأخواتها",
+      "titleEn": "Kana & Its Sisters",
+      "summaryAr": "عمل كان وأخواتها الثلاث عشرة في المبتدأ والخبر، وشروط ما زال وأخواتها وما دام، وتصرفها.",
+      "summaryEn": "Governance of Kana and its 12 sisters, negation/duration conditions, and conjugated forms.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 133,
+          "sadrAr": "إِرْفَعْ بِكَانَ المُبْتَدَا اسْمًا وَالْخَبَرْ",
+          "ajuzAr": "بِهَا انْصِبَنْ كَكَانَ زَيْدٌ ذَا بَصَرْ",
+          "tafsirAr": "النواسخ: كان وأخواتها تدخل على المبتدأ والخبر فترفع المبتدأ اسماً لها وتنصب الخبر خبراً لها.",
+          "tafsirEn": "Kana and its sisters keep Mubtada nominative (their Ism) and turn Khabar accusative (their Khabar)."
+        },
+        {
+          "number": 134,
+          "sadrAr": "كَذَاكَ أَضْحى ظَلَّ بَاتَ أَمْسى",
+          "ajuzAr": "وَهَكَذَ أَصْبَحَ صَارَ لَيْسَا",
+          "tafsirAr": "من أخوات كان العاملة بلا شرط: أضحى، ظل، بات، أمسى، أصبح، صار، ليس.",
+          "tafsirEn": "Unconditional sisters: adha, zalla, bata, amsa, asbaha, sara, laysa."
+        },
+        {
+          "number": 135,
+          "sadrAr": "فَتِىءَ وَانْفَكَّ وَزَالَ مَعْ بَرِحْ",
+          "ajuzAr": "أَرْبَعُهَا مِنْ بَعْدِ نَفْيٍ تَتَّضِحْ",
+          "tafsirAr": "والأربعة المسبوقة بنفي أو شبهه: فتئ، وانفك، وزال، وبرح.",
+          "tafsirEn": "Four requiring preceding negation or prohibition: fati’a, infakka, zala, bariha."
+        },
+        {
+          "number": 136,
+          "sadrAr": "كَذَاكَ دَامَ بَعْدَ مَا الظَّرْفِيَّهْ",
+          "ajuzAr": "وَهْيَ الَّتِي تَكُونُ مَصْدِرِيَّهْ",
+          "tafsirAr": "والفعل الثالث عشر: (دام) بشرط تقدُّم (ما) المصدرية الظرفية عليها (ما دمتَ حياً).",
+          "tafsirEn": "Thirteenth sister: dama preceded by temporal-infinitival ma."
+        },
+        {
+          "number": 137,
+          "sadrAr": "وَكُلُّ مَا صَرَّفْتَهُ مِمَّا سَبَقْ",
+          "ajuzAr": "مَنْ مَصْدَرٍ وَغَيْرِهِ بِهِ الْتَحَقْ",
+          "tafsirAr": "ما تصرف من هذه الأفعال (من مضارع وأمر ومصدر واسم فاعل) يعمل عمل الماضي منها.",
+          "tafsirEn": "Conjugated derivatives of Kana sisters retain the same governance."
+        },
+        {
+          "number": 138,
+          "sadrAr": "كَكُنْ صَدِيقًا لاَ تَكُنْ مُجَافِيًا",
+          "ajuzAr": "وَانْظُرْ لِكَوْنِي مُصْبِحًا مُوَافِيا",
+          "tafsirAr": "أمثلة المتصرفات: كُنْ صديقاً (أمر)، لا تكن مجافياً (مضارع مجزوم)، لكوني مصبحاً موافيا (مصدر واسم فاعل).",
+          "tafsirEn": "Examples with imperative, jussive, masdar, and active participle forms."
+        }
+      ]
+    },
+    {
+      "id": "imriti-16-inna",
+      "order": 16,
+      "groupId": "marfuat",
+      "unifiedTopicId": "u-inna",
+      "titleAr": "إنّ وأخواتها",
+      "titleEn": "Inna & Its Sisters",
+      "summaryAr": "عمل إنّ وأخواتها الست في نصب الاسم ورفع الخبر، ومعاني كل حرف منها.",
+      "summaryEn": "Governance of Inna and its 5 sisters (Inna, Anna, Layta, Ka’anna, Lakinna, La’alla) and their meanings.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 139,
+          "sadrAr": "تَنْصِبُ إِنَّ المُبْتَدَا اسْمًا وَالْخَبَرْ",
+          "ajuzAr": "تَرْفَعُهُ كَإِنَّ زَيْدًا ذُو نَظَرْ",
+          "tafsirAr": "إنّ وأخواتها تنصب المبتدأ اسماً لها وترفع الخبر خبراً لها عكس عمل كان.",
+          "tafsirEn": "Inna and sisters invert Kana: they govern Ism in Nasb and Khabar in Raf’."
+        },
+        {
+          "number": 140,
+          "sadrAr": "وَمِثْلُ إِنَّ أَنَّ لَيْتَ فِي الْعَمَلْ",
+          "ajuzAr": "وَهَكَذَا كَأَنَّ لَكِنَّ لَعَلّ",
+          "tafsirAr": "الأخوات الست: إنّ، وأنّ، وليت، وكأنّ، ولكنّ، ولعلّ.",
+          "tafsirEn": "Lists all six particles of the Inna group."
+        },
+        {
+          "number": 141,
+          "sadrAr": "وَأَكَّدُوا المَعْنَى بِإِنَّ أَنَّا",
+          "ajuzAr": "وَلَيْتَ مِنْ أَلْفَاظِ مَنْ تَمَنَّى",
+          "tafsirAr": "معانيها: (إنّ وأنّ) لتوكيد النسبة، و(ليت) للتمني (طلب المستحيل أو العسير).",
+          "tafsirEn": "Inna/Anna convey emphasis; Layta expresses wish."
+        },
+        {
+          "number": 142,
+          "sadrAr": "كَأّنَّ لِلتَّشْبِيهِ فِي المُُحَاكِي",
+          "ajuzAr": "واسْتَعْمَلُوا لكِنَّ فِي اسْتِدْرَاكِي",
+          "tafsirAr": "(كأنّ) للتشبيه المؤكد، و(لكنّ) للاستدراك (رفع توهم يتولّد من كلام سابق).",
+          "tafsirEn": "Ka’anna expresses simile; Lakinna expresses contrast/rectification."
+        },
+        {
+          "number": 143,
+          "sadrAr": "وَلِتَرَجٍّ وَتَوَقُّعٍ لَعَلّ",
+          "ajuzAr": "كَقَوْلِهِمْ لَعَلَّ مَحْبُوبِي وَصَلْ",
+          "tafsirAr": "(لعلّ) للترجي (توقع المحبوب) والإشفاق (توقع المكروه)، نحو: لعل محبوبي وصل.",
+          "tafsirEn": "La’alla expresses hope or apprehension."
+        }
+      ]
+    },
+    {
+      "id": "imriti-17-zanna",
+      "order": 17,
+      "groupId": "marfuat",
+      "unifiedTopicId": "u-zanna",
+      "titleAr": "ظنّ وأخواتها",
+      "titleEn": "Zanna & Its Sisters (Doubly Transitive)",
+      "summaryAr": "أفعال القلوب والتحويل التي تنصب المبتدأ والخبر مفعولين، وتصرفاتها.",
+      "summaryEn": "Verbs of cognition and transformation governing two accusative objects.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 144,
+          "sadrAr": "إِنْصِبْ بِظَنَّ المُبْتَدَا مَعَ الْخَبَرْ",
+          "ajuzAr": "وَكُلِّ فِعْلٍ بَعْدَهَا عَلَى الأَثَرْ",
+          "tafsirAr": "ظنّ وأخواتها تدخل على المبتدأ والخبر فتنصبهما معاً مفعولين لها.",
+          "tafsirEn": "Zanna and sisters render both Mubtada and Khabar accusative as two objects."
+        },
+        {
+          "number": 145,
+          "sadrAr": "كَخِلْتُهُ حَسِبْتُهُ زَعَمْتُهُ",
+          "ajuzAr": "رَأَيْتُهُ وَجَدْتُهُ عَلِمْتُهُ",
+          "tafsirAr": "من أفعال الرجحان واليقين: خِلت، حسِبت، زعمت، رأيت، وجدت، علمت.",
+          "tafsirEn": "Verbs of supposition and certainty: khala, hasiba, za’ama, ra’a, wajada, alima."
+        },
+        {
+          "number": 146,
+          "sadrAr": "جَعَلْتُهُ اتَّخَذْتُهُ وَكُلِّ مَا",
+          "ajuzAr": "مِنْ هَذِهِ صَرَّفْتَهُ فَلْيُعْلَمَا",
+          "tafsirAr": "وأفعال التحويل والسمع: جعلت، اتخذت؛ وما تصرف من جميع هذه الأفعال يعمل عملها.",
+          "tafsirEn": "Verbs of transformation (ja’ala, ittakhadha) and their inflected forms."
+        },
+        {
+          "number": 147,
+          "sadrAr": "كَقَوْ لِهِمْ ظَنَنْتُ زَيْدًا مُنْجِدَا",
+          "ajuzAr": "وَاجْعَلْ لَنَا هَذَا المَكَانَ مَسْجِدَا",
+          "tafsirAr": "مثالهما: ظننتُ زيداً منجداً (من أفعال الرجحان)، واجعل لنا هذا المكان مسجدا (من التحويل).",
+          "tafsirEn": "Two applied examples: Zanantu Zaydan munjidan and ij’al... masjidan."
+        }
+      ]
+    },
+    {
+      "id": "imriti-18-nat",
+      "order": 18,
+      "groupId": "tawabi",
+      "unifiedTopicId": "u-nat",
+      "titleAr": "باب النعت",
+      "titleEn": "The Adjective (Al-Na’t: Direct & Sababi)",
+      "summaryAr": "تقسيم النعت إلى حقيقي (يطابق في ٤ من ١٠) وسببي (يلزم الإفراد ويطابق المظهر تذكيراً وتأنيثاً).",
+      "summaryEn": "Direct Na’t (matching 4 of 10 features) vs. Sababi Na’t (stays singular and matches the following noun in gender).",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 148,
+          "sadrAr": "النَّعْتُ إِمَّا رَافِعٌ لِمُضْمَرِ",
+          "ajuzAr": "يَعُودُ لِلْمَنْعُوتِ أَوْ لِمُظْهَرِ",
+          "tafsirAr": "النعت قسمان: حقيقي يرفع ضميراً مستتراً يعود للمنعوت، وسببي يرفع اسماً ظاهراً بعده.",
+          "tafsirEn": "Na’t is either direct (raising a hidden pronoun) or sababi (raising an explicit noun)."
+        },
+        {
+          "number": 149,
+          "sadrAr": "فَأَوَّلُ الْقِسْمَيْنِ مِنْهُ أَتْبِعِ",
+          "ajuzAr": "مَنْعُوتَهُ مِنْ عَشْرَةٍ لأَِرْبَعِ",
+          "tafsirAr": "النعت الحقيقي يتبع منعوته في أربعة أمور من عشرة، يأخذ واحداً من كل طائفة.",
+          "tafsirEn": "Direct Na’t matches its noun in 4 out of 10 grammatical attributes."
+        },
+        {
+          "number": 150,
+          "sadrAr": "فِي وَاحِدٍ مِنْ أَوْجُهِ الإِعْرَابِ",
+          "ajuzAr": "مِنْ رَفْعٍ أَوْخَفْضٍ أَوْ انْتِصَابِ",
+          "tafsirAr": "الطائفة الأولى: الإعراب (واحد من الرفع أو النصب أو الخفض).",
+          "tafsirEn": "First group: case (one of Raf’, Nasb, or Khafd)."
+        },
+        {
+          "number": 151,
+          "sadrAr": "كَذَا مِنَ الإِفْرَادِ وَالتَّذْكِيرِ",
+          "ajuzAr": "وَالضِّدِّ وَالتَّعْرِيفِ وَالتَّنْكِيرِ",
+          "tafsirAr": "والطوائف الثلاث الباقية: العدد (الإفراد/التثنية/الجمع)، والنوع (التذكير/التأنيث)، والتعريف/التنكير.",
+          "tafsirEn": "Remaining groups: number, gender, and definiteness."
+        },
+        {
+          "number": 152,
+          "sadrAr": "كَقَوْلِنَا جَاءَ الْغُلاَمُ الفَاضِلُ",
+          "ajuzAr": "وَجَاءَ مَعْهُ نِسْوَةٌ حَوَامِلُ",
+          "tafsirAr": "مثال الحقيقي: جاء الغلامُ الفاضلُ (معرفة مفرد مذكر مرفوع)، وجاء معه نسوةٌ حواملُ.",
+          "tafsirEn": "Examples matching all four attributes in singular and plural."
+        },
+        {
+          "number": 153,
+          "sadrAr": "وَثَانِي الْقِسْمَيْنِ مِنْهُ أَفْرِدِ",
+          "ajuzAr": "وَإِنْ جَرَى المَنْعُوتُ غَيْرَ مُفْرَدِ",
+          "tafsirAr": "أما النعت السببي فيجب إفراده دائماً حتى لو كان المنعوت مثنى أو جمعاً (كالفعل مع فاعله).",
+          "tafsirEn": "Sababi Na’t always remains singular regardless of the antecedent’s number."
+        },
+        {
+          "number": 154,
+          "sadrAr": "واجْعَلْهُ فِي التَّأنِيثِ وَالتَّذْكِيرِ",
+          "ajuzAr": "مُطَابِقًا لِلْمُظْهَرِ المَذْكَورِ",
+          "tafsirAr": "ويجب في النعت السببي أن يطابق الاسم الظاهر المرفوع بعده في التذكير والتأنيث (مع تبعية المنعوت في الإعراب والتعريف).",
+          "tafsirEn": "Sababi Na’t matches the following noun in gender while matching the antecedent in case and definiteness."
+        },
+        {
+          "number": 155,
+          "sadrAr": "مِثَالُهُ قَدْ جَاءَ حُرَّتَانِ",
+          "ajuzAr": "مَنْطَلِقٌ زَوْجَاهُمَا الْعَبْدَانِ",
+          "tafsirAr": "مثال السببي: قد جاء حرّتان منطلقٌ زوجاهما العبدان (أُفرد وذُكّر لمراعاة الزوجين).",
+          "tafsirEn": "Example: hurratani muntaliqun zawjahuma (singular masc. matching following noun)."
+        },
+        {
+          "number": 156,
+          "sadrAr": "وَمِثْلُهُ أَتَى غُلاَمٌ سَائِلَهْ",
+          "ajuzAr": "زَوْجَتُهُ عَنْ دَيْنِهَا المُحْتَاجِ لَهْ",
+          "tafsirAr": "ومثاله مؤنثاً: أتى غلامٌ سائلةٌ زوجتُه (أُنّث النعت لتأنيث الزوجة لا الغلام).",
+          "tafsirEn": "Feminine example: ghulamun sa’ilatun zawjatuhu."
+        }
+      ]
+    },
+    {
+      "id": "imriti-19-atf",
+      "order": 19,
+      "groupId": "tawabi",
+      "unifiedTopicId": "u-atf",
+      "titleAr": "باب العطف",
+      "titleEn": "Conjunction (Al-Atf)",
+      "summaryAr": "إتباع المعطوف للمعطوف عليه في الأسماء والأفعال، وحروف العطف العشرة وأمثلتها.",
+      "summaryEn": "Coordination across nouns and verbs using the ten conjunction particles.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 157,
+          "sadrAr": "وَأَتْبَعوا المَعْطُوفَ بِالْمَعْطوفِ",
+          "ajuzAr": "عَلَيْهِ فِي إِعْرَابِهِ المَعْرُوفِ",
+          "tafsirAr": "عطف النسق: يُتبع المعطوفُ المعطوفَ عليه في إعرابه رفعاً ونصباً وخفضاً وجزماً.",
+          "tafsirEn": "Conjunction matches the antecedent across all grammatical cases."
+        },
+        {
+          "number": 158,
+          "sadrAr": "وَتَسْتَوِي الأَسْمَاءُ وَالأَفْعَالُ فِي",
+          "ajuzAr": "إِتْبَاعِ كُلِّ مِثْلَهُ إِنْ يُعْطَفِ",
+          "tafsirAr": "يشترك في العطف الأسماء والأفعال فيتبع كل منها مثله في الإعراب.",
+          "tafsirEn": "Coordination applies equally to nouns and verbs."
+        },
+        {
+          "number": 159,
+          "sadrAr": "بِالْوَاوِ وَالْفَا أَوْ وَأَمْ وَثُمَّ",
+          "ajuzAr": "حَتَّى وَبَلْ وَلاَ وَلَكِنْ إِمَّا",
+          "tafsirAr": "حروف العطف العشرة: الواو، الفاء، أو، أم، ثم، حتى، بل، لا، لكنْ، وإمّا (على رأي).",
+          "tafsirEn": "Lists all ten coordinating particles."
+        },
+        {
+          "number": 160,
+          "sadrAr": "كَجَاءَ زَيْدٌ ثُمَّ عَمْرٌو وَأَكْرِمِ",
+          "ajuzAr": "زَيْدًا وَعَمْرًا بِاللِّقَا وَالْمَطْعَمِ",
+          "tafsirAr": "مثال عطف الأسماء: جاء زيدٌ ثم عمرٌو، وأكرم زيداً وعمراً.",
+          "tafsirEn": "Nominal coordination examples in Raf’ and Nasb."
+        },
+        {
+          "number": 161,
+          "sadrAr": "وَفِئَةٌ لَمْ يَأْكُلُوا أَويَحْضُرُوا",
+          "ajuzAr": "حَتَّى يَفُوتَ أَوْيَزُولَ المُنْكَرُ",
+          "tafsirAr": "مثال عطف الأفعال: وفئةٌ لم يأكلوا أو يحضروا (مجزومان) حتى يفوتَ أو يزولَ المنكرُ (منصوبان).",
+          "tafsirEn": "Verbal coordination examples in Jazm and Nasb."
+        }
+      ]
+    },
+    {
+      "id": "imriti-20-tawkid",
+      "order": 20,
+      "groupId": "tawabi",
+      "unifiedTopicId": "u-tawkid",
+      "titleAr": "باب التوكيد",
+      "titleEn": "Emphasis (Al-Tawkid)",
+      "summaryAr": "أحكام التوكيد المعنوي بألفاظه (النفس والعين وكل وأجمع وتوابعها) والتوكيد اللفظي بتكرار اللفظ.",
+      "summaryEn": "Moral emphasis (nafs, ayn, kull, ajma’) on definite nouns and verbal repetition emphasis.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 162,
+          "sadrAr": "وَجَائِزٌ فِي الاِسْمِ أَنْ يُؤَكَّدَا",
+          "ajuzAr": "فَيَتْبَعُ المُؤَكَّدُ المُؤَكَّدَا",
+          "tafsirAr": "يجوز توكيد الاسم لرفع احتمال المجاز أو عدم الشمول، فيتبع التوكيدُ المؤكَّدَ.",
+          "tafsirEn": "Nouns may take emphasis to eliminate ambiguity, matching the emphasized noun."
+        },
+        {
+          "number": 163,
+          "sadrAr": "فِي أَوْجُهِ الإِعْرَابِ وَالتَّعْرِيفِ لاَ",
+          "ajuzAr": "مُنَكَّرٍ فَعَنْ مُؤَكِّدٍ خَلاَ",
+          "tafsirAr": "يتبع التوكيدُ المؤكَّدَ في أوجه الإعراب والتعريف؛ ولا تُؤكَّد النكرة عند البصريين.",
+          "tafsirEn": "Agrees in case and definiteness; indefinite nouns normally exclude moral emphasis."
+        },
+        {
+          "number": 164,
+          "sadrAr": "وَلَفْظُهُ المَشْهُورُ فِيهِ أَرْبَعُ",
+          "ajuzAr": "نَفْسٌ وَعَيْنٌ ثُمَّ كُلُّ أَجْمَعُ",
+          "tafsirAr": "ألفاظ التوكيد المعنوي المشهورة أربعة: النفس، والعين، وكلّ، وأجمع.",
+          "tafsirEn": "Four principal emphasis nouns: nafs, ayn, kull, ajma’."
+        },
+        {
+          "number": 165,
+          "sadrAr": "وَغَيْرُهَا تَوَابِعٌ لأَِجْمِعَا",
+          "ajuzAr": "مِنْ أَكْتَعٍ وَأَبْتَعٍِ وَأَبْصَعَا",
+          "tafsirAr": "وتتبع كلمة (أجمع) ألفاظ مساعدة لتقوية الشمول وهي: أكتع، وأبتع، وأبصع.",
+          "tafsirEn": "Secondary intensifiers following ajma’: akta’, abta’, absa’."
+        },
+        {
+          "number": 166,
+          "sadrAr": "كَجَاءَ زَيْدٌ نَفْسُهُ وَقُلْ أَرَى",
+          "ajuzAr": "جَيْشَ الأَمِيرِ كُلَّهُ تَأَخَّرَا",
+          "tafsirAr": "أمثلة التوكيد بالنفس وكلّ: جاء زيدٌ نفسُه، وأرى جيشَ الأميرِ كلَّه تأخرا.",
+          "tafsirEn": "Examples with nafs and kull linked by matching pronouns."
+        },
+        {
+          "number": 167,
+          "sadrAr": "وَطفْتُ حَوْلَ الْقَوْمِ أَجْمَعينَا",
+          "ajuzAr": "مَتْبُوعَةً بِنَحْوِ أَكْتَعِينَا",
+          "tafsirAr": "ومثال أجمع وتوابعها: وطفتُ حول القوم أجمعينَ متبوعةً بنحو أكتعينَ.",
+          "tafsirEn": "Example using ajma’ina followed by akta’ina."
+        },
+        {
+          "number": 168,
+          "sadrAr": "وَإِنْ تُؤَكِّدْ كَلْمَةً أَعَدْتَهَا",
+          "ajuzAr": "بِلَفْظِهَا كَقَوْلِكَ انْتَهَى انْتَهَى",
+          "tafsirAr": "والتوكيد اللفظي يكون بتكرار الكلمة بلفظها (اسماً أو فعلاً أو حرفاً أو جملة) كـ(انتهى انتهى).",
+          "tafsirEn": "Verbal emphasis repeats the exact word or clause."
+        }
+      ]
+    },
+    {
+      "id": "imriti-21-badal",
+      "order": 21,
+      "groupId": "tawabi",
+      "unifiedTopicId": "u-badal",
+      "titleAr": "باب البدل",
+      "titleEn": "Apposition / Substitution (Al-Badal)",
+      "summaryAr": "تعريف البدل وأقسامه الخمسة (الكل، البعض، الاشتمال، الغلط، والإضراب) وإبدال الفعل من الفعل.",
+      "summaryEn": "Defines Badal across nouns and verbs and distinguishes its five types including ghalat and idrab.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 169,
+          "sadrAr": "إِذَا اسمٌ أَوْ فِعْلٌ لِمِثْلِهِ تَلاَ",
+          "ajuzAr": "وَالْحُكْمُ لِلثَّانِي وَعَنْ عَطْفٍ خَلاَ",
+          "tafsirAr": "البدل: إذا أُبدل اسم من اسم أو فعل من فعل وتبعه وكان الحكم للمذكور ثانياً بلا واسطة عطف.",
+          "tafsirEn": "Badal: a noun or verb following another directly as the intended predicate without a conjunction."
+        },
+        {
+          "number": 170,
+          "sadrAr": "فَاجْعَلْهُ فِي إِعْرَابِهِ كَالأَوَّلِ",
+          "ajuzAr": "مُلَقِّبًا لَهُ بِلَفْظِ الْبَدَلِ",
+          "tafsirAr": "فاجعل التابع في إعرابه كالأول، ويُلقَّب هذا التابع بالبدل.",
+          "tafsirEn": "Assign the second the exact case of the first and label it Badal."
+        },
+        {
+          "number": 171,
+          "sadrAr": "كُلُّ وَبَعْضٌ وَاشْتِمَالٌ وَغَلَطْ",
+          "ajuzAr": "كَذَلِكَ إِضْرَابٌ فًبِالْخَمْسِ انْضَبَطْ",
+          "tafsirAr": "أقسام البدل عند العمريطي خمسة: بدل الكل، والبعض، والاشتمال، والغلط، والإضراب.",
+          "tafsirEn": "Five Badal types: identical, part, inclusive, error, and retraction."
+        },
+        {
+          "number": 172,
+          "sadrAr": "كَجَاءَنِي زَيْدٌ أَخوكَ وأَكَلْ",
+          "ajuzAr": "عِنْدِي رَغِيفًا نِصْفَهُ وَقَدْ وَصَلْ",
+          "tafsirAr": "أمثلة: جاءني زيدٌ أخوك (بدل كل)، وأكل عندي رغيفاً نصفه (بدل بعض).",
+          "tafsirEn": "Examples of identical Badal and part-of-whole Badal."
+        },
+        {
+          "number": 173,
+          "sadrAr": "إِلَيَّ زَيْدٌ عِلْمُهُ الَّذِي دَرَسْ",
+          "ajuzAr": "وَقَدْ رَكِبْتُ الْيَوْمَ بَكْرًا الْفَرَسْ",
+          "tafsirAr": "ومثال الاشتمال والغلط: وصل إليّ زيدٌ علمُه، وقد ركبتُ اليوم بكراً الفرس.",
+          "tafsirEn": "Examples of inclusive trait Badal and correction Badal."
+        },
+        {
+          "number": 174,
+          "sadrAr": "إِنْ قُلْتَ بَكْرًا دُونَ قَصْدٍ فَغَلَطْ",
+          "ajuzAr": "أَوْ قُلْتَهُ قَصْدًا فَإِضْرَابٌ فَقَطْ",
+          "tafsirAr": "الفرق بين الغلط والإضراب: إن سبق اللسان بلا قصد فبدل غلط، وإن قصدت الأول ثم أضربت عنه فبدل إضراب.",
+          "tafsirEn": "Unintentional slip is Badal Ghalat; deliberate shift is Badal Idrab."
+        },
+        {
+          "number": 175,
+          "sadrAr": "وَالْفِعْلُ مِنْ فِعْلٍ كَمَنْ يُؤْمِنْ يُثَبْ",
+          "ajuzAr": "يَدْخُلْ جِنَانًا لَمْ يَنَلْ فِيهَا تَعَبْ",
+          "tafsirAr": "ومثال إبدال الفعل من الفعل: من يؤمنْ يُثبْ يدخلْ جناناً (يدخلْ بدل من يُثبْ).",
+          "tafsirEn": "Verbal Badal example: yadkhul replacing yuthab in Jazm."
+        }
+      ]
+    },
+    {
+      "id": "imriti-22-mansubat-maful",
+      "order": 22,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-mafool-bihi",
+      "titleAr": "باب منصوبات الأسماء والمفعول به",
+      "titleEn": "Accusatives & Direct Object (Al-Maf’ul Bihi)",
+      "summaryAr": "الإشارة لعدد المنصوبات، وتعريف المفعول به، وأقسام الضمير المنصوب المتصل والمنفصل الاثني عشر.",
+      "summaryEn": "Maps the accusative positions and details the direct object (apparent, attached, and detached pronouns).",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 176,
+          "sadrAr": "ثَلاَثَةٌ مِنْ سِائِرِ الأَسْمَا خَلَتْ",
+          "ajuzAr": "مَنْصُوبَةٌ وَهَذِهِ عَشْرٌ تَلَتْ",
+          "tafsirAr": "أجمل المنصوبات هنا فذكر أن ثلاثة قد مضت (خبر كان، اسم إنّ، التابع للمنصوب) وعشرة تأتي مبوبةً.",
+          "tafsirEn": "Recaps three earlier accusatives and introduces ten dedicated chapters ahead."
+        },
+        {
+          "number": 177,
+          "sadrAr": "وَكُلُّهَا تَأْتِي عَلَى تَرْتِيبِهِ",
+          "ajuzAr": "أَوَّلُهَا فِي الذِّكْرِ مَفْعُولٌ بِهِ",
+          "tafsirAr": "وتُذكر هذه المنصوبات مرتبةً حسب ترتيب ابن آجروم، أولها المفعول به.",
+          "tafsirEn": "Presented in Ibn Ajurrum’s exact order, starting with direct object."
+        },
+        {
+          "number": 178,
+          "sadrAr": "وَذَلِكَ اسْمٌ جَاءَ مَنْصُوبًا وَقَعْ",
+          "ajuzAr": "عَلَيْهِ فِعْلٌ كَاحْذَرُوا أَهْلَ الطَّمَعْ",
+          "tafsirAr": "المفعول به: اسم منصوب وقع عليه فعل الفاعل نحو: احذروا أهلَ الطمع.",
+          "tafsirEn": "Direct object is the accusative noun receiving the action."
+        },
+        {
+          "number": 179,
+          "sadrAr": "فِي ظَاهِرٍ وَمَضْمَرٍ قَدِ انْحَصَرْ",
+          "ajuzAr": "وَقَدْ مَضى التَّمْثِيلُ لِلَّذِي ظَهَرْ",
+          "tafsirAr": "ينقسم المفعول به إلى ظاهر (كما مثّل) وإلى مضمر.",
+          "tafsirEn": "Divides into apparent nouns and pronouns."
+        },
+        {
+          "number": 180,
+          "sadrAr": "وَغَيْرُهُ قِسْمَانِ أَيْضًا مُتَّصِلْ",
+          "ajuzAr": "كَجَاءَنِي وَجَاءَنَا وَمُنْفَصِلْ",
+          "tafsirAr": "المفعول به المضمر قسمان: متصل كـ(جاءني وجاءنا)، ومنفصل.",
+          "tafsirEn": "Pronominal objects split into attached and detached."
+        },
+        {
+          "number": 181,
+          "sadrAr": "مِثَالُهُ إِيَّاي أَوْ إِيَّانَا",
+          "ajuzAr": "حَيَّيْتَ أَكْرِمْ بِالَّذِي حَيَّانَا",
+          "tafsirAr": "مثال الضمير المنصوب المنفصل: إيايَ أو إيانا حيّيتَ، وبقية الاثني عشر تُقاس عليها.",
+          "tafsirEn": "Detached object pronoun examples: iyyaya and iyyana."
+        },
+        {
+          "number": 182,
+          "sadrAr": "وَقِسْ بِذَيْنِ كُلَّ مُضْمَرٍ فُصِلْ",
+          "ajuzAr": "وَبِاللَّذَيْنِ قَبْلَ كُلٍّ مَتَّصِلْ",
+          "tafsirAr": "وقِس على (إياي وإيانا) بقية الاثني عشر منفصلاً، وعلى (جاءني وجاءنا) بقية الاثني عشر متصلاً.",
+          "tafsirEn": "All 12 attached and 12 detached object pronouns follow these patterns."
+        },
+        {
+          "number": 183,
+          "sadrAr": "فَكُلُّ قِسْمٍ مِنْهُمَا قَدِ انْحَصَرْ",
+          "ajuzAr": "مَاجَاءَ مِنْ أَنْوَاعِهِ فِي اثنَيْ عَشَرْ",
+          "tafsirAr": "فتبلغ صور الضمير المنصوب المتصل اثنتي عشرة، والمنفصل اثنتي عشرة صورة.",
+          "tafsirEn": "Twelve attached plus twelve detached object pronoun forms."
+        }
+      ]
+    },
+    {
+      "id": "imriti-23-masdar",
+      "order": 23,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-masdar",
+      "titleAr": "باب المصدر (المفعول المطلق)",
+      "titleEn": "Absolute Object (Al-Masdar / Maf’ul Mutlaq)",
+      "summaryAr": "تعريف المصدر، وقسميه اللفظي والمعنوي مع أمثلة كل منهما.",
+      "summaryEn": "Defines the verbal noun as absolute object in both cognate (lafzi) and synonymous (ma’nawi) forms.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 184,
+          "sadrAr": "وَإِنْ تُرِدْ تَصْرِيفَ نَحْوِ قامَا",
+          "ajuzAr": "فَقُلْ يَقُومُ ثُمَّ قُلْ قِيَامَا",
+          "tafsirAr": "المصدر هو التصريف الثالث للفعل: نحو قامَ (ماضٍ) يقومُ (مضارع) قياماً (مصدر).",
+          "tafsirEn": "Identifies the Masdar as the third principal part in verb conjugation."
+        },
+        {
+          "number": 185,
+          "sadrAr": "فَمَا يَجِيءُ ثَالِثًا فَالْمَصْدَرُ",
+          "ajuzAr": "وَنَصْبُهُ بِفِعْلِهِ مُقَدَّرُ",
+          "tafsirAr": "هذا التصريف الثالث هو المصدر ويُنتصب مفعولاً مطلقاً بفعله المذكور أو المقدر.",
+          "tafsirEn": "Serves as absolute object governed by its verb."
+        },
+        {
+          "number": 186,
+          "sadrAr": "فَإِنْ يُوَافِقْ فِعْلَهُ الَّذِي جَرَى",
+          "ajuzAr": "فِي اللَّفْظِ وَالْمَعْنَى فَلَفْظِيًّا يُرَى",
+          "tafsirAr": "المفعول المطلق قسمان: لفظيّ إن وافق فعله في اللفظ والمعنى معاً.",
+          "tafsirEn": "Cognate (lafzi) matches the verb in both root letters and meaning."
+        },
+        {
+          "number": 187,
+          "sadrAr": "أَوْ وَافَقَ المعْنَى فَقَطْ وَقَدْ رُوِيَ",
+          "ajuzAr": "بِغَيْرِ لَفْظِ الْفِعْلِ فَهْوَ مَعْنَوِي",
+          "tafsirAr": "ومعنويّ إن وافق فعله في المعنى فقط وجاء بلفظ آخر مرادف.",
+          "tafsirEn": "Synonymous (ma’nawi) matches meaning only with a different lexical root."
+        },
+        {
+          "number": 188,
+          "sadrAr": "فَقُمْ قِيَامًا مِنْ قَبِيلِ الأَوَّلِ",
+          "ajuzAr": "وَقُمْ وُقُوفًا مِنْ قَبِيلِ مَا يَلِي",
+          "tafsirAr": "المثال: قُمْ قياماً (مفعول مطلق لفظي)، وقُمْ وقوفاً (مفعول مطلق معنوي).",
+          "tafsirEn": "Examples: qum qiyaman (cognate) vs. qum wuqufan (synonymous)."
+        }
+      ]
+    },
+    {
+      "id": "imriti-24-zarf",
+      "order": 24,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-zarf",
+      "titleAr": "باب الظرف (المفعول فيه)",
+      "titleEn": "Adverbs of Time & Place (Al-Zarf)",
+      "summaryAr": "ظرف الزمان والمكان على تقدير (في)، واختصاص النصب في المكان بالمبهم، وسرد ألفاظهما.",
+      "summaryEn": "Time and vague place adverbs governed by implied fi, with classical vocabulary lists.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 189,
+          "sadrAr": "هُوَ اسْمُ وَقْتٍ أَوْ مَكَانٍ انْتَصَبْ",
+          "ajuzAr": "كُلُّ عَلَى تَقْدِيرِ فِي عِنْدَ العَرَبْ",
+          "tafsirAr": "الظرف (المفعول فيه): اسم وقت أو مكان منصوب على تقدير حرف (في) بمعنى الظرفية.",
+          "tafsirEn": "Adverb of time or place placed in Nasb with implied locative fi."
+        },
+        {
+          "number": 190,
+          "sadrAr": "إِذَا أَتَى ظَرْفُ المَكَانِ مُبْهَمَا",
+          "ajuzAr": "وَمُطْلَقًا فِي غَيْرِهِ فَلْيُعْلَمَا",
+          "tafsirAr": "يُشترط في ظرف المكان لنصبه أن يكون مبهماً (كالجهات والمقادير)، بخلاف ظرف الزمان فيُنصب مطلقاً مبهماً ومختصاً.",
+          "tafsirEn": "Place adverbs must be vague to take Nasb; time adverbs take Nasb generally."
+        },
+        {
+          "number": 191,
+          "sadrAr": "وَالنَّصْبُ بِالْفِعْلِ الَّذِي بِهِ جَرَى",
+          "ajuzAr": "كَسِرْتُ مِيلًا واعْتَكَفْتُ أَشْهُرَا",
+          "tafsirAr": "ينصب الظرف بالفعل الواقع فيه، نحو: سرتُ ميلاً (مكان مبهم)، واعتكفتُ أشهراً (زمان).",
+          "tafsirEn": "Governed by the event verb: sirtu milan; i’takaftu ashhuran."
+        },
+        {
+          "number": 192,
+          "sadrAr": "أَوْ لَيْلَةً أَوْ يَوْمًا أَوْ سِنِينَا",
+          "ajuzAr": "أَوْ مُدَّةً أَوْ جُمْعَةً أَوْ حِينَا",
+          "tafsirAr": "من ألفاظ ظرف الزمان: ليلةً، يوماً، سنيناً، مدةً، جمعةً، حيناً.",
+          "tafsirEn": "Common time-adverb words: laylatan, yawman, sinina, muddatan, jum’atan, hinan."
+        },
+        {
+          "number": 193,
+          "sadrAr": "أَوْ قُمْ صَبَاحًا أَوْ مَسَاءً أَوْسَحَرْ",
+          "ajuzAr": "أَو غُدْوَةً أَو بُكْرَةً إِلى السَّفَرْ",
+          "tafsirAr": "وكذلك أوقات اليوم: صباحاً، مساءً، سحرَ، غدوةً، بكرةً.",
+          "tafsirEn": "Times of day: sabahan, masa’an, sahara, ghudwatan, bukratan."
+        },
+        {
+          "number": 194,
+          "sadrAr": "أَوْ لَيْلَةَ الإِْثْنَيْنِ أَوْ يَوْمَ الأَحَدْ",
+          "ajuzAr": "أَو صُمْ غَدًَا أَو سَرْمَدًَا أَو الأَبَدْ",
+          "tafsirAr": "وكذلك: ليلةَ الاثنين، يومَ الأحد، غداً، سرمداً، الأبَدَ.",
+          "tafsirEn": "Specific and perpetual time adverbs."
+        },
+        {
+          "number": 195,
+          "sadrAr": "واسْمُ المَكَانِ نَحْوُ سِرْ أَمَامَهْ",
+          "ajuzAr": "أَو خَلْفَهُ وَرَاءَهُ قُدَّامَهْ",
+          "tafsirAr": "أمثلة ظرف المكان المبهم (الجهات الست): أمامَ، خلفَ، وراءَ، قدّامَ.",
+          "tafsirEn": "Vague place adverbs: amama, khalfa, wara’a, quddama."
+        },
+        {
+          "number": 196,
+          "sadrAr": "يَمِينَهُ شِمَالَهُ تَلْقَاءَهُ",
+          "ajuzAr": "أَوْ فَوْقَهُ أَو تَحْتَهُ إِزَاءَهُ",
+          "tafsirAr": "ومنها: يمينَ، شمالَ، تلقاءَ، فوقَ، تحتَ، إزاءَ.",
+          "tafsirEn": "Right, left, opposite, above, below, facing."
+        },
+        {
+          "number": 197,
+          "sadrAr": "أَوْ مَعْهُ أَوْ حِذَاءَهُ أَوْ عِنْدَهُ",
+          "ajuzAr": "أَو دُونَهُ أَو قَبْلَهُ أَو بَعْدَهُ",
+          "tafsirAr": "ومنها: معَ، حذاءَ، عندَ، دونَ، قبلَ، بعدَ.",
+          "tafsirEn": "With, beside, at, short of, before, after."
+        },
+        {
+          "number": 198,
+          "sadrAr": "هُنَاكَ ثُمَّ فَرْسَخًا بَرِيدا",
+          "ajuzAr": "وَهَهُنَا قِفْ مَوْقِفًا سَعِيدا",
+          "tafsirAr": "ومنها أسماء الإشارة للمكان والمقادير: هناكَ، ثمَّ، فرسخاً، بريداً، ههنا.",
+          "tafsirEn": "Spatial demonstratives and distance units: hunaka, thamma, farsakhan, baridan, hahuna."
+        }
+      ]
+    },
+    {
+      "id": "imriti-25-hal",
+      "order": 25,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-hal",
+      "titleAr": "باب الحال",
+      "titleEn": "Circumstantial Accusative (Al-Hal)",
+      "summaryAr": "تعريف الحال المفسر لمبهم الهيئات، وتنكيره وتأخره، وأحوال مجيئه مقدماً أو جامداً مؤولاً، وحكم صاحبه.",
+      "summaryEn": "Defines Al-Hal as indefinite descriptor of state, its word order, derived/interpreted forms, and its owner.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 199,
+          "sadrAr": "الحَالُ وَصْفٌ ذو انْتِصَابٍ آتِي",
+          "ajuzAr": "مُفَسِّرًا لِمُبْهَمِ الْهَيْآتِ",
+          "tafsirAr": "الحال: وصف فضلة منصوب يبيّن الهيئة المبهمة عند وقوع الفعل (أو في الذات).",
+          "tafsirEn": "Al-Hal is an accusative descriptive modifier clarifying an ambiguous state."
+        },
+        {
+          "number": 200,
+          "sadrAr": "وَإِنَّمَا يُؤْتَى بِهِ مُنْكَّرَا",
+          "ajuzAr": "وَغَالِبًا يُؤْتَى بِهِ مُؤَخَّرا",
+          "tafsirAr": "الأصل في الحال أن يكون نكرةً وأن يتأخر عن صاحبه.",
+          "tafsirEn": "Al-Hal is inherently indefinite and normally placed after its referent."
+        },
+        {
+          "number": 201,
+          "sadrAr": "كَجَاءَ زَيْدٌ رَاكِبًا مَلْفُوفا",
+          "ajuzAr": "وَقَدْ ضَرَبْتُ عَبْدَهُ مَكْتوفا",
+          "tafsirAr": "المثال: جاء زيدٌ راكباً ملفوفاً، وضربتُ عبده مكتوفاً (حال من المفعول).",
+          "tafsirEn": "Examples showing Hal of subject (rakiban) and object (maktufan)."
+        },
+        {
+          "number": 202,
+          "sadrAr": "وَقَدْ يَجِيءُ فِي الْكَلاَمِ أَوَّلاَ",
+          "ajuzAr": "وَقَدْ يَجِيءُ جَامِدًا مُؤَوَّلا",
+          "tafsirAr": "قد يتقدم الحال على عامله المتصرف أو على صاحبه، وقد يأتي اسماً جامداً يُؤول بمشتق.",
+          "tafsirEn": "Hal may precede a plastic verb or occur as a primitive noun interpreted as derived."
+        },
+        {
+          "number": 203,
+          "sadrAr": "وَصَاحِبُ الحَالِ الَّذِي تَقَرَّرا",
+          "ajuzAr": "مُعَرَّفٌ وَقَدْ يَجي مُنَكَّرَا",
+          "tafsirAr": "الأصل في صاحب الحال أن يكون معرفة، وقد يأتي نكرةً بمسوّغ كالتقديم أو التخصيص.",
+          "tafsirEn": "The owner of Hal is normally definite, or indefinite when justified."
+        }
+      ]
+    },
+    {
+      "id": "imriti-26-tamyiz",
+      "order": 26,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-tamyiz",
+      "titleAr": "باب التمييز",
+      "titleEn": "Specification (Al-Tamyiz)",
+      "summaryAr": "تعريف التمييز المفسر للنسبة أو الذات، وأمثلته في المقادير والأعداد، ووجوب تنكيره وتأخره.",
+      "summaryEn": "Defines Tamyiz (ratio vs. concrete quantity/number), requiring indefiniteness and post-positioning.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 204,
+          "sadrAr": "تَعْرِيفُهُ اسْمٌ ذُو انْتِصَابٍ فَسَّرَا",
+          "ajuzAr": "لِنِسْبَةٍ أَوْ ذَاتِ جِنْسٍ قَدَّرَا",
+          "tafsirAr": "التمييز: اسم جامد نكرة منصوب يفسر ما انبهم من نسبة في جملة أو ذات (مقدار/عدد).",
+          "tafsirEn": "Tamyiz is an accusative noun clarifying an ambiguous ratio or measured substance."
+        },
+        {
+          "number": 205,
+          "sadrAr": "كَانْصَبَّ زَيْدٌ عَرَقًا وَقَدْ عَلاَ",
+          "ajuzAr": "قَدْرًا وَلَكِنْ أَنْتَ أَعْلَى مَنْزِلاَ",
+          "tafsirAr": "أمثلة تمييز النسبة (المحول): انصبّ زيدٌ عرقاً، وعلا قدراً، وأنت أعلى منزلاً.",
+          "tafsirEn": "Ratio Tamyiz examples: araqan, qadran, manzilan."
+        },
+        {
+          "number": 206,
+          "sadrAr": "وَكَاشْتَرَيْتُ أَرْبَعًا نِعَاجَا",
+          "ajuzAr": "أَو اشْتَرَيْتُ أَلْفَ رِطْلٍ سَاجَا",
+          "tafsirAr": "أمثلة تمييز الذات في العدد والوزن: أربعاً نعاجاً، وألفَ رطلٍ ساجاً.",
+          "tafsirEn": "Concrete Tamyiz with numbers and weights."
+        },
+        {
+          "number": 207,
+          "sadrAr": "أَوْ بِعْتُهُ مَكِيلَةً أَرُزًّا",
+          "ajuzAr": "أَوْ قَدْرَ بَاعٍ أَوْ ذَرَاعٍ خَزًّا",
+          "tafsirAr": "أمثلة الكيل والمساحة: مكيلةً أرزاً، وقدرَ باعٍ أو ذراعٍ خزّاً.",
+          "tafsirEn": "Measures of capacity and length with Tamyiz."
+        },
+        {
+          "number": 208,
+          "sadrAr": "وَوَاجِبُ التَّمْيِيزِ أَنْ يُنْكَّرَا",
+          "ajuzAr": "وَأَنْ يَكونَ مُطْلَقًا مُؤَخَّرَا",
+          "tafsirAr": "يجب في التمييز أن يكون نكرةً، وأن يتأخر عن عامله مطلقاً عند البصريين.",
+          "tafsirEn": "Tamyiz must be indefinite and follow its governor."
+        }
+      ]
+    },
+    {
+      "id": "imriti-27-istithna",
+      "order": 27,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-istithna",
+      "titleAr": "باب الاستثناء",
+      "titleEn": "Exception (Al-Istithna’)",
+      "summaryAr": "أدوات الاستثناء الثماني، وأحكام المستثنى بإلا (تام موجب، تام منفي متصل ومنقطع، مفرغ)، وأحكام البواقي.",
+      "summaryEn": "All 8 exception particles and case rules for complete affirmative, negated, severed, and defective clauses.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 209,
+          "sadrAr": "أَخْرِجْ بِهِ الْكَلاَمِ مَا خَرَجْ",
+          "ajuzAr": "مِنْ حُكْمِهِ وَكَانَ فِي اللَّفْظِ انْدَرَجْ",
+          "tafsirAr": "الاستثناء: إخراج ما كان داخلاً في حكم المتكلم أو متوهماً دخوله بأداة من أدوات الاستثناء.",
+          "tafsirEn": "Exception excludes a member from the scope of a statement via a particle."
+        },
+        {
+          "number": 210,
+          "sadrAr": "وَلَفْظُ الاُِسْتِثْنَا الَّذِي قَدْ حَوَى",
+          "ajuzAr": "إِلاَّ وَغَيْرًا وَسِوَى سُوىً سَوَا",
+          "tafsirAr": "أدوات الاستثناء ثمانٍ: إلا، غير، سوى (مثلثة السين والقصر والمد)، ...",
+          "tafsirEn": "First five particles: illa, ghayr, siwa/suwa/sawa’."
+        },
+        {
+          "number": 211,
+          "sadrAr": "خَلاَ عَدَا حَاشَا فَمَعْ إِلاَّ انْصِبِ",
+          "ajuzAr": "مَا أَخْرَجَتْ مِنْ ذِي تَمَامٍ مُوجَبِ",
+          "tafsirAr": "وبقيتها: خلا، عدا، حاشا. وحكم المستثنى بإلا: يجب نصبه إن كان الكلام تاماً موجباً.",
+          "tafsirEn": "Completes the eight (khala, ada, hasha); illa mandates Nasb in complete affirmative clauses."
+        },
+        {
+          "number": 212,
+          "sadrAr": "كقَامَ كُلُّ الْقَوْمِ إِلاَّ وَاحِدَا",
+          "ajuzAr": "وَقَدْ رأَيْتُ الْقَوْمَ إِلاَّ خَالِدَا",
+          "tafsirAr": "مثال التام الموجب: قام كل القوم إلا واحداً، ورأيتُ القومَ إلا خالداً.",
+          "tafsirEn": "Affirmative examples: illa wahidan; illa Khalidan."
+        },
+        {
+          "number": 213,
+          "sadrAr": "وَإِنْ يَكُنْ مِنْ ذِي تَمَامٍ انْتَفَى",
+          "ajuzAr": "فَأَبْدِلَنْ وَالنَّصْبُ فِيهِ ضُعِّفَا",
+          "tafsirAr": "إن كان الكلام تاماً منفياً (أو شبهه): المختار فيه الإبدال من المستثنى منه، والنصب ضعيف.",
+          "tafsirEn": "In negated complete clauses, Badal agreement is preferred while Nasb is secondary."
+        },
+        {
+          "number": 214,
+          "sadrAr": "هَذَا إِذَا اسْتَثْنَيْتَهُ مِنْ جِنْسِهِ",
+          "ajuzAr": "وَمَا سِوَاهُ حُكْمُهُ بِعَكْسِهِ",
+          "tafsirAr": "محل جواز البدل إذا كان الاستثناء متصلاً (من جنس المستثنى منه)، فإن كان منقطعاً فالعكس (النصب أرجح).",
+          "tafsirEn": "Badal applies when continuous; when severed (munqati’), Nasb predominates."
+        },
+        {
+          "number": 215,
+          "sadrAr": "كَلَنْ يَقُومَ القَوْمُ إِلاَّ جَعْفَرُ",
+          "ajuzAr": "وَالنَّصْبُ فِي إِلاَّ بَعِيرًا أَكْثَرُ",
+          "tafsirAr": "مثال المتصل والمنقطع في التام المنفي: لن يقومَ القومُ إلا جعفرٌ (بدل)، والنصب في (إلا بعيراً) أكثر.",
+          "tafsirEn": "Contrasts continuous (illa Ja’farun) with severed (illa ba’iran)."
+        },
+        {
+          "number": 216,
+          "sadrAr": "وَإِنْ يَكُنْ مِنْ ناقِصٍ فَإِلاَّ",
+          "ajuzAr": "قَدْ أُلْغِيَتْ وَالْعَامِلُ اسْتَقَلاَّ",
+          "tafsirAr": "إن كان الكلام ناقصاً منفياً (المستثنى مفرغ): تُلغى (إلا) عن العمل ويتسلط العامل على ما بعدها.",
+          "tafsirEn": "In defective negated clauses, illa is nullified and the verb directly governs what follows."
+        },
+        {
+          "number": 217,
+          "sadrAr": "كَلَمْ يَقُمْ إِلاَّ أَبوكَ أَوَّلاَ",
+          "ajuzAr": "وَلاَ أَرَى إِلاَّ أَخَاكَ مَقْبِلاَ",
+          "tafsirAr": "مثال المفرغ: لم يقمْ إلا أبوكَ (فاعل مرفوع)، ولا أرى إلا أخاكَ مقبلاً (مفعول به منصوب).",
+          "tafsirEn": "Voided-illa examples in Raf’ (abuka) and Nasb (akhaka)."
+        },
+        {
+          "number": 218,
+          "sadrAr": "وَخَفْضُ مُسْتَثْنىً عَلَى الإِطْلاَقِ",
+          "ajuzAr": "يَجُوزُ بَعْدَ السَّبْعَةِ الْبَوَاقِي",
+          "tafsirAr": "يجوز جر المستثنى مطلقاً بالإضافة بعد السبع البواقي (غير وسوى وخلا وعدا وحاشا).",
+          "tafsirEn": "Genitive by annexation applies after the remaining 7 exception words."
+        },
+        {
+          "number": 219,
+          "sadrAr": "وَالنَّصْبُ أّيْضًا جَائِزٌ لِمَنْ يَشَا",
+          "ajuzAr": "بِمَا خَلاَ ومَا عَدَا وَمَا حَشَا",
+          "tafsirAr": "ويجوز نصب المستثنى بعد (ما خلا، وما عدا، وما حاشا) بل يتعين في ما خلا وما عدا لتقدم (ما) المصدرية.",
+          "tafsirEn": "Accusative follows ma khala, ma ada, ma hasha."
+        }
+      ]
+    },
+    {
+      "id": "imriti-28-la",
+      "order": 28,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-la-nafi",
+      "titleAr": "باب لا العاملة عمل إنّ",
+      "titleEn": "La of Absolute Negation",
+      "summaryAr": "عمل (لا) النافية للجنس في النكرة المتصلة بها مضافة أو شبيهة بالمضاف أو مفردة مبنية، وأحوال إلغائها وتكرارها.",
+      "summaryEn": "Governance of generic-negating La over annexed, quasi-annexed, and single indeclinable nouns.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 220,
+          "sadrAr": "وَحُكْمُ لاَ كَحُكْمِ إِنَّ فِي الْعَمَلْ",
+          "ajuzAr": "فَانْصِبْ بِهَا مُنَكَّرًا بِهَا اتَّصَلْ",
+          "tafsirAr": "تعمل (لا) النافية للجنس عمل (إنّ) بشروط: أن يكون اسمها نكرة متصلاً بها.",
+          "tafsirEn": "Generic-negating La acts like Inna when directly preceding an indefinite noun."
+        },
+        {
+          "number": 221,
+          "sadrAr": "مُضَافًا أَوْ مُشَابِهَ الْمُضَافِ",
+          "ajuzAr": "كَلاَ غُلاَمَ حَاضِرٌ مكَافِي",
+          "tafsirAr": "فإن كان اسم (لا) مضافاً أو شبيهاً بالمضاف أُعرب منصوباً نحو (لا غلامَ حاضرٍ مكافي).",
+          "tafsirEn": "Annexed or quasi-annexed nouns under La remain accusative."
+        },
+        {
+          "number": 222,
+          "sadrAr": "لَكِنْ إِذَا تَكَرَّرَتْ أَجْرَيْتَهَا",
+          "ajuzAr": "كَذَاكَ فِي الأَعْمَالِ أَوْ أَلْغَيْتَهَا",
+          "tafsirAr": "وإذا تكررت (لا) جاز إعمالها وجاز إلغاؤها (لا حولَ ولا قوةَ / لا حولٌ ولا قوةٌ).",
+          "tafsirEn": "When La repeats, either governance or cancellation is valid."
+        },
+        {
+          "number": 223,
+          "sadrAr": "وَعِنْدَ إِفْرَادِ اسْمِهَا الْزَمِ الْبِنَا",
+          "ajuzAr": "مُرَكَّبَا أَوْ رفْعَهُ منَوِّنَا",
+          "tafsirAr": "إذا كان اسم (لا) مفرداً (غير مضاف ولا شبيه به) بُني على ما يُنصب به، أو رُفع منوناً عند التكرار/الإلغاء.",
+          "tafsirEn": "Single nouns after La are built on their Nasb vowel without Tanwin."
+        },
+        {
+          "number": 224,
+          "sadrAr": "كَلاَ أَخٌ وَلاَ أَبٌ وَانْصِبْ أَبَا",
+          "ajuzAr": "أَيْضًا وَإِنْ تَرِفَعْ أَخًا لاَ تَنْصِبَا",
+          "tafsirAr": "تطبيق جواز الوجهين عند التكرار: لا أخٌ ولا أبٌ (رفع)، ولا أباً (نصب)، ولا يصح خفض.",
+          "tafsirEn": "Illustrates valid combinations when La repeats."
+        },
+        {
+          "number": 225,
+          "sadrAr": "وَحَيْثُ عَرَّفْتَ اسْمَهَا أَوْ فُصِلاَ",
+          "ajuzAr": "فَارْفَعْ وَنَوِّن وَالْتَزِمْ تَكْرَارَ لاَ",
+          "tafsirAr": "إذا وقع اسم (لا) معرفةً أو فُصل بينها وبينه، أُلغيت ووجب رفع الاسم وتكرار (لا).",
+          "tafsirEn": "If its noun is definite or separated, La becomes inoperative and must repeat."
+        },
+        {
+          "number": 226,
+          "sadrAr": "كَلاَ عَلِيٌّ حَاضِرٌ وَلاَ عُمَرْ",
+          "ajuzAr": "وَلاَ لَنَا عَبْدٌ وَلاَ مَا يُدَّخَرْ",
+          "tafsirAr": "أمثلة الإلغاء والتكرار: لا عليٌّ حاضرٌ ولا عمرُ (معرفة)، ولا لنا عبدٌ ولا ما يُدّخر (فاصل).",
+          "tafsirEn": "Examples of definite subjects and separated predicates requiring repetition."
+        }
+      ]
+    },
+    {
+      "id": "imriti-29-nida",
+      "order": 29,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-nida",
+      "titleAr": "باب النداء",
+      "titleEn": "Vocative (Al-Nida’)",
+      "summaryAr": "أنواع المنادى الخمسة: المبني على ما يُرفع به (المفرد العلم والنكرة المقصودة) والمنصوب (الثلاثة البواقي).",
+      "summaryEn": "Five vocative types: two built on their nominative sign and three accusative.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 227,
+          "sadrAr": "خَمْسٌ تنَادَى وَهْيَ مَفْرَدٌ عَلَم",
+          "ajuzAr": "وَمُفْرَدٌ منَكَّرٌ قَصْدًا يُؤَمّ",
+          "tafsirAr": "أقسام المنادى خمسة: المفرد العلم، والنكرة المقصودة...",
+          "tafsirEn": "First two vocative classes: singular proper name and intended indefinite."
+        },
+        {
+          "number": 228,
+          "sadrAr": "وَمُفْرَدٌ مُنَكَّرٌ سِوَاهُ",
+          "ajuzAr": "كَذَا المُضَافُ وَالَّذِي ضَاهَاهُ",
+          "tafsirAr": "والثلاثة الباقية: النكرة غير المقصودة، والمضاف، والشبيه بالمضاف.",
+          "tafsirEn": "Remaining three: unintended indefinite, annexed, and quasi-annexed."
+        },
+        {
+          "number": 229,
+          "sadrAr": "فَالأَوَّلاَنِ فِيهِمَا الْبِنَا لَزِمْ",
+          "ajuzAr": "عَلَى الَّذِي فِي رَفْعِ كُلِّ قَدْ عُلِمْ",
+          "tafsirAr": "الأولان (المفرد العلم والنكرة المقصودة) يُبنيان على ما يُرفعان به في محل نصب.",
+          "tafsirEn": "The first two are built on their nominative marker."
+        },
+        {
+          "number": 230,
+          "sadrAr": "مِنْ غِيرِ تَنْوِينٍ عَلَى الإِطْلاَقِ",
+          "ajuzAr": "وَالنَّصْبُ فِي الثَّلاَثَةِ الْبَوَاقِي",
+          "tafsirAr": "بشرط خلوهما من التنوين مطلقاً؛ أما الثلاثة البواقي فحكمها النصب لفظاً.",
+          "tafsirEn": "Without Tanwin; the other three take overt accusative."
+        },
+        {
+          "number": 231,
+          "sadrAr": "كَيَا عَلِيٌّ يَا غلاَمِي بِي انْطَلِقْ",
+          "ajuzAr": "يَا غَافِلًا عَنْ ذِكْرِ رَبِّهِ أَفِقْ",
+          "tafsirAr": "أمثلة: يا عليُّ (علم)، يا غلامُ (نكرة مقصودة)، يا غافلاً عن ذكر ربه (نكرة غير مقصودة).",
+          "tafsirEn": "Examples of proper name, intended indefinite, and unintended indefinite."
+        },
+        {
+          "number": 232,
+          "sadrAr": "يَا كَاشِفَ الْبَلْوَى وَيَا أَهْلَ الثَّنَا",
+          "ajuzAr": "وَيَا لَطِيفًا بِالْعبَادِ الْطُفْ بِنَا",
+          "tafsirAr": "أمثلة المضاف والشبيه به: يا كاشفَ البلوى ويا أهلَ الثنا، ويا لطيفاً بالعبادِ الطف بنا.",
+          "tafsirEn": "Examples of annexed and quasi-annexed vocatives."
+        }
+      ]
+    },
+    {
+      "id": "imriti-30-ajlih",
+      "order": 30,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-mafool-ajlih",
+      "titleAr": "باب المفعول لأجله",
+      "titleEn": "Object of Purpose (Al-Maf’ul Li-Ajlih)",
+      "summaryAr": "نصب المصدر القلبي بياناً لعلة الفعل بشرط اتحاده مع عامله في الوقت والفاعل.",
+      "summaryEn": "Accusative causal masdar explaining action motive under shared time and agent.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 233,
+          "sadrAr": "وِالمَصدَرَ انْصِبْ إِنْ أَتَى بَيَانَا",
+          "ajuzAr": "لِعِلَّةِ الْفِعْلِ الَّذِي قَدْ كَانَا",
+          "tafsirAr": "المفعول لأجله: المصدر المنصوب الذي يُذكر بياناً لعلة وقوع الفعل وسببه.",
+          "tafsirEn": "Causal object is an accusative masdar explaining why the action occurred."
+        },
+        {
+          "number": 234,
+          "sadrAr": "وَشَرْطُهُ اتِّحَادُهُ مَعْ عَامِلِهْ",
+          "ajuzAr": "فيما لَهُ مِنْ وَقْتِهِ وَفَاعِلِهْ",
+          "tafsirAr": "وشرطه أن يتحد مع عامله في الزمان وفي الفاعل (مع كونه مصدراً قلبياً).",
+          "tafsirEn": "Must share time and agent with the governing verb."
+        },
+        {
+          "number": 235,
+          "sadrAr": "كَقُمْ لِزَيْدٍ اتِّقَاءَ شَرِّهِ",
+          "ajuzAr": "وَاقٍْصِدْ عَلِيًَّا ابْتِغَاءَ بِرِّهِ",
+          "tafsirAr": "مثالاه: قُمْ لزيدٍ اتقاءَ شرِّه، واقصد عليّاً ابتغاءَ برِّه.",
+          "tafsirEn": "Examples: ittiqa’a sharrihi; ibtigha’a birrihi."
+        }
+      ]
+    },
+    {
+      "id": "imriti-31-maah",
+      "order": 31,
+      "groupId": "mansubat",
+      "unifiedTopicId": "u-mafool-maah",
+      "titleAr": "باب المفعول معه",
+      "titleEn": "Object of Accompaniment (Al-Maf’ul Ma’ah)",
+      "summaryAr": "الاسم الواقع بعد واو المعية مسبوقاً بفعل أو شبهه، وتمييزه عن العطف.",
+      "summaryEn": "Noun following accompaniment Waw governed by a preceding verb or quasi-verb.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 236,
+          "sadrAr": "تَعْرِيفُهُ اسْمٌ بَعْدَ وَاوٍ فَسَّرَا",
+          "ajuzAr": "مَنْ كَانَ مَعْهُ فِعْلُ غَيْرِهِ جَرَى",
+          "tafsirAr": "المفعول معه: اسم فضلة يقع بعد واو بمعنى (مع) لبيان من صاحَبَ الفاعلَ أو المفعولَ في الفعل.",
+          "tafsirEn": "Accompaniment object follows a Waw meaning \"with\" to show co-participation."
+        },
+        {
+          "number": 237,
+          "sadrAr": "فَانْصِبْهُ بِالْفِعْلِ الَّذِي بِهِ اصْطَحَبْ",
+          "ajuzAr": "أَوْشِبْهِ فِعْلٍ كَاسْتَوَى المَاوَالخَشَبْ",
+          "tafsirAr": "ينتصب المفعول معه بالفعل أو شبه الفعل السابق، نحو: استوى الماءُ والخشبةَ.",
+          "tafsirEn": "Governed by the preceding verb or quasi-verb, e.g. istawa al-ma’u wal-khashabah."
+        },
+        {
+          "number": 238,
+          "sadrAr": "وَكَالأَمِيرُ قَادِمٌ وَالْعَسْكَرَا",
+          "ajuzAr": "وَنَحْوُ سِرْتُ وَالأَمِيرَ لِلْقُرَى",
+          "tafsirAr": "مثاله بعد شبه الفعل: الأميرُ قادمٌ والعسكرَ، وبعد الفعل: سرتُ والأميرَ للقرى.",
+          "tafsirEn": "Examples after participle (qadimun wal-askara) and verb (sirtu wal-amira)."
+        }
+      ]
+    },
+    {
+      "id": "imriti-32-makhfudat",
+      "order": 32,
+      "groupId": "makhfudat",
+      "unifiedTopicId": "u-jar-idafah",
+      "titleAr": "باب مخفوضات الأسماء",
+      "titleEn": "Genitive Nouns & Prepositions",
+      "summaryAr": "أنواع الخفض الثلاثة (بالحرف، بالإِضافة، بالتبعية) وسرد حروف الجر والقسم ومذ ومنذ ورب.",
+      "summaryEn": "Three causes of genitive case and the full set of prepositions and oath particles.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 239,
+          "sadrAr": "خَافِضُهَا ثَلاَثَةٌ أَنْوَاعٌ",
+          "ajuzAr": "الحَرْفُ وَالمُضَافُ وَالإِتْبَاعُ",
+          "tafsirAr": "مخفوضات الأسماء ثلاثة أنواع: المخفوض بالحرف، والمخفوض بالإضافة، والتابع للمخفوض.",
+          "tafsirEn": "Three genitive causes: preposition, Idafah, and following a genitive noun."
+        },
+        {
+          "number": 240,
+          "sadrAr": "أَمَّا الحُرُوفُ هَهُنَا فَمِنْ إِلَى",
+          "ajuzAr": "بَاءٌ وَكَافٌ فِي وَلاَمٌ عَنْ عَلَى",
+          "tafsirAr": "من حروف الجر المذكورة هنا: مِنْ، إلى، الباء، الكاف، في، اللام، عن، على.",
+          "tafsirEn": "Core prepositions: min, ila, ba, kaf, fi, lam, an, ala."
+        },
+        {
+          "number": 241,
+          "sadrAr": "كَذَاكَ وَاوٌبَا وَتَاءٌ فِي الحَلِفْ",
+          "ajuzAr": "مُذْ مُنْذُ رُبَّ وَاوُ رُبَّ المُنْحَذِفْ",
+          "tafsirAr": "وبقيتها: حروف القسم الثلاثة (الواو، الباء، التاء)، ومُذ، ومنذ، ورُبَّ، وواو رُبَّ بعد حذف رُبَّ.",
+          "tafsirEn": "Oath letters (w, b, t), mudh, mundhu, rubba, and waw rubba."
+        },
+        {
+          "number": 242,
+          "sadrAr": "كَسرْتُ مَنْ مِصْرَ إِلَى الْعِرَاقِ",
+          "ajuzAr": "وَجِئْتُ لِلْمَحْبُوبِ بِاشْتِيَاقِ",
+          "tafsirAr": "أمثلة الجر بالحروف: سرتُ من مصرَ إلى العراقِ، وجئتُ للمحبوبِ باشتياقِ.",
+          "tafsirEn": "Prepositional examples: min Misra ila al-Iraqi, lil-mahbubi bi-ishtiyaqi."
+        }
+      ]
+    },
+    {
+      "id": "imriti-33-idafah",
+      "order": 33,
+      "groupId": "makhfudat",
+      "unifiedTopicId": "u-jar-idafah",
+      "titleAr": "باب الإضافة",
+      "titleEn": "Genitive Construction (Al-Idafah)",
+      "summaryAr": "تجريد المضاف من التنوين والنون، وخفض المضاف إليه، ومعاني الإضافة الثلاثة (في، اللام، من).",
+      "summaryEn": "Dropping Tanwin/Nun from the annexed noun, lowering the second noun, and the three implied prepositions.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 243,
+          "sadrAr": "مِنَ المُضَافِ أَسْقِطِ التَّنْوِينَا",
+          "ajuzAr": "أَوْ نُونَهُ كَأَهْلُكُمْ أَهْلُونَا",
+          "tafsirAr": "في الإضافة يجب حذف التنوين من المضاف أو حذف نون التثنية والجمع منه.",
+          "tafsirEn": "Idafah requires dropping Tanwin or dual/plural Nun from the first noun."
+        },
+        {
+          "number": 244,
+          "sadrAr": "وَاخْفِضْ بِهِ الاِسْمَ الَّذِي لَهُ تَلاَ",
+          "ajuzAr": "كَقَاتِلاَ غُلاَمِ زَيْدٍ قُتِلاَ",
+          "tafsirAr": "ويُجر المضاف إليه بالمضاف أبداً، نحو (قاتلا غلامِ زيدٍ قُتلا) فحُذفت نون المثنى وجُرّ غلام.",
+          "tafsirEn": "The annexed second noun is always genitive, dropping Nun in dual qatila."
+        },
+        {
+          "number": 245,
+          "sadrAr": "وَهْوَ عَلَى تَقْدِيرِ فِي أَوْ لاَمِ",
+          "ajuzAr": "أَوْ مِنْ كَمَكْرِ اللَّيْلِ أَوْ غُلاَمِي",
+          "tafsirAr": "تكون الإضافة على تقدير أحد ثلاثة حروف: (في) أو (اللام) أو (مِنْ)، نحو (مكر الليل = في الليل) و(غلامي = لي).",
+          "tafsirEn": "Idafah implies one of three prepositions: fi, lam, or min."
+        },
+        {
+          "number": 246,
+          "sadrAr": "أَوْ عَبْدِ زَيْدٍ أَوْ إِنَا زُجَاجِ",
+          "ajuzAr": "أَوْ ثَوْبِ خَزٍّ أَوكَبَابِ سَاجِ",
+          "tafsirAr": "تتمة الأمثلة: عبدُ زيدٍ (على تقدير اللام)، وإناءُ زجاجٍ وثوبُ خزٍّ وبابُ ساجٍ (على تقدير مِنْ البيانية).",
+          "tafsirEn": "Further examples illustrating lam (ownership) and min (material)."
+        }
+      ]
+    },
+    {
+      "id": "imriti-34-khatimah",
+      "order": 34,
+      "groupId": "makhfudat",
+      "unifiedTopicId": "u-khatimah",
+      "titleAr": "خاتمة النظم",
+      "titleEn": "Conclusion of the Poem",
+      "summaryAr": "الإحالة على التوابع وتاريخ إتمام النظم سنة ٩٧٦ هـ وعدد أبياته (ربع ألف) والصلاة والسلام على النبي ﷺ.",
+      "summaryEn": "Closing remarks, completion date (976 AH), verse count reference, praise of Allah, and salutations.",
+      "sourceRefAr": "الدرة البهية نظم الآجرومية للعمريطي • الشرح مستفاد من فتح رب البرية والتحفة السنية",
+      "verses": [
+        {
+          "number": 247,
+          "sadrAr": "وَقَدْ مَضَتْ أَحْكَامُ كُلِّ تَابِعِ",
+          "ajuzAr": "مَبْسُوطَةٌ فِي الأَرْبَعِ التَّوَابِعِ",
+          "tafsirAr": "يذكر أن النوع الثالث من المخفوضات (التابع للمخفوض) قد مضت أحكامه مفصلةً في أبواب التوابع الأربعة.",
+          "tafsirEn": "Notes that the third genitive class (followers) was already detailed under Tawabi’."
+        },
+        {
+          "number": 248,
+          "sadrAr": "فَيَا إِلَهِي الْطُفْ بِنَا فَنَتَّبِعْ",
+          "ajuzAr": "سُبْلَ الرَّشَادِ وَالْهُدَى فَنَرْتَفِعْ",
+          "tafsirAr": "يدعو الله أن يلطف بنا فنتبع سُبل الرشاد والهدى فنرتفع عنده.",
+          "tafsirEn": "Prays for divine gentleness to follow paths of guidance and elevation."
+        },
+        {
+          "number": 249,
+          "sadrAr": "وَفِي جُمَادَى سَادِسِ السَّبْعِينَا",
+          "ajuzAr": "بَعْدَ انْتِهَا تِسْعٍ مِنَ المِئِينَا",
+          "tafsirAr": "يؤرخ الفراغ من النظم في شهر جمادى (الثانية) سنة ست وسبعين وتسعمائة من الهجرة (٩٧٦ هـ).",
+          "tafsirEn": "Dates completion to Jumada of 976 AH."
+        },
+        {
+          "number": 250,
+          "sadrAr": "قَدْ تَمَّ نَظْمُ هَذِهِ (المُقدِّمَهْ)",
+          "ajuzAr": "فِي رُبْعِ أَلْفٍ كَافِيَا مَنْ أَحْكَمَهْ",
+          "tafsirAr": "تم نظم هذه المقدمة في ربع ألف بيت (٢٥٠ وما قاربها) كافيةً لمن أتقنها وأحكمها.",
+          "tafsirEn": "Concludes noting its ~250-verse concise completeness."
+        },
+        {
+          "number": 251,
+          "sadrAr": "نَظْمُ الْفَقِيرِالشَّرَفِ الْعَمْرِيطِي",
+          "ajuzAr": "ذِي الْعَجْزِ وَالتَّقْصِيرِ وَالتَّفْرِيطِ",
+          "tafsirAr": "ينسب النظم لنفسه تواضعاً: الفقير شرف الدين العمريطي، واصفاً نفسه بالعجز والتقصير.",
+          "tafsirEn": "Humbly names himself Sharaf al-Din al-Imriti."
+        },
+        {
+          "number": 252,
+          "sadrAr": "وَالْحَمْدُ لِلَّهِ مَدَى الدَّوَامِ",
+          "ajuzAr": "عَلَى جَزِيلِ الْفَضْلِ وَالإِنْعَامِ",
+          "tafsirAr": "يختم بحمد الله على الدوام على جزيل فضله وإنعامه.",
+          "tafsirEn": "Closes with enduring praise of Allah for His abundant grace."
+        },
+        {
+          "number": 253,
+          "sadrAr": "وَأَفْضَلُ الصَّلاَةِ وَالتَّسْلِيمِ",
+          "ajuzAr": "عَلَى النَّبِيِّ المُصْطَفَى الْكَرِيمِ",
+          "tafsirAr": "وبأفضل الصلاة والتسليم على النبي المصطفى الكريم ﷺ.",
+          "tafsirEn": "And finest prayers and peace upon the noble Prophet ﷺ."
+        },
+        {
+          "number": 254,
+          "sadrAr": "مُحَمَّدٍ وَصَحْبِهِ وَالآلِ",
+          "ajuzAr": "أَهْلِ التُّقَى وَالْعِلْمِ وَالْكَمَالِ",
+          "tafsirAr": "وعلى آله وأصحابه أهل التقوى والعلم والكمال، والحمد لله رب العالمين.",
+          "tafsirEn": "And upon his family and companions, people of piety, knowledge, and perfection."
+        }
+      ]
+    }
+  ]
+}

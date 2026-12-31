@@ -376,7 +376,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       tajweed: 'التجويد (أيمن سويد)',
       mutun: 'المتون والحفظ',
       contact: 'التواصل مع المطور',
-      nahw: 'النحو (الآجرومية)',
+      nahw: 'النحو العربي المفصل',
       fiqh: 'الفقه المذهبي',
       aqidah: 'علم العقيدة',
       study: 'أدوات طالب العلم',
