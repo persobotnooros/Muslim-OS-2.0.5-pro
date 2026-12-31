@@ -6,6 +6,7 @@ export type AppSectionId =
   | 'mutun'
   | 'nahw'
   | 'fiqh'
+  | 'aqidah'
   | 'adhkar'
   | 'fasting'
   | 'finance'
@@ -18,6 +19,7 @@ export type NoteCategory =
   | 'mutun'
   | 'nahw'
   | 'fiqh'
+  | 'aqidah'
   | 'prayer'
   | 'adhkar'
   | 'finance'
@@ -149,6 +151,15 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'الفقه',
     syncTitleEn: 'Synced Comparative Fiqh Notes',
     syncTitleAr: 'ملاحظات وتذكيرات الفقه المذهبي',
+  },
+  {
+    id: 'aqidah',
+    labelEn: 'Aqidah & Islamic Creed',
+    labelAr: 'علم العقيدة وأصول الإيمان',
+    shortEn: 'Aqidah',
+    shortAr: 'العقيدة',
+    syncTitleEn: 'Synced Aqidah & Creed Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات علم العقيدة',
   },
 ];
 
@@ -451,6 +462,25 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'shafii',
       'hanbali',
       'jafari',
+    ],
+  },
+  {
+    section: 'aqidah',
+    keywords: [
+      'عقيده',
+      'توحيد',
+      'شرك',
+      'الوهيه',
+      'ربوبيه',
+      'اسماء وصفات',
+      'قدر',
+      'ملائكه',
+      'aqidah',
+      'aqeedah',
+      'creed',
+      'tawheed',
+      'tawhid',
+      'qadar',
     ],
   },
   {

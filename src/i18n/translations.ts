@@ -88,6 +88,7 @@ export interface TranslationSet {
     contact: string;
     nahw: string;
     fiqh: string;
+    aqidah: string;
     adhkar: string;
     fasting: string;
     finance: string;
@@ -230,6 +231,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Contact Dev',
       nahw: 'Arabic Grammar',
       fiqh: 'Madhhab Fiqh',
+      aqidah: 'Aqidah (Creed)',
       adhkar: 'Adhkar & Tasbih',
       fasting: 'Fasting & Habits',
       finance: 'Zakat & Inheritance',
@@ -374,6 +376,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'التواصل مع المطور',
       nahw: 'النحو (الآجرومية)',
       fiqh: 'الفقه المذهبي',
+      aqidah: 'علم العقيدة',
       adhkar: 'الأذكار والسبحة',
       fasting: 'الصيام والعادات',
       finance: 'الزكاة والمواريث',
@@ -518,6 +521,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Contacter le dev',
       nahw: 'Grammaire (Ajurrumiyya)',
       fiqh: 'Fiqh comparé',
+      aqidah: 'Aqîda (Dogme)',
       adhkar: 'Adhkar & Tasbih',
       fasting: 'Jeûne & Habitudes',
       finance: 'Zakat & Héritage',
@@ -662,6 +666,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Geliştiriciye Yaz',
       nahw: 'Arapça Nahiv',
       fiqh: 'Mezhep Fıkhı',
+      aqidah: 'Akaid (İnanç)',
       adhkar: 'Zikir & Tesbih',
       fasting: 'Oruç & Alışkanlık',
       finance: 'Zekat & Miras',
@@ -806,6 +811,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Hubungi Dev',
       nahw: 'Nahwu (Ajurumiyah)',
       fiqh: 'Fikih Mazhab',
+      aqidah: 'Akidah',
       adhkar: 'Zikir & Tasbih',
       fasting: 'Puasa & Kebiasaan',
       finance: 'Zakat & Waris',
@@ -950,6 +956,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'ڈویلپر سے رابطہ',
       nahw: 'نحو (الآجرومیہ)',
       fiqh: 'مذاہبِ فقہ',
+      aqidah: 'علمِ عقیدہ',
       adhkar: 'اذکار اور تسبیح',
       fasting: 'روزہ اور عادات',
       finance: 'زکوٰۃ اور وراثت',
@@ -1094,6 +1101,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Связь с автором',
       nahw: 'Араб. грамматика',
       fiqh: 'Фикх мазхабов',
+      aqidah: 'Акыда',
       adhkar: 'Азкары и Тасбих',
       fasting: 'Пост и привычки',
       finance: 'Закят и наследство',
@@ -1238,6 +1246,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: '联系开发者',
       nahw: '阿拉伯语语法',
       fiqh: '教法学派比较',
+      aqidah: '信仰学 (阿格达)',
       adhkar: '记念与念珠',
       fasting: '斋戒与习惯',
       finance: '天课与遗产',
@@ -1378,6 +1387,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Contactar Dev',
       nahw: 'Gramática árabe',
       fiqh: 'Fiqh por escuelas',
+      aqidah: 'Aqidah (Credo)',
       adhkar: 'Adhkar y Tasbih',
       fasting: 'Ayuno y hábitos',
       finance: 'Zakat y herencia',
@@ -1521,6 +1531,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: 'Contatar Dev',
       nahw: 'Gramática Árabe',
       fiqh: 'Fiqh Comparado',
+      aqidah: 'Aqidah (Crença)',
       adhkar: 'Adhkar e Tasbih',
       fasting: 'Jejum e hábitos',
       finance: 'Zakat e herança',
@@ -1664,6 +1675,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: '開発者に連絡',
       nahw: 'アラビア語文法',
       fiqh: '法学派別フィクフ',
+      aqidah: 'アキーダ（信条）',
       adhkar: 'ズィクル・数珠',
       fasting: '断食・習慣',
       finance: 'ザカート・相続',
@@ -1804,6 +1816,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       contact: '개발자 문의',
       nahw: '아랍어 문법',
       fiqh: '학파별 피크흐',
+      aqidah: '아키다 (신조)',
       adhkar: '디크르·묵주',
       fasting: '단식·습관',
       finance: '자카트·상속',

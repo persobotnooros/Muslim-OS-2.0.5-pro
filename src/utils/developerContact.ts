@@ -10,6 +10,7 @@ export type ContactCategoryId =
   | 'mutun'
   | 'nahw'
   | 'fiqh'
+  | 'aqidah'
   | 'adhkar'
   | 'fasting'
   | 'finance'
@@ -70,6 +71,13 @@ export const CONTACT_CATEGORIES: ContactCategoryOption[] = [
     labelEn: 'Comparative Fiqh',
     descAr: 'المسائل الفقهية والمذاهب والأدلة',
     descEn: 'Jurisprudence rulings, schools, and proofs',
+  },
+  {
+    id: 'aqidah',
+    labelAr: 'علم العقيدة وأصول الإيمان',
+    labelEn: 'Islamic Creed (Aqidah)',
+    descAr: 'التوحيد، أركان الإيمان، التفاسير، أو المراجع',
+    descEn: 'Tawheed, pillars of Iman, tafsirs, or references',
   },
   {
     id: 'prayer',

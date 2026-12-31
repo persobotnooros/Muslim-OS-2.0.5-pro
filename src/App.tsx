@@ -63,6 +63,7 @@ import ContactDeveloperTab from './components/ContactDeveloperTab';
 import ZakatMawarithTab from './components/ZakatMawarithTab';
 import NahwTab from './components/NahwTab';
 import FiqhTab from './components/FiqhTab';
+import AqidahTab from './components/AqidahTab';
 import DualHijriCalendar from './components/DualHijriCalendar';
 import DateConverterModal from './components/DateConverterModal';
 import InteractiveQiblaCompass from './components/InteractiveQiblaCompass';
@@ -103,10 +104,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'contact', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'aqidah', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'notes', 'ai', 'contact', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -732,6 +733,7 @@ export default function App() {
             { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
             { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
+            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
             { id: 'finance', label: t.nav.finance, icon: BookMarked },
@@ -1355,6 +1357,19 @@ export default function App() {
             darkMode={darkMode}
             madhhab={madhhab}
             onChangeMadhhab={setMadhhab}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= AQIDAH & ISLAMIC CREED TAB ================= */}
+        {activeTab === 'aqidah' && (
+          <AqidahTab
+            isArabic={isArabic}
+            darkMode={darkMode}
             notes={notes}
             onToggleNoteComplete={handleToggleNoteComplete}
             onDeleteNote={handleDeleteNote}
