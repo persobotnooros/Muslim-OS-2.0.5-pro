@@ -95,6 +95,7 @@ export interface TranslationSet {
     balaghah: string;
     arud: string;
     study: string;
+    library?: string;
     adhkar: string;
     fasting: string;
     finance: string;
@@ -107,6 +108,7 @@ export interface TranslationSet {
     ai: string;
     shrines: string;
     about: string;
+    privacy: string;
     settings: string;
   };
   dashboard: {
@@ -261,6 +263,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Search Topic',
       shrines: 'Tunisian Shrines',
       about: 'About System',
+      privacy: 'User Protection',
       settings: 'Settings',
     },
     dashboard: {
@@ -320,7 +323,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       aboutBody:
         "This application (MUSLIM OS) is a Sadaqah Jariyah for the sake of Allah. It is 100% free, available for all Muslims to use and share freely, with a request for Du'a for the developer. The codebase is open and structured to be easily maintained or extended by any programmer.",
       fiqhDisclaimer:
-        'Important Note: This application does not replace authentic Islamic jurisprudential opinions (fiqh) or formal fatwas issued by qualified scholars; it is solely a helpful tool.',
+        'Important Note: This application does not replace authentic Islamic jurisprudential opinions (fiqh) or formal fatwas issued by qualified scholars; it is solely a helpful tool. This application was developed with the assistance of an AI tool, and all information included is drawn from trusted sources, classical foundational books of fiqh, and other authoritative references.',
       languageLabel: 'Application Language',
       autoDetectLangBtn: 'Auto-detect by IP',
       madhhabLabel: 'Selected Jurisprudential School (Madhhab)',
@@ -405,6 +408,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       balaghah: 'علم البلاغة',
       arud: 'علم العروض',
       study: 'أدوات طالب العلم',
+      library: 'مكتبة الطالب',
       adhkar: 'الأذكار والسبحة',
       fasting: 'الصيام والعادات',
       finance: 'الزكاة والمواريث',
@@ -417,6 +421,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'ابحث هنا عن موضوع',
       shrines: 'مقامات وتراث تونس',
       about: 'التعريف بالنظام',
+      privacy: 'حماية المستخدم',
       settings: 'الإعدادات',
     },
     dashboard: {
@@ -476,7 +481,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       aboutBody:
         'هذا التطبيق (نظام المسلم) صدقة جارية لوجه الله تعالى. هو مجاني بالكامل، متاح لكل المسلمين للاستعمال والنشر بحرية تامة ابتغاء مرضاة الله، مع صالح الدعاء للمطور. كما أن الكود البرمجي مرن ومصمم ليكون قابلاً للتطوير والتعديل من قبل أي مبرمج يود المساهمة فيه.',
       fiqhDisclaimer:
-        'ملاحظة هامة: هذا التطبيق لا يعوّض الآراء الفقهية المعتمدة أو الفتاوى الشرعية الصادرة عن أهل العلم المختصين، وإنما هو مجرد أداة مساعدة فقط.',
+        'ملاحظة هامة: هذا التطبيق لا يعوّض الآراء الفقهية المعتمدة أو الفتاوى الشرعية الصادرة عن أهل العلم المختصين، وإنما هو مجرد أداة مساعدة فقط. كما تم تطوير هذا التطبيق بمساعدة أداة ذكاء اصطناعي، وجميع المعلومات الواردة فيه مأخوذة من مصادر موثوقة وأمهات كتب الفقه وغيرها من المراجع المعتمدة.',
       languageLabel: 'لغة التطبيق',
       autoDetectLangBtn: 'تحديد تلقائي حسب الموقع الشبكي',
       madhhabLabel: 'المذهب الفقهي المختار',
@@ -573,6 +578,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Rechercher un sujet',
       shrines: 'Lieux saints de Tunisie',
       about: 'À propos du système',
+      privacy: 'Protection',
       settings: 'Paramètres',
     },
     dashboard: {
@@ -729,6 +735,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Konu Ara',
       shrines: 'Tunus Manevi Mirası',
       about: 'Sistem Hakkında',
+      privacy: 'Kullanıcı Koruma',
       settings: 'Ayarlar',
     },
     dashboard: {
@@ -885,6 +892,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Cari Topik',
       shrines: 'Situs & Makam Tunisia',
       about: 'Tentang Sistem',
+      privacy: 'Perlindungan Pengguna',
       settings: 'Pengaturan',
     },
     dashboard: {
@@ -1041,6 +1049,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'یہاں موضوع تلاش کریں',
       shrines: 'تیونس کے مزارات و مقامات',
       about: 'نظام کا تعارف',
+      privacy: 'صارف کا تحفظ',
       settings: 'ترتیبات',
     },
     dashboard: {
@@ -1197,6 +1206,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Поиск темы',
       shrines: 'Святыни и мечети Туниса',
       about: 'О системе',
+      privacy: 'Защита данных',
       settings: 'Настройки',
     },
     dashboard: {
@@ -1353,6 +1363,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: '搜索主题',
       shrines: '突尼斯圣迹与扎维亚',
       about: '关于系统',
+      privacy: '用户保护',
       settings: '设置',
     },
     dashboard: {
@@ -1506,6 +1517,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Buscar tema',
       shrines: 'Lugares sagrados de Túnez',
       about: 'Acerca del sistema',
+      privacy: 'Protección',
       settings: 'Ajustes',
     },
     dashboard: {
@@ -1661,6 +1673,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'Pesquisar tema',
       shrines: 'Santuários e Zâwiyas da Tunísia',
       about: 'Sobre o sistema',
+      privacy: 'Proteção',
       settings: 'Ajustes',
     },
     dashboard: {
@@ -1816,6 +1829,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: 'トピックを検索',
       shrines: 'チュニジアの聖地・霊廟',
       about: 'システムについて',
+      privacy: 'ユーザー保護',
       settings: '設定',
     },
     dashboard: {
@@ -1969,6 +1983,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       ai: '주제 검색',
       shrines: '튀니지 성지 및 자위야',
       about: '시스템 소개',
+      privacy: '사용자 보호',
       settings: '설정',
     },
     dashboard: {

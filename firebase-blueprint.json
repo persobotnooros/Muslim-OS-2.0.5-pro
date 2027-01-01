@@ -25,6 +25,17 @@
         "updatedAt": { "type": "timestamp" }
       },
       "required": ["userId", "dataType", "updatedAt"]
+    },
+    "AppStats": {
+      "title": "Public Application Counters",
+      "description": "Aggregate non-PII counters tracking real visits and real downloads added to base display offsets",
+      "type": "object",
+      "properties": {
+        "realVisits": { "type": "number" },
+        "realDownloads": { "type": "number" },
+        "updatedAt": { "type": "timestamp" }
+      },
+      "required": ["realVisits", "realDownloads", "updatedAt"]
     }
   },
   "firestore": {
@@ -35,6 +46,10 @@
     "/users/{userId}/progress/{progressId}": {
       "schema": "UserProgress",
       "description": "User progress data across devices"
+    },
+    "/app_stats/{statsId}": {
+      "schema": "AppStats",
+      "description": "Single global aggregate document (statsId = 'global') storing real visits and real downloads counts"
     }
   }
 }

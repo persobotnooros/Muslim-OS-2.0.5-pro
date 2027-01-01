@@ -18,12 +18,14 @@ import {
   RefreshCw,
   Award,
   GraduationCap,
+  Library,
   BookMarked,
   Send,
   HelpCircle,
   Globe,
   Flame,
   ShieldCheck,
+  Lock,
   FileText,
   Play,
   RotateCcw,
@@ -50,6 +52,7 @@ import {
   BookText,
   Star,
   Info,
+  HardDriveDownload,
 } from 'lucide-react';
 import {
   MADHHABS,
@@ -81,13 +84,23 @@ import SeerahTab from './components/SeerahTab';
 import ProphetsTab from './components/ProphetsTab';
 import GoogleSearchTab from './components/GoogleSearchTab';
 import AboutSystemTab from './components/AboutSystemTab';
+import UserProtectionTab from './components/UserProtectionTab';
 import BalaghahTab from './components/BalaghahTab';
 import ArudTab from './components/ArudTab';
 import StudyToolkitTab from './components/StudyToolkitTab';
+import StudentLibraryTab from './components/StudentLibraryTab';
 import DualHijriCalendar from './components/DualHijriCalendar';
 import DateConverterModal from './components/DateConverterModal';
 import InteractiveQiblaCompass from './components/InteractiveQiblaCompass';
 import { GoogleSyncModal } from './components/GoogleSyncModal';
+import AppStatsGauges from './components/AppStatsGauges';
+import { computeDisplayTotals, RealAppCounts } from './utils/appStatsMath';
+import {
+  APP_STATS_UPDATED_EVENT,
+  readCachedRealCounts,
+  recordRealDownload,
+  recordRealVisitOncePerSession,
+} from './utils/appStatsService';
 import { calculateQiblaInfo } from './utils/qiblaUtils';
 import { calculatePrayerTimes } from './utils/prayerTimesUtils';
 import {
@@ -128,10 +141,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'privacy', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -168,7 +181,42 @@ export default function App() {
   });
   const [gpsStatusMsg, setGpsStatusMsg] = useState<string | null>(null);
   const [showGoogleSyncModal, setShowGoogleSyncModal] = useState<boolean>(false);
+  const [syncModalSection, setSyncModalSection] = useState<'google' | 'local_file'>('google');
   const [copiedDevPhone, setCopiedDevPhone] = useState<boolean>(false);
+  const [realAppCounts, setRealAppCounts] = useState<RealAppCounts>(() => readCachedRealCounts());
+
+  useEffect(() => {
+    let active = true;
+    const handleStatsUpdated = (event: Event) => {
+      const custom = event as CustomEvent<RealAppCounts>;
+      if (custom.detail && active) {
+        setRealAppCounts(custom.detail);
+      }
+    };
+    const handleAppInstalled = () => {
+      void recordRealDownload().then((next) => {
+        if (active) setRealAppCounts(next);
+      });
+    };
+
+    window.addEventListener(APP_STATS_UPDATED_EVENT, handleStatsUpdated);
+    window.addEventListener('appinstalled', handleAppInstalled);
+
+    void recordRealVisitOncePerSession().then((next) => {
+      if (active) setRealAppCounts(next);
+    });
+
+    return () => {
+      active = false;
+      window.removeEventListener(APP_STATS_UPDATED_EVENT, handleStatsUpdated);
+      window.removeEventListener('appinstalled', handleAppInstalled);
+    };
+  }, []);
+
+  const appStatsTotals = React.useMemo(
+    () => computeDisplayTotals(realAppCounts),
+    [realAppCounts]
+  );
 
   const handleCopyDevPhone = async () => {
     const num = '0021653991109';
@@ -669,8 +717,12 @@ export default function App() {
             </div>
           </button>
 
-          <div className="flex items-center justify-center md:justify-end gap-2 flex-wrap">
-            {/* Madhhab Selector */}
+          <div className="flex flex-col items-center md:items-end gap-1.5">
+            {/* Compact Rectangular Odometer Counters (Downloads & Visits) */}
+            <AppStatsGauges totals={appStatsTotals} isArabic={isArabic} />
+
+            <div className="flex items-center justify-center md:justify-end gap-2 flex-wrap">
+              {/* Madhhab Selector */}
             <div className="flex items-center gap-1.5 bg-emerald-950/40 px-3 py-1.5 rounded-lg border border-emerald-700 text-xs">
               <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0" />
               <select
@@ -694,7 +746,7 @@ export default function App() {
                 aria-label={t.selectCity}
                 value={selectedCity.name}
                 onChange={(e) => handleSelectManualCity(e.target.value)}
-                className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer max-w-[175px] truncate"
+                className="bg-transparent text-amber-100 font-medium focus:outline-none cursor-pointer max-w-[138px] truncate"
               >
                 {countryGroups.map((grp) => (
                   <optgroup
@@ -768,72 +820,116 @@ export default function App() {
 
             <button
               type="button"
-              onClick={() => setShowGoogleSyncModal(true)}
-              className="px-3 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-semibold transition border border-emerald-600 flex items-center gap-1.5 text-xs shadow-sm"
+              onClick={() => {
+                setSyncModalSection('google');
+                setShowGoogleSyncModal(true);
+              }}
+              className="px-2.5 py-1.5 rounded-lg bg-emerald-800 hover:bg-emerald-700 text-amber-300 font-semibold transition border border-emerald-600 flex items-center gap-1.5 text-xs shadow-sm whitespace-nowrap"
               title={isArabic ? 'مزامنة حساب Google' : 'Google Sync'}
             >
-              <Cloud className="w-4 h-4" />
+              <Cloud className="w-4 h-4 shrink-0" />
               <span className="hidden sm:inline">{isArabic ? 'مزامنة قوقل' : 'Google Sync'}</span>
             </button>
+
+            <button
+              type="button"
+              data-testid="header-local-file-btn"
+              onClick={() => {
+                setSyncModalSection('local_file');
+                setShowGoogleSyncModal(true);
+              }}
+              className="px-2.5 py-1.5 rounded-lg bg-amber-500/20 hover:bg-amber-500/35 text-amber-200 font-semibold transition border border-amber-400/50 flex items-center gap-1.5 text-xs shadow-sm whitespace-nowrap"
+              title={isArabic ? 'حفظ في ملف مستقل على الجهاز' : 'Save to Standalone Device File'}
+            >
+              <HardDriveDownload className="w-4 h-4 text-amber-300 shrink-0" />
+              <span className="hidden sm:inline">{isArabic ? 'ملف مستقل' : 'Local File'}</span>
+            </button>
+            </div>
           </div>
         </div>
       </header>
 
       {/* Navigation Tabs */}
-      <nav className={`sticky top-0 lg:top-[73px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto lg:overflow-x-visible`}>
+      <nav className={`sticky top-0 lg:top-[98px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto lg:overflow-x-visible`}>
         <div className="max-w-7xl mx-auto px-3 sm:px-4 flex gap-1.5 lg:flex-wrap lg:justify-center py-2 min-w-max lg:min-w-0">
           {[
             // 1. الرئيسية
             { id: 'dashboard', label: t.nav.dashboard, icon: Sparkles },
-            // 2. العبادات الأساسية والقرآن الكريم
-            { id: 'prayer', label: t.nav.prayer, icon: Clock },
-            { id: 'quran', label: t.nav.quran, icon: BookOpen },
+            // 2. ما يخص طالب العلم والعلوم الشرعية واللغوية (في أول القائمة بعد الرئيسية)
+            { id: 'library', label: t.nav.library || (isArabic ? 'مكتبة الطالب' : 'Student Library'), icon: Library },
+            { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'qalun', label: t.nav.qalun, icon: BookMarked },
-            { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
-            { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
-            { id: 'fasting', label: t.nav.fasting, icon: Flame },
-            // 3. العقيدة والحديث والفقه والمتون
-            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
-            { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
-            { id: 'arbaeen', label: t.nav.arbaeen, icon: BookText },
-            { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
-            { id: 'finance', label: t.nav.finance, icon: BookMarked },
             { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
-            // 4. علوم اللغة العربية
+            { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
             { id: 'sarf', label: t.nav.sarf, icon: Layers },
             { id: 'balaghah', label: t.nav.balaghah, icon: Feather },
             { id: 'arud', label: t.nav.arud, icon: Music },
-            // 5. السيرة والأنبياء والفرق والتراث الإسلامي
+            { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
+            { id: 'arbaeen', label: t.nav.arbaeen, icon: BookText },
+            { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
+            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
             { id: 'seerah', label: t.nav.seerah, icon: Compass },
             { id: 'prophets', label: t.nav.prophets, icon: Star },
             { id: 'sects', label: t.nav.sects, icon: History },
+            // 3. العبادات الأساسية والقرآن الكريم
+            { id: 'quran', label: t.nav.quran, icon: BookOpen },
+            { id: 'prayer', label: t.nav.prayer, icon: Clock },
+            { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
+            { id: 'fasting', label: t.nav.fasting, icon: Flame },
+            { id: 'finance', label: t.nav.finance, icon: BookMarked },
+            // 4. الأدوات والخدمات والمعالم
             { id: 'shrines', label: t.nav.shrines, icon: Landmark },
-            // 6. الأدوات والخدمات
-            { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'mosques', label: t.nav.mosques, icon: MapPin },
             { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
             { id: 'ai', label: t.nav.ai, icon: Search },
-            { id: 'contact', label: t.nav.contact, icon: MessageCircle },
-            { id: 'about', label: t.nav.about, icon: Info },
+            // 5. الإعدادات والمعلومات الرسمية في نهاية القائمة
             { id: 'settings', label: t.nav.settings, icon: Settings },
-          ].map((tab: { id: string; label: string; icon: any; badge?: number }) => {
+            { id: 'contact', label: t.nav.contact, icon: MessageCircle, blinkType: 'contact' },
+            { id: 'about', label: t.nav.about, icon: Info, blinkType: 'about' },
+            { id: 'privacy', label: t.nav.privacy, icon: Lock, blinkType: 'privacy' },
+          ].map((tab: { id: string; label: string; icon: any; badge?: number; blinkType?: string }) => {
             const Icon = tab.icon;
             const isActive = activeTab === tab.id;
             return (
               <button
                 key={tab.id}
+                data-testid={`nav-${tab.id}-btn`}
                 onClick={() => setActiveTab(tab.id as any)}
                 className={`flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs whitespace-nowrap font-medium transition ${
                   isActive
                     ? 'bg-amber-500 text-emerald-950 font-bold shadow-md'
+                    : tab.blinkType === 'contact'
+                    ? darkMode
+                      ? 'bg-amber-500/15 text-amber-300 border border-amber-400/50 hover:bg-amber-500/25 font-bold'
+                      : 'bg-amber-50 text-amber-800 border border-amber-400/80 hover:bg-amber-100 font-bold'
+                    : tab.blinkType === 'about'
+                    ? darkMode
+                      ? 'bg-emerald-500/15 text-emerald-300 border border-emerald-400/50 hover:bg-emerald-500/25 font-bold'
+                      : 'bg-emerald-50 text-emerald-800 border border-emerald-400/80 hover:bg-emerald-100 font-bold'
+                    : tab.blinkType === 'privacy'
+                    ? darkMode
+                      ? 'bg-rose-500/15 text-rose-300 border border-rose-400/50 hover:bg-rose-500/25 font-bold'
+                      : 'bg-rose-50 text-rose-800 border border-rose-400/80 hover:bg-rose-100 font-bold'
                     : darkMode
                     ? 'text-amber-100/80 hover:bg-emerald-800/50 hover:text-amber-200'
                     : 'text-emerald-800 hover:bg-emerald-50 hover:text-emerald-950'
                 }`}
               >
-                <Icon className="w-4 h-4" />
-                <span>{tab.label}</span>
+                <Icon className="w-4 h-4 shrink-0" />
+                <span
+                  className={
+                    tab.blinkType === 'contact'
+                      ? 'nav-blink-contact font-bold'
+                      : tab.blinkType === 'about'
+                      ? 'nav-blink-about font-bold'
+                      : tab.blinkType === 'privacy'
+                      ? 'nav-blink-privacy font-bold'
+                      : ''
+                  }
+                >
+                  {tab.label}
+                </span>
                 {typeof tab.badge === 'number' && tab.badge > 0 && (
                   <span
                     className={`text-[11px] font-bold px-1.5 py-0.5 rounded-full leading-none ${
@@ -859,64 +955,66 @@ export default function App() {
               <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 opacity-10 pointer-events-none">
                 <Compass className="w-72 h-72 text-amber-400" />
               </div>
-              <div className="relative z-10 max-w-2xl">
-                <div className="flex items-center gap-3 flex-wrap">
-                  <img
-                    src="/icons/icon-192.png"
-                    alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
-                    className="w-12 h-12 rounded-2xl border border-amber-400/50 shadow-lg shrink-0"
-                  />
-                  <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">
-                    {t.dashboard.badge}
-                  </span>
-                </div>
-                <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 text-amber-100 flex flex-wrap items-center gap-x-3 gap-y-1">
-                  <span>{t.dashboard.welcome}</span>
-                  <span className="text-sm sm:text-base font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-lg" dir={isArabic ? 'ltr' : 'rtl'}>
-                    {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
-                  </span>
-                </h2>
-                <p className="text-sm text-emerald-100/90 mt-2 leading-relaxed">
-                  {t.dashboard.intro}
-                </p>
-                <div className="mt-4 flex gap-3 flex-wrap">
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('prayer')}
-                    className="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
-                  >
-                    {t.dashboard.prayerBtn}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('quran')}
-                    className="px-4 py-2 rounded-xl bg-emerald-800 text-amber-200 font-semibold text-sm hover:bg-emerald-700 transition border border-emerald-600"
-                  >
-                    {t.dashboard.quranBtn}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setActiveTab('mosques')}
-                    className="px-4 py-2 rounded-xl bg-emerald-950/70 text-amber-200 font-semibold text-sm hover:bg-emerald-800 transition border border-amber-500/40 flex items-center gap-1.5"
-                  >
-                    <MapPin className="w-4 h-4 text-amber-400" />
-                    <span>{t.dashboard.mosquesBtn}</span>
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setShowConverterModal(true)}
-                    className="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-200 font-semibold text-sm hover:bg-amber-500/30 transition border border-amber-400/50 flex items-center gap-1.5"
-                  >
-                    <ArrowRightLeft className="w-4 h-4 text-amber-400" />
-                    <span>{isArabic ? 'محول التاريخ الهجري والميلادي' : 'Hijri ↔ Gregorian Converter'}</span>
-                  </button>
-                </div>
-                {gpsStatusMsg && (
-                  <div className="mt-3 text-xs font-semibold text-amber-300 bg-emerald-950/70 border border-amber-500/30 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5">
-                    <Navigation className="w-3.5 h-3.5 text-amber-400" />
-                    <span>{gpsStatusMsg}</span>
+              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
+                <div className="max-w-2xl">
+                  <div className="flex items-center gap-3 flex-wrap">
+                    <img
+                      src="/icons/icon-192.png"
+                      alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
+                      className="w-12 h-12 rounded-2xl border border-amber-400/50 shadow-lg shrink-0"
+                    />
+                    <span className="px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">
+                      {t.dashboard.badge}
+                    </span>
                   </div>
-                )}
+                  <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 text-amber-100 flex flex-wrap items-center gap-x-3 gap-y-1">
+                    <span>{t.dashboard.welcome}</span>
+                    <span className="text-sm sm:text-base font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-lg" dir={isArabic ? 'ltr' : 'rtl'}>
+                      {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
+                    </span>
+                  </h2>
+                  <p className="text-sm text-emerald-100/90 mt-2 leading-relaxed">
+                    {t.dashboard.intro}
+                  </p>
+                  <div className="mt-4 flex gap-3 flex-wrap">
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('prayer')}
+                      className="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
+                    >
+                      {t.dashboard.prayerBtn}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('quran')}
+                      className="px-4 py-2 rounded-xl bg-emerald-800 text-amber-200 font-semibold text-sm hover:bg-emerald-700 transition border border-emerald-600"
+                    >
+                      {t.dashboard.quranBtn}
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setActiveTab('mosques')}
+                      className="px-4 py-2 rounded-xl bg-emerald-950/70 text-amber-200 font-semibold text-sm hover:bg-emerald-800 transition border border-amber-500/40 flex items-center gap-1.5"
+                    >
+                      <MapPin className="w-4 h-4 text-amber-400" />
+                      <span>{t.dashboard.mosquesBtn}</span>
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => setShowConverterModal(true)}
+                      className="px-4 py-2 rounded-xl bg-amber-500/20 text-amber-200 font-semibold text-sm hover:bg-amber-500/30 transition border border-amber-400/50 flex items-center gap-1.5"
+                    >
+                      <ArrowRightLeft className="w-4 h-4 text-amber-400" />
+                      <span>{isArabic ? 'محول التاريخ الهجري والميلادي' : 'Hijri ↔ Gregorian Converter'}</span>
+                    </button>
+                  </div>
+                  {gpsStatusMsg && (
+                    <div className="mt-3 text-xs font-semibold text-amber-300 bg-emerald-950/70 border border-amber-500/30 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5">
+                      <Navigation className="w-3.5 h-3.5 text-amber-400" />
+                      <span>{gpsStatusMsg}</span>
+                    </div>
+                  )}
+                </div>
               </div>
             </div>
 
@@ -1607,6 +1705,11 @@ export default function App() {
           <StudyToolkitTab isArabic={isArabic} darkMode={darkMode} />
         )}
 
+        {/* ================= STUDENT LIBRARY TAB ================= */}
+        {activeTab === 'library' && (
+          <StudentLibraryTab isArabic={isArabic} darkMode={darkMode} />
+        )}
+
         {/* ================= KNOWLEDGE & HADITH TAB ================= */}
         {activeTab === 'knowledge' && (
           <ShamelaHadithTab
@@ -1663,6 +1766,19 @@ export default function App() {
             darkMode={darkMode}
             aboutBody={t.settings.aboutBody}
             fiqhDisclaimer={t.settings.fiqhDisclaimer}
+          />
+        )}
+
+        {/* ================= USER PROTECTION & PRIVACY TAB ================= */}
+        {activeTab === 'privacy' && (
+          <UserProtectionTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            onOpenSettings={() => setActiveTab('settings')}
+            onOpenSync={() => {
+              setSyncModalSection('local_file');
+              setShowGoogleSyncModal(true);
+            }}
           />
         )}
 
@@ -1954,6 +2070,8 @@ export default function App() {
         isOpen={showGoogleSyncModal}
         onClose={() => setShowGoogleSyncModal(false)}
         isArabic={isArabic}
+        darkMode={darkMode}
+        initialSection={syncModalSection}
         currentSettings={{ cityName, madhhab, lang, darkMode }}
         onApplyCloudSettings={(s, progress) => {
           if (s) {

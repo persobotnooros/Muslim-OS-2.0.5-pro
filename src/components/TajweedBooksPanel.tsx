@@ -3,7 +3,6 @@ import {
   BookMarked,
   BookOpen,
   Download,
-  ExternalLink,
   Info,
   Library,
   Maximize2,
@@ -11,11 +10,11 @@ import {
 } from 'lucide-react';
 import {
   TAJWEED_CLASSICAL_BOOKS,
-  buildArchiveDetailsUrl,
   buildArchiveEmbedUrl,
   buildArchivePdfUrl,
   type ClassicalTajweedBook,
 } from '../data/tajweedBooksData';
+import { recordRealDownload } from '../utils/appStatsService';
 
 interface TajweedBooksPanelProps {
   isArabic: boolean;
@@ -26,6 +25,7 @@ export default function TajweedBooksPanel({ isArabic, darkMode }: TajweedBooksPa
   const [selectedBookId, setSelectedBookId] = useState<ClassicalTajweedBook['id']>('muktafa-dani');
   const [selectedEditionIdx, setSelectedEditionIdx] = useState<number>(0);
   const [expanded, setExpanded] = useState<boolean>(false);
+  const [fullScreenInApp, setFullScreenInApp] = useState<boolean>(false);
 
   const activeBook =
     TAJWEED_CLASSICAL_BOOKS.find((b) => b.id === selectedBookId) || TAJWEED_CLASSICAL_BOOKS[0];
@@ -189,19 +189,18 @@ export default function TajweedBooksPanel({ isArabic, darkMode }: TajweedBooksPa
               {expanded ? <Minimize2 className="w-3.5 h-3.5" /> : <Maximize2 className="w-3.5 h-3.5" />}
               <span>{expanded ? (isArabic ? 'حجم عادي' : 'Normal') : (isArabic ? 'توسيع القارئ' : 'Expand')}</span>
             </button>
-            <a
-              href={buildArchiveDetailsUrl(activeEdition.identifier)}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => setFullScreenInApp(true)}
               className={`px-3 py-1.5 rounded-lg border text-xs font-bold inline-flex items-center gap-1.5 transition ${
                 darkMode
                   ? 'bg-emerald-900 border-emerald-700 text-amber-200 hover:bg-emerald-800'
                   : 'bg-white border-emerald-300 text-emerald-950 hover:bg-emerald-50'
               }`}
             >
-              <ExternalLink className="w-3.5 h-3.5" />
-              <span>{isArabic ? 'فتح بملء الشاشة' : 'Full Screen'}</span>
-            </a>
+              <Maximize2 className="w-3.5 h-3.5" />
+              <span>{isArabic ? 'عرض بملء الشاشة داخل التطبيق' : 'In-App Full Screen'}</span>
+            </button>
             {activeBook.shamelaUrl && (
               <a
                 href={activeBook.shamelaUrl}
@@ -221,6 +220,7 @@ export default function TajweedBooksPanel({ isArabic, darkMode }: TajweedBooksPa
               href={buildArchivePdfUrl(activeEdition.identifier, activeEdition.pdfFileName)}
               target="_blank"
               rel="noopener noreferrer"
+              onClick={() => void recordRealDownload()}
               className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-emerald-950 text-xs font-bold inline-flex items-center gap-1.5 transition"
             >
               <Download className="w-3.5 h-3.5" />
@@ -241,6 +241,35 @@ export default function TajweedBooksPanel({ isArabic, darkMode }: TajweedBooksPa
           />
         </div>
       </div>
+
+      {/* In-App Full Screen Modal Reader */}
+      {fullScreenInApp && (
+        <div className="fixed inset-0 z-50 bg-emerald-950/95 backdrop-blur-md p-4 flex flex-col gap-4 animate-in fade-in duration-200">
+          <div className="flex items-center justify-between max-w-7xl mx-auto w-full px-2">
+            <h3 className="text-amber-300 font-bold text-base sm:text-lg flex items-center gap-2">
+              <BookOpen className="w-5 h-5 text-amber-400" />
+              <span>{isArabic ? activeBook.titleAr : activeBook.titleEn} — {isArabic ? activeEdition.labelAr : activeEdition.labelEn}</span>
+            </h3>
+            <button
+              type="button"
+              onClick={() => setFullScreenInApp(false)}
+              className="px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs flex items-center gap-1.5 shadow-md transition"
+            >
+              <Minimize2 className="w-4 h-4" />
+              <span>{isArabic ? 'إغلاق الشاشة الكاملة' : 'Close Full Screen'}</span>
+            </button>
+          </div>
+          <div className="max-w-7xl mx-auto w-full flex-1 rounded-2xl overflow-hidden border border-amber-400/50 bg-emerald-900 shadow-2xl">
+            <iframe
+              src={buildArchiveEmbedUrl(activeEdition.identifier)}
+              title={isArabic ? activeBook.titleAr : activeBook.titleEn}
+              className="w-full h-full min-h-[80vh]"
+              allowFullScreen
+              loading="lazy"
+            />
+          </div>
+        </div>
+      )}
     </div>
   );
 }

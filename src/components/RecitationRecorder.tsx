@@ -1,5 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Mic, Play, Square, Trash2, Download, Volume2, AlertCircle } from 'lucide-react';
+import { recordRealDownload } from '../utils/appStatsService';
 
 interface RecitationRecorderProps {
   isArabic: boolean;
@@ -221,6 +222,7 @@ export function RecitationRecorder({
               <a
                 href={recordedUrl}
                 download="my-recitation.webm"
+                onClick={() => void recordRealDownload()}
                 className={`p-1.5 rounded-lg border transition ${
                   darkMode
                     ? 'bg-emerald-900 border-emerald-700 text-amber-300 hover:border-amber-400'

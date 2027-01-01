@@ -23,4 +23,80 @@
   .font-arabic {
     font-family: 'Amiri', 'Noto Naskh Arabic', 'Cairo', serif;
   }
+
+  .font-odometer {
+    font-family: 'Chakra Petch', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @keyframes nav-blink-amber {
+    0%,
+    42% {
+      opacity: 1;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+    }
+    55%,
+    88% {
+      opacity: 0.22;
+      text-shadow: none;
+    }
+    100% {
+      opacity: 1;
+      text-shadow: 0 0 8px rgba(251, 191, 36, 0.85);
+    }
+  }
+
+  @keyframes nav-blink-emerald {
+    0%,
+    42% {
+      opacity: 1;
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+    55%,
+    88% {
+      opacity: 0.22;
+      text-shadow: none;
+    }
+    100% {
+      opacity: 1;
+      text-shadow: 0 0 8px rgba(52, 211, 153, 0.85);
+    }
+  }
+
+  @keyframes nav-blink-rose {
+    0%,
+    42% {
+      opacity: 1;
+      text-shadow: 0 0 8px rgba(244, 63, 94, 0.85);
+    }
+    55%,
+    88% {
+      opacity: 0.22;
+      text-shadow: none;
+    }
+    100% {
+      opacity: 1;
+      text-shadow: 0 0 8px rgba(244, 63, 94, 0.85);
+    }
+  }
+
+  .nav-blink-contact {
+    animation: nav-blink-amber 1.5s ease-in-out infinite;
+  }
+
+  .nav-blink-about {
+    animation: nav-blink-emerald 1.8s ease-in-out infinite;
+  }
+
+  .nav-blink-privacy {
+    animation: nav-blink-rose 2.1s ease-in-out infinite;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .nav-blink-contact,
+    .nav-blink-about,
+    .nav-blink-privacy {
+      animation: none;
+    }
+  }
 }

@@ -49,10 +49,19 @@ export default function AboutSystemTab({
               </div>
             </div>
             <span
-              className="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30"
+              className="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30 font-medium"
               dir={isArabic ? 'rtl' : 'ltr'}
             >
-              {isArabic ? 'الإصدار 2.5.0 Pro (30 ديسمبر 2026)' : 'v2.5.0 Pro (30 Dec 2026)'}
+              {isArabic ? (
+                <>
+                  آخر تحديث: 1 جانفي 2027 •{' '}
+                  <span dir="ltr" className="inline-block">
+                    2.5.0 Pro
+                  </span>
+                </>
+              ) : (
+                'Last update: 1 Jan 2027 • v2.5.0 Pro'
+              )}
             </span>
           </div>
           <p className="text-gray-200 leading-relaxed text-xs sm:text-sm">{aboutBody}</p>

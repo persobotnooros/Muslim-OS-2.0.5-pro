@@ -39,6 +39,14 @@ service cloud.firestore {
         && data.updatedAt == request.time;
     }
 
+    function isValidAppStats(data) {
+      return data.keys().hasAll(['realVisits', 'realDownloads', 'updatedAt'])
+        && data.keys().hasOnly(['realVisits', 'realDownloads', 'updatedAt'])
+        && data.realVisits is int && data.realVisits >= 0 && data.realVisits <= 100000000
+        && data.realDownloads is int && data.realDownloads >= 0 && data.realDownloads <= 100000000
+        && data.updatedAt == request.time;
+    }
+
     match /users/{userId} {
       allow read, write: if isOwner(userId);
 
@@ -55,6 +63,28 @@ service cloud.firestore {
         allow update: if isOwner(userId) && isValidId(progressId) && isValidUserProgress(request.resource.data) && request.resource.data.userId == userId && request.resource.data.userId == resource.data.userId;
         allow delete: if isOwner(userId);
       }
+    }
+
+    // Public non-PII single global aggregate counters (only atomic +1 increments allowed)
+    match /app_stats/{statsId} {
+      allow get: if isValidId(statsId) && statsId == 'global';
+      allow list: if false;
+      allow create: if isValidId(statsId) && statsId == 'global'
+        && isValidAppStats(request.resource.data)
+        && request.resource.data.realVisits >= 0 && request.resource.data.realVisits <= 1
+        && request.resource.data.realDownloads >= 0 && request.resource.data.realDownloads <= 1;
+      allow update: if isValidId(statsId) && statsId == 'global'
+        && isValidAppStats(request.resource.data)
+        && (
+          (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['realVisits', 'updatedAt'])
+            && request.resource.data.realVisits == resource.data.realVisits + 1
+          ) || (
+            request.resource.data.diff(resource.data).affectedKeys().hasOnly(['realDownloads', 'updatedAt'])
+            && request.resource.data.realDownloads == resource.data.realDownloads + 1
+          )
+        );
+      allow delete: if false;
     }
   }
 }
