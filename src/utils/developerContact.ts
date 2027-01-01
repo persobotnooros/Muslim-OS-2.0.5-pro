@@ -134,8 +134,8 @@ export const CONTACT_CATEGORIES: ContactCategoryOption[] = [
   },
   {
     id: 'knowledge',
-    labelAr: 'الحديث والمكتبة الإسلامية',
-    labelEn: 'Hadith & Library',
+    labelAr: 'قسم الأحاديث',
+    labelEn: 'Hadith Section',
     descAr: 'الأحاديث النبوية أو الكتب والمراجع',
     descEn: 'Hadith collections or Islamic books',
   },

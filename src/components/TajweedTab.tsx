@@ -6,6 +6,7 @@ import {
   Circle,
   Compass,
   HelpCircle,
+  Library,
   Mic,
   RotateCcw,
   Search,
@@ -20,6 +21,7 @@ import {
 import { SyncedSectionNotes } from './SyncedSectionNotes';
 import { MakharijVisualAtlas } from './MakharijVisualAtlas';
 import { TajweedLetterLab } from './TajweedLetterLab';
+import TajweedBooksPanel from './TajweedBooksPanel';
 import type { AppSectionId, NoteRecord } from '../utils/smartNotes';
 
 interface TajweedTabProps {
@@ -34,7 +36,7 @@ interface TajweedTabProps {
 
 const STORAGE_TAJWEED_PROGRESS = 'muslim_os_tajweed_done';
 
-type TajweedViewMode = 'lessons' | 'makharij' | 'lab' | 'quiz';
+type TajweedViewMode = 'lessons' | 'makharij' | 'lab' | 'books' | 'quiz';
 type MakhrajAreaFilter = 'all' | MakhrajEntry['areaId'];
 
 export default function TajweedTab({
@@ -301,6 +303,23 @@ export default function TajweedTab({
           >
             <Sparkles className="w-4 h-4 shrink-0" />
             <span>{isArabic ? 'مختبر الحروف والصفات' : 'Letter & Sifaat Lab'}</span>
+          </button>
+
+          <button
+            type="button"
+            role="tab"
+            aria-selected={viewMode === 'books'}
+            onClick={() => setViewMode('books')}
+            className={`px-4 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition flex items-center gap-2 ${
+              viewMode === 'books'
+                ? 'bg-amber-500 text-emerald-950 shadow'
+                : darkMode
+                ? 'bg-emerald-950/70 text-amber-100 hover:bg-emerald-800/70 border border-emerald-800'
+                : 'bg-emerald-50 text-emerald-900 hover:bg-emerald-100 border border-emerald-200'
+            }`}
+          >
+            <Library className="w-4 h-4 shrink-0" />
+            <span>{isArabic ? 'كتب التجويد الكاملة (3)' : 'Full Tajweed Books (3)'}</span>
           </button>
 
           <button
@@ -657,6 +676,10 @@ export default function TajweedTab({
             })}
           </div>
         </div>
+      )}
+
+      {viewMode === 'books' && (
+        <TajweedBooksPanel isArabic={isArabic} darkMode={darkMode} />
       )}
 
       <SyncedSectionNotes

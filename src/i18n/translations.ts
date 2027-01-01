@@ -83,6 +83,7 @@ export interface TranslationSet {
     dashboard: string;
     prayer: string;
     quran: string;
+    qalun: string;
     tajweed: string;
     mutun: string;
     contact: string;
@@ -98,10 +99,14 @@ export interface TranslationSet {
     fasting: string;
     finance: string;
     knowledge: string;
+    arbaeen: string;
+    seerah: string;
+    prophets: string;
     mosques: string;
     notes: string;
     ai: string;
     shrines: string;
+    about: string;
     settings: string;
   };
   dashboard: {
@@ -232,6 +237,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Dashboard',
       prayer: 'Prayer & Qibla',
       quran: 'Quran & Khatma',
+      qalun: 'Qalun Mushaf (Tunisia)',
       tajweed: 'Tajweed (Suwayd)',
       mutun: 'Mutun Library',
       contact: 'Contact Dev',
@@ -246,18 +252,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Adhkar & Tasbih',
       fasting: 'Fasting & Habits',
       finance: 'Zakat & Inheritance',
-      knowledge: 'Hadith & Learning',
+      knowledge: 'Hadith Section',
+      arbaeen: '40 Hadith Nawawi',
+      seerah: 'Prophetic Seerah',
+      prophets: 'Stories of Prophets',
       mosques: 'Nearest Mosque',
       notes: 'Notes',
-      ai: 'Muslim AI',
+      ai: 'Search Topic',
       shrines: 'Tunisian Shrines',
+      about: 'About System',
       settings: 'Settings',
     },
     dashboard: {
       badge: 'Smart Islamic Life Operating System',
       welcome: 'Welcome to MUSLIM OS',
       intro:
-        'Your comprehensive digital companion for organizing worship, Quran tracking, Zakat & inheritance calculations, tailored to your chosen Madhhab.',
+        'Your comprehensive digital companion for organizing worship, Quran tracking, Zakat & inheritance rulings, tailored to your chosen Madhhab.',
       prayerBtn: 'Prayer Times & Qibla',
       quranBtn: 'Quran Khatma Tracker',
       mosquesBtn: 'Find Nearest Mosque',
@@ -292,9 +302,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Zakat & Inheritance Center',
-      calculateZakat: 'Calculate Zakat Due',
-      inheritanceTitle: 'Islamic Inheritance Center',
-      calculateInheritance: 'Calculate Inheritance Shares',
+      calculateZakat: 'Zakat Rulings Reference',
+      inheritanceTitle: 'Islamic Inheritance (Fara’id)',
+      calculateInheritance: 'Fixed Shares Reference',
     },
     knowledge: {
       title: 'Verified Hadith Library',
@@ -306,7 +316,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Please set your MUSLIM OS server URL in Settings to use Muslim AI inside the Android app.',
     },
     settings: {
-      title: 'System Settings & About App',
+      title: 'System Settings',
       aboutBody:
         "This application (MUSLIM OS) is a Sadaqah Jariyah for the sake of Allah. It is 100% free, available for all Muslims to use and share freely, with a request for Du'a for the developer. The codebase is open and structured to be easily maintained or extended by any programmer.",
       fiqhDisclaimer:
@@ -383,6 +393,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'الرئيسية',
       prayer: 'الصلاة والقبلة',
       quran: 'القرآن والختمة',
+      qalun: 'مصحف قالون (تونس)',
       tajweed: 'التجويد (أيمن سويد)',
       mutun: 'المتون والحفظ',
       contact: 'التواصل مع المطور',
@@ -397,18 +408,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'الأذكار والسبحة',
       fasting: 'الصيام والعادات',
       finance: 'الزكاة والمواريث',
-      knowledge: 'الحديث والمعرفة',
+      knowledge: 'قسم الأحاديث',
+      arbaeen: 'الأربعين النووية',
+      seerah: 'السيرة النبوية',
+      prophets: 'قصص الأنبياء',
       mosques: 'أقرب مسجد',
       notes: 'الملاحظات',
-      ai: 'مساعد مسلم الذكي',
+      ai: 'ابحث هنا عن موضوع',
       shrines: 'مقامات وتراث تونس',
+      about: 'التعريف بالنظام',
       settings: 'الإعدادات',
     },
     dashboard: {
       badge: 'نظام الحياة الإسلامي الذكي',
       welcome: 'أهلاً بك في نظام المسلم',
       intro:
-        'رفيقك الرقمي الشامل لتنظيم العبادات، متابعة القرآن، حساب الزكاة والمواريث، والالتزام بمذهبك الفقهي المختار.',
+        'رفيقك الرقمي الشامل لتنظيم العبادات، متابعة القرآن، أحكام الزكاة والمواريث، والالتزام بمذهبك الفقهي المختار.',
       prayerBtn: 'أوقات الصلاة والقبلة',
       quranBtn: 'متابعة الختمة القرآنية',
       mosquesBtn: 'البحث عن أقرب مسجد',
@@ -443,9 +458,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'مركز الزكاة والمواريث',
-      calculateZakat: 'احسب الزكاة المستحقة',
-      inheritanceTitle: 'مركز المواريث الشرعية',
-      calculateInheritance: 'احسب أنصبة الميراث',
+      calculateZakat: 'أحكام وأنصبة الزكاة',
+      inheritanceTitle: 'فقه المواريث والفرائض',
+      calculateInheritance: 'أحكام الفروض المقدرة',
     },
     knowledge: {
       title: 'مكتبة الأحاديث النبوية الشريفة',
@@ -457,7 +472,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'يرجى تعيين رابط خادم نظام المسلم في صفحة الإعدادات لتشغيل المساعد الذكي داخل تطبيق أندرويد.',
     },
     settings: {
-      title: 'إعدادات النظام والتعريف بالتطبيق',
+      title: 'إعدادات النظام',
       aboutBody:
         'هذا التطبيق (نظام المسلم) صدقة جارية لوجه الله تعالى. هو مجاني بالكامل، متاح لكل المسلمين للاستعمال والنشر بحرية تامة ابتغاء مرضاة الله، مع صالح الدعاء للمطور. كما أن الكود البرمجي مرن ومصمم ليكون قابلاً للتطوير والتعديل من قبل أي مبرمج يود المساهمة فيه.',
       fiqhDisclaimer:
@@ -534,6 +549,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Accueil',
       prayer: 'Prière & Qibla',
       quran: 'Coran & Khatma',
+      qalun: 'Mushaf Qalun (Tunisie)',
       tajweed: 'Tajwid (Suwayd)',
       mutun: 'Mutun (Poèmes)',
       contact: 'Contacter le dev',
@@ -548,18 +564,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Adhkar & Tasbih',
       fasting: 'Jeûne & Habitudes',
       finance: 'Zakat & Héritage',
-      knowledge: 'Hadith & Savoir',
+      knowledge: 'Section Hadiths',
+      arbaeen: '40 Hadiths Nawawi',
+      seerah: 'Sîra prophétique',
+      prophets: 'Histoires des prophètes',
       mosques: 'Mosquée proche',
       notes: 'Notes',
-      ai: 'Muslim IA',
+      ai: 'Rechercher un sujet',
       shrines: 'Lieux saints de Tunisie',
+      about: 'À propos du système',
       settings: 'Paramètres',
     },
     dashboard: {
       badge: 'Système intelligent de vie islamique',
       welcome: 'Bienvenue sur MUSLIM OS',
       intro:
-        'Votre compagnon numérique complet pour organiser vos adorations, suivre le Coran, calculer la Zakat et l’héritage selon votre école juridique.',
+        'Votre compagnon numérique complet pour organiser vos adorations, suivre le Coran et étudier la Zakat et l’héritage selon votre école juridique.',
       prayerBtn: 'Horaires & Qibla',
       quranBtn: 'Suivi de la Khatma',
       mosquesBtn: 'Trouver une mosquée',
@@ -594,9 +614,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Centre de Zakat et d’héritage',
-      calculateZakat: 'Calculer la Zakat',
-      inheritanceTitle: 'Centre d’héritage islamique',
-      calculateInheritance: 'Calculer les parts',
+      calculateZakat: 'Règles de la Zakat',
+      inheritanceTitle: 'Héritage islamique (Farâ’id)',
+      calculateInheritance: 'Parts successorales',
     },
     knowledge: {
       title: 'Bibliothèque de Hadiths vérifiés',
@@ -608,7 +628,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Veuillez configurer l’URL du serveur dans les Paramètres pour utiliser Muslim IA dans l’application Android.',
     },
     settings: {
-      title: 'Paramètres & À propos',
+      title: 'Paramètres du système',
       aboutBody:
         "Cette application (MUSLIM OS) est une Sadaqah Jariyah pour l’amour d’Allah. Elle est 100% gratuite et ouverte à tous les musulmans, avec une demande d’invocation (Du'a) pour le développeur.",
       fiqhDisclaimer:
@@ -685,6 +705,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Ana Sayfa',
       prayer: 'Namaz & Kıble',
       quran: 'Kur’an & Hatim',
+      qalun: 'Kâlûn Mushafı (Tunus)',
       tajweed: 'Tecvid (Süveyd)',
       mutun: 'Tecvid Metinleri',
       contact: 'Geliştiriciye Yaz',
@@ -699,18 +720,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Zikir & Tesbih',
       fasting: 'Oruç & Alışkanlık',
       finance: 'Zekat & Miras',
-      knowledge: 'Hadis & İlim',
+      knowledge: 'Hadis Bölümü',
+      arbaeen: 'Nevevi Kırk Hadis',
+      seerah: 'Siyer-i Nebî',
+      prophets: 'Peygamberler Tarihi',
       mosques: 'En Yakın Cami',
       notes: 'Notlar',
-      ai: 'Müslüman YZ',
+      ai: 'Konu Ara',
       shrines: 'Tunus Manevi Mirası',
+      about: 'Sistem Hakkında',
       settings: 'Ayarlar',
     },
     dashboard: {
       badge: 'Akıllı İslami Yaşam Sistemi',
       welcome: 'MUSLIM OS’a Hoş Geldiniz',
       intro:
-        'İbadetlerinizi düzenlemek, Kur’an hatminizi takip etmek, zekat ve miras hesaplamak için seçtiğiniz mezhebe göre uyarlanmış dijital yardımcınız.',
+        'Seçtiğiniz mezhebe göre ibadetleri düzenlemek, Kur’an takibi yapmak ve zekat ile miras hükümlerini incelemek için dijital rehberiniz.',
       prayerBtn: 'Namaz Vakitleri & Kıble',
       quranBtn: 'Hatim Takibi',
       mosquesBtn: 'En Yakın Camiyi Bul',
@@ -745,9 +770,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Zekat ve Miras Merkezi',
-      calculateZakat: 'Zekatı Hesapla',
-      inheritanceTitle: 'İslami Miras Merkezi',
-      calculateInheritance: 'Miras Paylarını Hesapla',
+      calculateZakat: 'Zekat Hükümleri',
+      inheritanceTitle: 'İslam Miras Hukuku (Ferâiz)',
+      calculateInheritance: 'Miras Payları Rehberi',
     },
     knowledge: {
       title: 'Sahih Hadis Kütüphanesi',
@@ -759,7 +784,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Android uygulamasında Müslüman YZ kullanmak için Ayarlar’dan sunucu adresini girin.',
     },
     settings: {
-      title: 'Sistem Ayarları ve Hakkında',
+      title: 'Sistem Ayarları',
       aboutBody:
         'Bu uygulama (MUSLIM OS) Allah rızası için bir Sadaka-i Cariye’dir. %100 ücretsizdir ve tüm Müslümanların kullanımına açıktır.',
       fiqhDisclaimer:
@@ -836,6 +861,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Beranda',
       prayer: 'Salat & Kiblat',
       quran: 'Al-Qur’an & Khatam',
+      qalun: 'Mushaf Qalun (Tunisia)',
       tajweed: 'Tajwid (Suwaid)',
       mutun: 'Matan Tajwid',
       contact: 'Hubungi Dev',
@@ -850,18 +876,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Zikir & Tasbih',
       fasting: 'Puasa & Kebiasaan',
       finance: 'Zakat & Waris',
-      knowledge: 'Hadis & Ilmu',
+      knowledge: 'Bagian Hadis',
+      arbaeen: 'Arbain Nawawi',
+      seerah: 'Sirah Nabawiyah',
+      prophets: 'Kisah Para Nabi',
       mosques: 'Masjid Terdekat',
       notes: 'Catatan',
-      ai: 'Muslim AI',
+      ai: 'Cari Topik',
       shrines: 'Situs & Makam Tunisia',
+      about: 'Tentang Sistem',
       settings: 'Pengaturan',
     },
     dashboard: {
       badge: 'Sistem Kehidupan Islami Cerdas',
       welcome: 'Selamat Datang di MUSLIM OS',
       intro:
-        'Pendamping digital lengkap untuk mengatur ibadah, melacak khatam Al-Qur’an, serta menghitung zakat dan waris sesuai mazhab pilihan Anda.',
+        'Pendamping digital lengkap Anda untuk ibadah, pelacakan Al-Qur’an, serta panduan hukum Zakat dan waris sesuai mazhab pilihan.',
       prayerBtn: 'Jadwal Salat & Kiblat',
       quranBtn: 'Pelacak Khatam',
       mosquesBtn: 'Cari Masjid Terdekat',
@@ -896,9 +926,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Pusat Zakat dan Waris',
-      calculateZakat: 'Hitung Zakat',
-      inheritanceTitle: 'Pusat Waris Islam',
-      calculateInheritance: 'Hitung Pembagian Waris',
+      calculateZakat: 'Panduan Hukum Zakat',
+      inheritanceTitle: 'Ilmu Waris (Faraid)',
+      calculateInheritance: 'Rincian Bagian Waris',
     },
     knowledge: {
       title: 'Perpustakaan Hadis Shahih',
@@ -910,7 +940,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Atur URL server MUSLIM OS di Pengaturan untuk memakai Muslim AI pada aplikasi Android.',
     },
     settings: {
-      title: 'Pengaturan Sistem & Tentang',
+      title: 'Pengaturan Sistem',
       aboutBody:
         'Aplikasi ini (MUSLIM OS) adalah Sedekah Jariyah karena Allah. 100% gratis dan terbuka untuk seluruh umat Islam.',
       fiqhDisclaimer:
@@ -987,6 +1017,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'ہوم',
       prayer: 'نماز اور قبلہ',
       quran: 'قرآن اور ختم',
+      qalun: 'مصحف قالون (تیونس)',
       tajweed: 'تجوید (ایمن سوید)',
       mutun: 'متونِ تجوید',
       contact: 'ڈویلپر سے رابطہ',
@@ -1001,18 +1032,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'اذکار اور تسبیح',
       fasting: 'روزہ اور عادات',
       finance: 'زکوٰۃ اور وراثت',
-      knowledge: 'حدیث اور علم',
+      knowledge: 'شعبۂ احادیث',
+      arbaeen: 'اربعین نووی',
+      seerah: 'سیرت النبوی ﷺ',
+      prophets: 'قصص الانبیاء',
       mosques: 'قریبی مسجد',
       notes: 'نوٹس',
-      ai: 'مسلم اے آئی',
+      ai: 'یہاں موضوع تلاش کریں',
       shrines: 'تیونس کے مزارات و مقامات',
+      about: 'نظام کا تعارف',
       settings: 'ترتیبات',
     },
     dashboard: {
       badge: 'اسمارٹ اسلامی لائف آپریٹنگ سسٹم',
       welcome: 'MUSLIM OS میں خوش آمدید',
       intro:
-        'اپنے منتخب فقہی مسلک کے مطابق عبادات، قرآن ختم، زکوٰۃ اور وراثت کا حساب منظم کرنے کے لیے آپ کا مکمل ڈیجیٹل ساتھی۔',
+        'اپنے منتخب فقہی مسلک کے مطابق عبادات، قرآن ختم، زکوٰۃ اور وراثت کے شرعی احکام منظم کرنے کے لیے آپ کا مکمل ڈیجیٹل ساتھی۔',
       prayerBtn: 'اوقاتِ نماز اور قبلہ',
       quranBtn: 'قرآن ختم ٹریکر',
       mosquesBtn: 'قریبی مسجد تلاش کریں',
@@ -1047,9 +1082,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'مرکز زکوٰۃ و میراث',
-      calculateZakat: 'زکوٰۃ کا حساب لگائیں',
-      inheritanceTitle: 'اسلامی وراثت سینٹر',
-      calculateInheritance: 'وراثت کے حصے معلوم کریں',
+      calculateZakat: 'احکامِ زکوٰۃ و نصاب',
+      inheritanceTitle: 'اسلامی وراثت و فرائض',
+      calculateInheritance: 'مقررہ حصص کی تفصیل',
     },
     knowledge: {
       title: 'مستند احادیث کی لائبریری',
@@ -1061,7 +1096,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'اینڈرائیڈ ایپ میں مسلم اے آئی استعمال کرنے کے لیے ترتیبات میں سرور کا URL درج کریں۔',
     },
     settings: {
-      title: 'سسٹم کی ترتیبات اور تعارف',
+      title: 'نظام کی ترتیبات',
       aboutBody:
         'یہ ایپلیکیشن (MUSLIM OS) اللہ کی رضا کے لیے صدقہ جاریہ ہے۔ یہ مکمل طور پر مفت ہے اور تمام مسلمانوں کے استعمال کے لیے دستیاب ہے۔',
       fiqhDisclaimer:
@@ -1138,6 +1173,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Главная',
       prayer: 'Намаз и Кибла',
       quran: 'Коран и Хатм',
+      qalun: 'Мусхаф Калун (Тунис)',
       tajweed: 'Таджвид (Сувейд)',
       mutun: 'Матны (поэмы)',
       contact: 'Связь с автором',
@@ -1152,18 +1188,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Азкары и Тасбих',
       fasting: 'Пост и привычки',
       finance: 'Закят и наследство',
-      knowledge: 'Хадисы и знания',
+      knowledge: 'Раздел хадисов',
+      arbaeen: '40 хадисов ан-Навави',
+      seerah: 'Сира Пророка',
+      prophets: 'Истории пророков',
       mosques: 'Ближайшая мечеть',
       notes: 'Заметки',
-      ai: 'Муслим ИИ',
+      ai: 'Поиск темы',
       shrines: 'Святыни и мечети Туниса',
+      about: 'О системе',
       settings: 'Настройки',
     },
     dashboard: {
       badge: 'Умная система исламской жизни',
       welcome: 'Добро пожаловать в MUSLIM OS',
       intro:
-        'Ваш цифровой помощник для организации поклонения, отслеживания Корана, расчёта закята и наследства с учётом выбранного мазхаба.',
+        'Ваш комплексный цифровой помощник для поклонения, чтения Корана и изучения норм закята и наследства согласно выбранному мазхабу.',
       prayerBtn: 'Время намаза и Кибла',
       quranBtn: 'Трекер хатма Корана',
       mosquesBtn: 'Найти ближайшую мечеть',
@@ -1198,9 +1238,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Центр закята и наследства',
-      calculateZakat: 'Рассчитать закят',
-      inheritanceTitle: 'Центр исламского наследства',
-      calculateInheritance: 'Рассчитать доли',
+      calculateZakat: 'Нормы закята',
+      inheritanceTitle: 'Исламское наследственное право',
+      calculateInheritance: 'Справочник долей',
     },
     knowledge: {
       title: 'Библиотека достоверных хадисов',
@@ -1212,7 +1252,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Укажите URL сервера в Настройках, чтобы использовать Муслим ИИ в приложении Android.',
     },
     settings: {
-      title: 'Настройки и о приложении',
+      title: 'Настройки системы',
       aboutBody:
         'Это приложение (MUSLIM OS) создано как Садака Джария ради Аллаха. Оно полностью бесплатно и открыто для всех мусульман.',
       fiqhDisclaimer:
@@ -1289,6 +1329,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: '首页',
       prayer: '礼拜与朝向',
       quran: '古兰经与诵读',
+      qalun: '卡伦版古兰经（突尼斯）',
       tajweed: '泰吉威德诵读法',
       mutun: '诵读诗篇典籍',
       contact: '联系开发者',
@@ -1303,17 +1344,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: '记念与念珠',
       fasting: '斋戒与习惯',
       finance: '天课与遗产',
-      knowledge: '圣训与学习',
+      knowledge: '圣训栏目',
+      arbaeen: '圣训四十段',
+      seerah: '先知传记',
+      prophets: '众先知故事',
       mosques: '最近清真寺',
       notes: '笔记',
-      ai: '穆斯林 AI',
+      ai: '搜索主题',
       shrines: '突尼斯圣迹与扎维亚',
+      about: '关于系统',
       settings: '设置',
     },
     dashboard: {
       badge: '智能伊斯兰生活操作系统',
       welcome: '欢迎使用 MUSLIM OS',
-      intro: '您的综合数字伴侣，用于安排礼拜、跟踪古兰经诵读，并根据您选择的法学派计算天课与遗产。',
+      intro:
+        '您的综合数字伴侣，用于安排礼拜、跟踪古兰经诵读，并根据您选择的法学派学习天课与遗产律例。',
       prayerBtn: '礼拜时间与朝向',
       quranBtn: '古兰经诵读进度',
       mosquesBtn: '查找最近清真寺',
@@ -1348,9 +1394,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: '天课与继承中心',
-      calculateZakat: '计算应付天课',
-      inheritanceTitle: '伊斯兰遗产分配中心',
-      calculateInheritance: '计算遗产份额',
+      calculateZakat: '天课律例参考',
+      inheritanceTitle: '伊斯兰继承法',
+      calculateInheritance: '遗产份额参考',
     },
     knowledge: {
       title: '可靠圣训图书馆',
@@ -1362,7 +1408,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: '请在设置中填写服务器地址，以便在 Android 应用中使用穆斯林 AI。',
     },
     settings: {
-      title: '系统设置与关于',
+      title: '系统设置',
       aboutBody: '本应用 (MUSLIM OS) 是为主道施舍的持续慈善 (Sadaqah Jariyah)，100% 免费供所有穆斯林自由使用和分享。',
       fiqhDisclaimer: '重要说明：本应用不能替代合格学者出具的正规教法意见或教法判例（Fatwa），仅作为辅助工具提供参考。',
       languageLabel: '应用语言',
@@ -1436,6 +1482,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Inicio',
       prayer: 'Oración y Qibla',
       quran: 'Corán y Khatma',
+      qalun: 'Mushaf Qalun (Túnez)',
       tajweed: 'Taywid (Suwayd)',
       mutun: 'Mutun (Poemas)',
       contact: 'Contactar Dev',
@@ -1450,18 +1497,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Adhkar y Tasbih',
       fasting: 'Ayuno y hábitos',
       finance: 'Zakat y herencia',
-      knowledge: 'Hadiz y saber',
+      knowledge: 'Sección de Hadices',
+      arbaeen: '40 Hadices Nawawi',
+      seerah: 'Sira profética',
+      prophets: 'Historias de profetas',
       mosques: 'Mezquita cercana',
       notes: 'Notas',
-      ai: 'Muslim IA',
+      ai: 'Buscar tema',
       shrines: 'Lugares sagrados de Túnez',
+      about: 'Acerca del sistema',
       settings: 'Ajustes',
     },
     dashboard: {
       badge: 'Sistema inteligente de vida islámica',
       welcome: 'Bienvenido a MUSLIM OS',
       intro:
-        'Tu compañero digital para organizar la adoración, seguir el Corán y calcular el Zakat y la herencia según tu escuela jurídica.',
+        'Tu compañero digital para organizar la adoración, seguir el Corán y consultar las normas de Zakat y herencia según tu escuela jurídica.',
       prayerBtn: 'Horarios y Qibla',
       quranBtn: 'Seguimiento Khatma',
       mosquesBtn: 'Buscar mezquita cercana',
@@ -1496,9 +1547,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Centro de Zakat y herencia',
-      calculateZakat: 'Calcular Zakat',
-      inheritanceTitle: 'Centro de herencia islámica',
-      calculateInheritance: 'Calcular partes',
+      calculateZakat: 'Normas del Zakat',
+      inheritanceTitle: 'Herencia islámica (Fara’id)',
+      calculateInheritance: 'Guía de cuotas',
     },
     knowledge: {
       title: 'Biblioteca de Hadices auténticos',
@@ -1510,7 +1561,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Configura la URL del servidor en Ajustes para usar Muslim IA en Android.',
     },
     settings: {
-      title: 'Ajustes del sistema y acerca de',
+      title: 'Configuración del sistema',
       aboutBody:
         'Esta aplicación (MUSLIM OS) es una Sadaqah Jariyah por la causa de Allah. Es 100% gratuita y abierta para todos los musulmanes.',
       fiqhDisclaimer:
@@ -1586,6 +1637,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'Início',
       prayer: 'Oração e Qibla',
       quran: 'Alcorão e Khatma',
+      qalun: 'Mushaf Qalun (Tunísia)',
       tajweed: 'Tajwid (Suwayd)',
       mutun: 'Matan Tajwid',
       contact: 'Contatar Dev',
@@ -1600,18 +1652,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'Adhkar e Tasbih',
       fasting: 'Jejum e hábitos',
       finance: 'Zakat e herança',
-      knowledge: 'Hadith e saber',
+      knowledge: 'Seção de Hadices',
+      arbaeen: '40 Hadiths Nawawi',
+      seerah: 'Sira profética',
+      prophets: 'Histórias dos profetas',
       mosques: 'Mesquita próxima',
       notes: 'Notas',
-      ai: 'Muslim IA',
+      ai: 'Pesquisar tema',
       shrines: 'Santuários e Zâwiyas da Tunísia',
+      about: 'Sobre o sistema',
       settings: 'Ajustes',
     },
     dashboard: {
       badge: 'Sistema inteligente de vida islâmica',
       welcome: 'Bem-vindo ao MUSLIM OS',
       intro:
-        'Seu companheiro digital para organizar a adoração, acompanhar o Alcorão e calcular Zakat e herança de acordo com sua escola jurídica.',
+        'Seu companheiro digital para organizar a adoração, acompanhar o Alcorão e estudar as regras de Zakat e herança de acordo com sua escola jurídica.',
       prayerBtn: 'Horários e Qibla',
       quranBtn: 'Progresso da Khatma',
       mosquesBtn: 'Encontrar mesquita',
@@ -1646,9 +1702,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'Centro de Zakat e herança',
-      calculateZakat: 'Calcular Zakat',
-      inheritanceTitle: 'Centro de herança islâmica',
-      calculateInheritance: 'Calcular cotas',
+      calculateZakat: 'Regras do Zakat',
+      inheritanceTitle: 'Herança islâmica (Fara’id)',
+      calculateInheritance: 'Guia de cotas',
     },
     knowledge: {
       title: 'Biblioteca de Hadiths autênticos',
@@ -1660,7 +1716,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Configure a URL do servidor nos Ajustes para usar o Muslim IA no Android.',
     },
     settings: {
-      title: 'Configurações e sobre',
+      title: 'Configurações do sistema',
       aboutBody:
         'Este aplicativo (MUSLIM OS) é uma Sadaqah Jariyah pela causa de Allah. É 100% gratuito e aberto a todos os muçulmanos.',
       fiqhDisclaimer:
@@ -1736,6 +1792,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: 'ホーム',
       prayer: '礼拝・キブラ',
       quran: 'クルアーン',
+      qalun: 'カールーン版ムスハフ',
       tajweed: 'タジュウィード',
       mutun: 'ムトゥーン詩集',
       contact: '開発者に連絡',
@@ -1750,17 +1807,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: 'ズィクル・数珠',
       fasting: '断食・習慣',
       finance: 'ザカート・相続',
-      knowledge: 'ハディース',
+      knowledge: 'ハディース部門',
+      arbaeen: 'ナワウィー四十聖訓',
+      seerah: '預言者伝',
+      prophets: '預言者たちの物語',
       mosques: '近くのモスク',
       notes: 'メモ',
-      ai: 'ムスリム AI',
+      ai: 'トピックを検索',
       shrines: 'チュニジアの聖地・霊廟',
+      about: 'システムについて',
       settings: '設定',
     },
     dashboard: {
       badge: 'スマート・イスラム生活システム',
       welcome: 'MUSLIM OS へようこそ',
-      intro: '選択した法学派に合わせて、礼拝、クルアーン読了、ザカートや相続計算を整理できる総合デジタルパートナーです。',
+      intro:
+        '選択した法学派に合わせて、礼拝、クルアーン読了、ザカートや相続の規定を学べる総合デジタルパートナーです。',
       prayerBtn: '礼拝時刻とキブラ',
       quranBtn: 'クルアーン読了管理',
       mosquesBtn: '近くのモスクを探す',
@@ -1795,9 +1857,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: 'ザカートと相続センター',
-      calculateZakat: 'ザカートを計算',
-      inheritanceTitle: 'イスラム相続計算',
-      calculateInheritance: '相続配分を計算',
+      calculateZakat: 'ザカート規定参照',
+      inheritanceTitle: 'イスラム相続法',
+      calculateInheritance: '法定相続分参照',
     },
     knowledge: {
       title: 'ハディースライブラリ',
@@ -1809,7 +1871,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Android アプリでムスリム AI を利用するには設定でサーバー URL を入力してください。',
     },
     settings: {
-      title: 'システム設定とアプリ情報',
+      title: 'システム設定',
       aboutBody: 'このアプリ (MUSLIM OS) はアッラーのための継続的喜捨（サダカ・ジャーリヤ）として完全に無料で提供されています。',
       fiqhDisclaimer: '重要な注意：本アプリは、資格ある学者による法学意見（フィクフ）やファトワーに代わるものではなく、あくまで補助的なツールです。',
       languageLabel: 'アプリ言語',
@@ -1883,6 +1945,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       dashboard: '홈',
       prayer: '예배·키블라',
       quran: '꾸란·완독',
+      qalun: '칼룬 무스하프 (튀니지)',
       tajweed: '타즈위드(수웨이드)',
       mutun: '무툰(강독 시)',
       contact: '개발자 문의',
@@ -1897,17 +1960,22 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       adhkar: '디크르·묵주',
       fasting: '단식·습관',
       finance: '자카트·상속',
-      knowledge: '하디스',
+      knowledge: '하디스 부문',
+      arbaeen: '나와위 40하디스',
+      seerah: '예언자 전기',
+      prophets: '예언자들의 이야기',
       mosques: '가까운 모스크',
       notes: '메모',
-      ai: '무슬림 AI',
+      ai: '주제 검색',
       shrines: '튀니지 성지 및 자위야',
+      about: '시스템 소개',
       settings: '설정',
     },
     dashboard: {
       badge: '스마트 이슬람 라이프 시스템',
       welcome: 'MUSLIM OS에 오신 것을 환영합니다',
-      intro: '선택한 법학파에 맞춰 예배, 꾸란 완독, 자카트 및 상속 계산을 관리하는 종합 디지털 도우미입니다.',
+      intro:
+        '선택한 법학파에 맞춰 예배, 꾸란 완독, 자카트 및 상속 규정을 학습하는 종합 디지털 도우미입니다.',
       prayerBtn: '예배 시간 및 키블라',
       quranBtn: '꾸란 완독 추적',
       mosquesBtn: '가까운 모스크 찾기',
@@ -1942,9 +2010,9 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
     },
     finance: {
       zakatTitle: '자카트 및 상속 센터',
-      calculateZakat: '자카트 계산',
-      inheritanceTitle: '이슬람 상속 계산기',
-      calculateInheritance: '상속 지분 계산',
+      calculateZakat: '자카트 규정 안내',
+      inheritanceTitle: '이슬람 상속법',
+      calculateInheritance: '법정 상속분 안내',
     },
     knowledge: {
       title: '하디스 라이브러리',
@@ -1956,7 +2024,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       apkNotice: 'Android 앱에서 무슬림 AI를 사용하려면 설정에서 서버 URL을 입력하세요.',
     },
     settings: {
-      title: '시스템 설정 및 정보',
+      title: '시스템 설정',
       aboutBody: '이 앱(MUSLIM OS)은 알라를 위한 지속적 자선(사다카 자리야)으로 모든 무슬림에게 100% 무료로 제공됩니다.',
       fiqhDisclaimer: '중요 안내: 이 앱은 자격 있는 학자의 법학 의견(피크흐)이나 파트와를 대체하지 않으며, 단지 보조 도구로만 제공됩니다.',
       languageLabel: '앱 언어',

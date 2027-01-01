@@ -47,6 +47,9 @@ import {
   Landmark,
   Layers,
   History,
+  BookText,
+  Star,
+  Info,
 } from 'lucide-react';
 import {
   MADHHABS,
@@ -73,6 +76,11 @@ import SarfTab from './components/SarfTab';
 import FiqhTab from './components/FiqhTab';
 import AqidahTab from './components/AqidahTab';
 import IslamicSectsTab from './components/IslamicSectsTab';
+import ArbaeenTab from './components/ArbaeenTab';
+import SeerahTab from './components/SeerahTab';
+import ProphetsTab from './components/ProphetsTab';
+import GoogleSearchTab from './components/GoogleSearchTab';
+import AboutSystemTab from './components/AboutSystemTab';
 import BalaghahTab from './components/BalaghahTab';
 import ArudTab from './components/ArudTab';
 import StudyToolkitTab from './components/StudyToolkitTab';
@@ -103,6 +111,7 @@ import { SyncedSectionNotes } from './components/SyncedSectionNotes';
 import { NearestMosqueTab } from './components/NearestMosqueTab';
 import { TunisianShrinesTab } from './components/TunisianShrinesTab';
 import QuranTab from './components/QuranTab';
+import MushafQalunTab from './components/MushafQalunTab';
 import VoluntaryFastingCard from './components/VoluntaryFastingCard';
 import { VoluntaryFastingItem } from './utils/fastingUtils';
 import {
@@ -119,10 +128,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'balaghah' | 'arud' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'balaghah', 'arud', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -779,12 +788,14 @@ export default function App() {
             // 2. العبادات الأساسية والقرآن الكريم
             { id: 'prayer', label: t.nav.prayer, icon: Clock },
             { id: 'quran', label: t.nav.quran, icon: BookOpen },
+            { id: 'qalun', label: t.nav.qalun, icon: BookMarked },
             { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
             // 3. العقيدة والحديث والفقه والمتون
             { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
             { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
+            { id: 'arbaeen', label: t.nav.arbaeen, icon: BookText },
             { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
             { id: 'finance', label: t.nav.finance, icon: BookMarked },
             { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
@@ -793,15 +804,18 @@ export default function App() {
             { id: 'sarf', label: t.nav.sarf, icon: Layers },
             { id: 'balaghah', label: t.nav.balaghah, icon: Feather },
             { id: 'arud', label: t.nav.arud, icon: Music },
-            // 5. الفرق والمذاهب والتراث الإسلامي
+            // 5. السيرة والأنبياء والفرق والتراث الإسلامي
+            { id: 'seerah', label: t.nav.seerah, icon: Compass },
+            { id: 'prophets', label: t.nav.prophets, icon: Star },
             { id: 'sects', label: t.nav.sects, icon: History },
             { id: 'shrines', label: t.nav.shrines, icon: Landmark },
             // 6. الأدوات والخدمات
             { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'mosques', label: t.nav.mosques, icon: MapPin },
             { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
-            { id: 'ai', label: t.nav.ai, icon: BotIcon },
+            { id: 'ai', label: t.nav.ai, icon: Search },
             { id: 'contact', label: t.nav.contact, icon: MessageCircle },
+            { id: 'about', label: t.nav.about, icon: Info },
             { id: 'settings', label: t.nav.settings, icon: Settings },
           ].map((tab: { id: string; label: string; icon: any; badge?: number }) => {
             const Icon = tab.icon;
@@ -909,11 +923,11 @@ export default function App() {
             {/* Developer Note on Cloudflare & GitHub Hosting & Sustainability */}
             <div className={`p-5 rounded-2xl ${darkMode ? 'bg-emerald-950/80 border border-emerald-700/60' : 'bg-emerald-50 border border-emerald-200'} shadow-md relative overflow-hidden`}>
               <div className="flex items-start gap-3.5">
-                <div className="p-2.5 bg-amber-500/25 text-amber-500 rounded-xl shrink-0 mt-0.5 border border-amber-500/35">
+                <div className={`p-2.5 bg-amber-500/25 ${darkMode ? 'text-amber-300' : 'text-amber-700'} rounded-xl shrink-0 mt-0.5 border border-amber-500/35`}>
                   <ShieldCheck className="w-6 h-6" />
                 </div>
                 <div className="space-y-1.5">
-                  <h4 className="font-bold text-amber-600 dark:text-amber-400 text-base">
+                  <h4 className={`font-bold text-base ${darkMode ? 'text-amber-300' : 'text-amber-800'}`}>
                     {isArabic ? 'رسالة أمان واستدامة التطبيق (صدقة جارية)' : 'Application Sustainability & Security Note'}
                   </h4>
                   <p className={`text-xs sm:text-sm leading-relaxed ${darkMode ? 'text-emerald-100/90' : 'text-emerald-900/90'}`}>
@@ -1229,6 +1243,11 @@ export default function App() {
           </div>
         )}
 
+        {/* ================= TUNISIAN QALUN MUSHAF TAB ================= */}
+        {activeTab === 'qalun' && (
+          <MushafQalunTab isArabic={isArabic} darkMode={darkMode} />
+        )}
+
         {/* ================= ADHKAR & TASBIH TAB ================= */}
         {activeTab === 'adhkar' && (
           <div className="space-y-6">
@@ -1518,6 +1537,45 @@ export default function App() {
           />
         )}
 
+        {/* ================= 40 HADITH NAWAWI TAB ================= */}
+        {activeTab === 'arbaeen' && (
+          <ArbaeenTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= PROPHETIC SEERAH TAB ================= */}
+        {activeTab === 'seerah' && (
+          <SeerahTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= STORIES OF THE PROPHETS TAB ================= */}
+        {activeTab === 'prophets' && (
+          <ProphetsTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
         {/* ================= BALAGHAH (ARABIC RHETORIC) TAB ================= */}
         {activeTab === 'balaghah' && (
           <BalaghahTab
@@ -1588,66 +1646,9 @@ export default function App() {
           />
         )}
 
-        {/* ================= MUSLIM AI ASSISTANT TAB ================= */}
+        {/* ================= GOOGLE TOPIC SEARCH TAB ================= */}
         {activeTab === 'ai' && (
-          <div className="space-y-6 max-w-4xl mx-auto">
-            <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-xl flex flex-col h-[600px]`}>
-              <div className="flex items-center gap-3 border-b pb-4 border-emerald-500/20">
-                <img
-                  src="/icons/icon-192.png"
-                  alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
-                  className="w-10 h-10 rounded-xl border border-amber-400/50 shrink-0"
-                />
-                <div>
-                  <h3 className="text-xl font-bold">
-                    {isArabic ? 'مساعد مسلم الذكي' : 'MUSLIM AI Assistant'}
-                  </h3>
-                  <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
-                    {isArabic
-                      ? `يستند إلى المصادر الموثوقة مع احترام مذهبك المختار (${selectedMadhhabLabel})`
-                      : `Guided by authentic sources respecting your selected Madhhab (${selectedMadhhabLabel})`}
-                  </p>
-                </div>
-              </div>
-
-              {/* Chat Messages */}
-              <div className="flex-1 overflow-y-auto space-y-4 p-4 my-2">
-                {aiMessages.map((msg, idx) => (
-                  <div key={idx} className={`flex ${msg.role === 'user' ? 'justify-end' : 'justify-start'}`}>
-                    <div className={`max-w-lg p-4 rounded-2xl text-sm leading-relaxed ${msg.role === 'user' ? 'bg-amber-500 text-emerald-950 font-medium' : 'bg-emerald-950 border border-emerald-800 text-amber-100'}`}>
-                      {msg.text}
-                    </div>
-                  </div>
-                ))}
-                {aiLoading && (
-                  <div className="flex justify-start">
-                    <div className="p-4 rounded-2xl bg-emerald-950 border border-emerald-800 text-amber-300 text-xs animate-pulse">
-                      {t.ai.thinking}
-                    </div>
-                  </div>
-                )}
-              </div>
-
-              {/* Input Form */}
-              <form onSubmit={handleSendAi} className="flex gap-2 pt-3 border-t border-emerald-500/20">
-                <input
-                  type="text"
-                  value={aiPrompt}
-                  onChange={(e) => setAiPrompt(e.target.value)}
-                  placeholder={t.ai.placeholder}
-                  className="flex-1 px-4 py-3 rounded-xl bg-emerald-950 border border-emerald-800 text-amber-100 placeholder:text-emerald-200/45 text-sm focus:outline-none focus:border-amber-500"
-                />
-                <button
-                  type="submit"
-                  disabled={aiLoading}
-                  className="px-6 py-3 rounded-xl bg-amber-500 text-emerald-950 font-bold hover:bg-amber-400 transition flex items-center gap-2 shrink-0"
-                >
-                  <Send className="w-4 h-4" />
-                  <span>{t.ai.send}</span>
-                </button>
-              </form>
-            </div>
-          </div>
+          <GoogleSearchTab isArabic={isArabic} darkMode={darkMode} lang={lang} />
         )}
 
         {/* ================= CONTACT DEVELOPER TAB ================= */}
@@ -1655,53 +1656,21 @@ export default function App() {
           <ContactDeveloperTab isArabic={isArabic} darkMode={darkMode} />
         )}
 
+        {/* ================= ABOUT SYSTEM TAB ================= */}
+        {activeTab === 'about' && (
+          <AboutSystemTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            aboutBody={t.settings.aboutBody}
+            fiqhDisclaimer={t.settings.fiqhDisclaimer}
+          />
+        )}
+
         {/* ================= SETTINGS TAB ================= */}
         {activeTab === 'settings' && (
           <div className="space-y-6 max-w-2xl mx-auto">
             <div className={`p-6 rounded-2xl ${darkMode ? 'bg-emerald-900/60 border border-emerald-800' : 'bg-white border border-emerald-100'} shadow-md space-y-6`}>
               <h2 className="text-2xl font-bold border-b pb-3 border-emerald-500/20">{t.settings.title}</h2>
-
-              {/* About & Sadaqah Jariyah Card */}
-              <div className="p-5 rounded-2xl bg-emerald-950 border border-amber-500/40 space-y-3 text-sm">
-                <div className="flex flex-wrap justify-between items-center gap-3">
-                  <div className="flex items-center gap-3">
-                    <img
-                      src="/icons/icon-192.png"
-                      alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
-                      className="w-10 h-10 rounded-xl border border-amber-400/50 shrink-0"
-                    />
-                    <div className="flex items-center gap-2 flex-wrap">
-                      <span className="font-bold text-amber-400 text-lg">
-                        {isArabic ? 'نظام المسلم' : 'MUSLIM OS'}
-                      </span>
-                      <span className="text-amber-200/90 text-xs font-bold px-2 py-0.5 rounded bg-emerald-900 border border-emerald-700" dir={isArabic ? 'ltr' : 'rtl'}>
-                        {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
-                      </span>
-                    </div>
-                  </div>
-                  <span className="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30" dir="ltr">
-                    {isArabic ? 'v2.5.0 Pro (30 ديسمبر 2026)' : 'v2.5.0 Pro (30 Dec 2026)'}
-                  </span>
-                </div>
-                <p className="text-gray-200 leading-relaxed text-xs">
-                  {t.settings.aboutBody}
-                </p>
-                <div className="pt-2 border-t border-emerald-800 flex flex-col gap-1 text-xs text-amber-300">
-                  <span className="font-semibold text-start">
-                    <span dir="ltr">Dev by Elayba Nizar-Tunisia</span>
-                  </span>
-                  <span>
-                    <strong>{isArabic ? 'الترخيص:' : 'License:'}</strong>{' '}
-                    {isArabic
-                      ? 'مفتوح المصدر • صدقة جارية مجانية لوجه الله'
-                      : 'Open Source / Free Sadaqah Jariyah'}
-                  </span>
-                </div>
-                <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-100 leading-relaxed flex items-start gap-2">
-                  <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
-                  <span>{t.settings.fiqhDisclaimer}</span>
-                </div>
-              </div>
 
               {/* Dedicated Highlighted Developer WhatsApp Contact Section */}
               <div
@@ -1793,95 +1762,6 @@ export default function App() {
                       : 'Send a Categorized Message by App Section'}
                   </span>
                 </button>
-              </div>
-
-              {/* Prominent Original Developer Attribution & Quranic Warning Notice */}
-              <div
-                className={`p-5 sm:p-6 rounded-2xl border-2 shadow-lg space-y-4 ${
-                  darkMode
-                    ? 'bg-red-950/45 border-amber-400/90 text-amber-50'
-                    : 'bg-amber-50 border-red-500/70 text-emerald-950'
-                }`}
-                data-testid="developer-attribution-warning"
-              >
-                <div className="flex items-start gap-3">
-                  <div
-                    className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
-                      darkMode ? 'bg-red-600/30 text-amber-300' : 'bg-red-100 text-red-700'
-                    }`}
-                    aria-hidden="true"
-                  >
-                    <AlertTriangle className="w-6 h-6" />
-                  </div>
-                  <div className="space-y-1">
-                    <h3
-                      className={`text-base sm:text-lg font-extrabold leading-snug ${
-                        darkMode ? 'text-amber-300' : 'text-red-800'
-                      }`}
-                    >
-                      {isArabic
-                        ? 'تنبيه شرعي وأمانة علمية • حفظ اسم ومعلومات المطور الأصلي'
-                        : 'Integrity & Attribution Notice • Preserve Original Developer Credit'}
-                    </h3>
-                    <p className="text-sm sm:text-base font-bold leading-relaxed">
-                      {isArabic
-                        ? 'أي مطوّر آخر يريد إضافة جزء للتطبيق أو تعديله أو البناء عليه، يجب عليه المحافظة على اسم ومعلومات المطور الأصلي كاملةً (Dev by Elayba Nizar - Tunisia • واتساب: 0021653991109). وإلا فإن ذلك يُعدّ سرقةً وتعدّياً على حق غيره، وإثمها كبير، لأن هذا التطبيق أُنشئ خالصاً لوجه الله تعالى وصدقةً جاريةً للمسلمين.'
-                        : 'Any other developer who wishes to add a section to or build upon this app must preserve the original developer’s name and contact details (Dev by Elayba Nizar - Tunisia • WhatsApp: 0021653991109). Removing or hiding them is considered theft and a grave sin, as this app was created purely for the sake of Allah as a free Sadaqah Jariyah.'}
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className={`p-4 rounded-xl border text-center space-y-4 ${
-                    darkMode
-                      ? 'bg-emerald-950/85 border-amber-400/50 text-amber-200'
-                      : 'bg-white border-amber-400 text-emerald-950'
-                  }`}
-                  dir="rtl"
-                >
-                  <div className="space-y-1.5">
-                    <p className="font-arabic text-lg sm:text-xl font-bold leading-loose">
-                      ﴿لَا تَحْسَبَنَّ الَّذِينَ يَفْرَحُونَ بِمَا أَتَوا وَّيُحِبُّونَ أَن يُحْمَدُوا بِمَا لَمْ يَفْعَلُوا فَلَا تَحْسَبَنَّهُم بِمَفَازَةٍ مِّنَ الْعَذَابِ ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ﴾
-                    </p>
-                    <p
-                      className={`text-xs font-bold ${
-                        darkMode ? 'text-amber-300/90' : 'text-red-800'
-                      }`}
-                    >
-                      [سورة آل عمران: الآية ١٨٨ — في وعيد من ينسب لنفسه عمل غيره]
-                    </p>
-                  </div>
-
-                  <div
-                    className={`pt-3 border-t space-y-1.5 ${
-                      darkMode ? 'border-amber-400/25' : 'border-amber-300'
-                    }`}
-                  >
-                    <p className="font-arabic text-lg sm:text-xl font-bold leading-loose">
-                      ﴿وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا جَزَاءً بِمَا كَسَبَا نَكَالًا مِّنَ اللَّهِ ۗ وَاللَّهُ عَزِيزٌ حَكِيمٌ﴾
-                    </p>
-                    <p
-                      className={`text-xs font-bold ${
-                        darkMode ? 'text-amber-300/90' : 'text-red-800'
-                      }`}
-                    >
-                      [سورة المائدة: الآية ٣٨ — في عظم جرم السرقة]
-                    </p>
-                  </div>
-                </div>
-
-                <div
-                  className={`pt-2 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-bold ${
-                    darkMode
-                      ? 'border-amber-400/30 text-amber-200'
-                      : 'border-red-300 text-emerald-900'
-                  }`}
-                >
-                  <span dir="ltr">Dev by Elayba Nizar - Tunisia</span>
-                  <span dir="ltr" className="font-mono">
-                    WhatsApp: 0021653991109
-                  </span>
-                </div>
               </div>
 
               <div className="space-y-4">

@@ -1,0 +1,167 @@
+import React from 'react';
+import { AlertTriangle, Info, ShieldCheck } from 'lucide-react';
+
+interface AboutSystemTabProps {
+  isArabic: boolean;
+  darkMode: boolean;
+  aboutBody: string;
+  fiqhDisclaimer: string;
+}
+
+export default function AboutSystemTab({
+  isArabic,
+  darkMode,
+  aboutBody,
+  fiqhDisclaimer,
+}: AboutSystemTabProps) {
+  const cardBg = darkMode
+    ? 'bg-emerald-900/60 border border-emerald-800'
+    : 'bg-white border border-emerald-100';
+  const amberText = darkMode ? 'text-amber-300' : 'text-amber-800';
+
+  return (
+    <div className="space-y-6 max-w-3xl mx-auto" data-testid="about-system-tab">
+      <div className={`p-6 rounded-2xl ${cardBg} shadow-md space-y-6`}>
+        <h2 className="text-2xl font-bold border-b pb-3 border-emerald-500/20 flex items-center gap-2.5">
+          <Info className={`w-6 h-6 shrink-0 ${amberText}`} />
+          <span>{isArabic ? 'التعريف بالنظام' : 'About System'}</span>
+        </h2>
+
+        {/* About & Sadaqah Jariyah Card (moved from Settings) */}
+        <div className="p-5 rounded-2xl bg-emerald-950 border border-amber-500/40 space-y-3 text-sm">
+          <div className="flex flex-wrap justify-between items-center gap-3">
+            <div className="flex items-center gap-3">
+              <img
+                src="/icons/icon-192.png"
+                alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
+                className="w-10 h-10 rounded-xl border border-amber-400/50 shrink-0"
+              />
+              <div className="flex items-center gap-2 flex-wrap">
+                <span className="font-bold text-amber-400 text-lg">
+                  {isArabic ? 'نظام المسلم' : 'MUSLIM OS'}
+                </span>
+                <span
+                  className="text-amber-200/90 text-xs font-bold px-2 py-0.5 rounded bg-emerald-900 border border-emerald-700"
+                  dir={isArabic ? 'ltr' : 'rtl'}
+                >
+                  {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
+                </span>
+              </div>
+            </div>
+            <span
+              className="text-xs px-2.5 py-1 rounded bg-amber-500/20 text-amber-300 border border-amber-500/30"
+              dir={isArabic ? 'rtl' : 'ltr'}
+            >
+              {isArabic ? 'الإصدار 2.5.0 Pro (30 ديسمبر 2026)' : 'v2.5.0 Pro (30 Dec 2026)'}
+            </span>
+          </div>
+          <p className="text-gray-200 leading-relaxed text-xs sm:text-sm">{aboutBody}</p>
+          <div className="pt-2 border-t border-emerald-800 flex flex-col gap-1 text-xs text-amber-300">
+            <span className="font-semibold text-start">
+              <span dir="ltr">Dev by Elayba Nizar-Tunisia</span>
+            </span>
+            <span>
+              <strong>{isArabic ? 'الترخيص:' : 'License:'}</strong>{' '}
+              {isArabic
+                ? 'مفتوح المصدر • صدقة جارية مجانية لوجه الله'
+                : 'Open Source / Free Sadaqah Jariyah'}
+            </span>
+          </div>
+          <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-100 leading-relaxed flex items-start gap-2">
+            <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <span>{fiqhDisclaimer}</span>
+          </div>
+        </div>
+
+        {/* Prominent Original Developer Attribution & Quranic Warning Notice (moved from Settings) */}
+        <div
+          className={`p-5 sm:p-6 rounded-2xl border-2 shadow-lg space-y-4 ${
+            darkMode
+              ? 'bg-red-950/45 border-amber-400/90 text-amber-50'
+              : 'bg-amber-50 border-red-500/70 text-emerald-950'
+          }`}
+          data-testid="developer-attribution-warning"
+        >
+          <div className="flex items-start gap-3">
+            <div
+              className={`w-11 h-11 rounded-xl flex items-center justify-center shrink-0 ${
+                darkMode ? 'bg-red-600/30 text-amber-300' : 'bg-red-100 text-red-700'
+              }`}
+              aria-hidden="true"
+            >
+              <AlertTriangle className="w-6 h-6" />
+            </div>
+            <div className="space-y-1">
+              <h3
+                className={`text-base sm:text-lg font-extrabold leading-snug ${
+                  darkMode ? 'text-amber-300' : 'text-red-800'
+                }`}
+              >
+                {isArabic
+                  ? 'تنبيه شرعي وأمانة علمية • حفظ اسم ومعلومات المطور الأصلي'
+                  : 'Integrity & Attribution Notice • Preserve Original Developer Credit'}
+              </h3>
+              <p className="text-sm sm:text-base font-bold leading-relaxed">
+                {isArabic
+                  ? 'أي مطوّر آخر يريد إضافة جزء للتطبيق أو تعديله أو البناء عليه، يجب عليه المحافظة على اسم ومعلومات المطور الأصلي كاملةً (Dev by Elayba Nizar - Tunisia • واتساب: 0021653991109). وإلا فإن ذلك يُعدّ سرقةً وتعدّياً على حق غيره، وإثمها كبير، لأن هذا التطبيق أُنشئ خالصاً لوجه الله تعالى وصدقةً جاريةً للمسلمين.'
+                  : 'Any other developer who wishes to add a section to or build upon this app must preserve the original developer’s name and contact details (Dev by Elayba Nizar - Tunisia • WhatsApp: 0021653991109). Removing or hiding them is considered theft and a grave sin, as this app was created purely for the sake of Allah as a free Sadaqah Jariyah.'}
+              </p>
+            </div>
+          </div>
+
+          <div
+            className={`p-4 rounded-xl border text-center space-y-4 ${
+              darkMode
+                ? 'bg-emerald-950/85 border-amber-400/50 text-amber-200'
+                : 'bg-white border-amber-400 text-emerald-950'
+            }`}
+            dir="rtl"
+          >
+            <div className="space-y-1.5">
+              <p className="font-arabic text-lg sm:text-xl font-bold leading-loose">
+                ﴿لَا تَحْسَبَنَّ الَّذِينَ يَفْرَحُونَ بِمَا أَتَوا وَّيُحِبُّونَ أَن يُحْمَدُوا بِمَا لَمْ يَفْعَلُوا فَلَا تَحْسَبَنَّهُم بِمَفَازَةٍ مِّنَ الْعَذَابِ ۖ وَلَهُمْ عَذَابٌ أَلِيمٌ﴾
+              </p>
+              <p
+                className={`text-xs font-bold ${
+                  darkMode ? 'text-amber-300/90' : 'text-red-800'
+                }`}
+              >
+                [سورة آل عمران: الآية ١٨٨ — في وعيد من ينسب لنفسه عمل غيره]
+              </p>
+            </div>
+
+            <div
+              className={`pt-3 border-t space-y-1.5 ${
+                darkMode ? 'border-amber-400/25' : 'border-amber-300'
+              }`}
+            >
+              <p className="font-arabic text-lg sm:text-xl font-bold leading-loose">
+                ﴿وَالسَّارِقُ وَالسَّارِقَةُ فَاقْطَعُوا أَيْدِيَهُمَا جَزَاءً بِمَا كَسَبَا نَكَالًا مِّنَ اللَّهِ ۗ وَاللَّهُ عَزِيزٌ حَكِيمٌ﴾
+              </p>
+              <p
+                className={`text-xs font-bold ${
+                  darkMode ? 'text-amber-300/90' : 'text-red-800'
+                }`}
+              >
+                [سورة المائدة: الآية ٣٨ — في عظم جرم السرقة]
+              </p>
+            </div>
+          </div>
+
+          <div
+            className={`pt-2 border-t flex flex-wrap items-center justify-between gap-2 text-xs font-bold ${
+              darkMode
+                ? 'border-amber-400/30 text-amber-200'
+                : 'border-red-300 text-emerald-900'
+            }`}
+          >
+            <span dir="ltr">Dev by Elayba Nizar - Tunisia</span>
+            <span dir="ltr" className="font-mono">
+              WhatsApp: 0021653991109
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

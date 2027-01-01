@@ -15,6 +15,9 @@ export type AppSectionId =
   | 'fasting'
   | 'finance'
   | 'knowledge'
+  | 'arbaeen'
+  | 'seerah'
+  | 'prophets'
   | 'shrines';
 
 export type NoteCategory =
@@ -33,6 +36,9 @@ export type NoteCategory =
   | 'adhkar'
   | 'finance'
   | 'knowledge'
+  | 'arbaeen'
+  | 'seerah'
+  | 'prophets'
   | 'shrines'
   | 'general';
 
@@ -119,12 +125,12 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
   },
   {
     id: 'knowledge',
-    labelEn: 'Hadith & Learning',
-    labelAr: 'الحديث والمعرفة',
-    shortEn: 'Hadith',
-    shortAr: 'الحديث والمعرفة',
-    syncTitleEn: 'Synced Study & Hadith Notes',
-    syncTitleAr: 'ملاحظات وتذكيرات طلب العلم والحديث',
+    labelEn: 'Hadith Section',
+    labelAr: 'قسم الأحاديث',
+    shortEn: 'Hadith Section',
+    shortAr: 'قسم الأحاديث',
+    syncTitleEn: 'Synced Hadith Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات قسم الأحاديث',
   },
   {
     id: 'tajweed',
@@ -206,6 +212,33 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'العروض',
     syncTitleEn: 'Synced Arud & Metrics Notes',
     syncTitleAr: 'ملاحظات وتذكيرات علم العروض',
+  },
+  {
+    id: 'arbaeen',
+    labelEn: '40 Hadith Nawawi & Memorization',
+    labelAr: 'الأربعين النووية وشروحها وحفظها',
+    shortEn: '40 Nawawi',
+    shortAr: 'الأربعين النووية',
+    syncTitleEn: 'Synced 40 Nawawi Memorization Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات حفظ الأربعين النووية',
+  },
+  {
+    id: 'seerah',
+    labelEn: 'Prophetic Seerah',
+    labelAr: 'السيرة النبوية الشريفة',
+    shortEn: 'Seerah',
+    shortAr: 'السيرة النبوية',
+    syncTitleEn: 'Synced Prophetic Seerah Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات السيرة النبوية',
+  },
+  {
+    id: 'prophets',
+    labelEn: 'Stories of the Prophets',
+    labelAr: 'قصص الأنبياء والعبر',
+    shortEn: 'Prophets',
+    shortAr: 'قصص الأنبياء',
+    syncTitleEn: 'Synced Stories of the Prophets Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات قصص الأنبياء',
   },
   {
     id: 'shrines',
@@ -612,6 +645,56 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'rhetoric',
       'metaphor',
       'simile',
+    ],
+  },
+  {
+    section: 'arbaeen',
+    keywords: [
+      'اربعين',
+      'الأربعين النووية',
+      'النووية',
+      'حفظ حديث',
+      'جامع العلوم والحكم',
+      'arbaeen',
+      'nawawi',
+      '40 hadith',
+    ],
+  },
+  {
+    section: 'seerah',
+    keywords: [
+      'سيره',
+      'سيرة نبوية',
+      'غزوة',
+      'بدر',
+      'احد',
+      'الخندق',
+      'الحديبية',
+      'فتح مكة',
+      'حجة الوداع',
+      'الهجرة',
+      'seerah',
+      'sira',
+      'biography',
+    ],
+  },
+  {
+    section: 'prophets',
+    keywords: [
+      'قصص الانبياء',
+      'قصة نبي',
+      'آدم',
+      'نوح',
+      'ابراهيم',
+      'موسى',
+      'عيسى',
+      'يوسف',
+      'سليمان',
+      'داود',
+      'يونس',
+      'ايوب',
+      'prophets',
+      'stories of prophets',
     ],
   },
   {
