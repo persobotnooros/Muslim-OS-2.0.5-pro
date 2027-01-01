@@ -22,15 +22,68 @@ export const db = getFirestore(app, (firebaseConfig as any).firestoreDatabaseId 
 export const auth = getAuth(app);
 const googleProvider = new GoogleAuthProvider();
 
+export enum OperationType {
+  CREATE = 'create',
+  UPDATE = 'update',
+  DELETE = 'delete',
+  LIST = 'list',
+  GET = 'get',
+  WRITE = 'write',
+}
+
+export interface FirestoreErrorInfo {
+  error: string;
+  operationType: OperationType;
+  path: string | null;
+  authInfo: {
+    userId?: string | null;
+    email?: string | null;
+    emailVerified?: boolean | null;
+    isAnonymous?: boolean | null;
+    tenantId?: string | null;
+    providerInfo?: {
+      providerId?: string | null;
+      email?: string | null;
+    }[];
+  };
+}
+
+export function handleFirestoreError(error: unknown, operationType: OperationType, path: string | null): never {
+  const errInfo: FirestoreErrorInfo = {
+    error: error instanceof Error ? error.message : String(error),
+    authInfo: {
+      userId: auth.currentUser?.uid,
+      email: auth.currentUser?.email,
+      emailVerified: auth.currentUser?.emailVerified,
+      isAnonymous: auth.currentUser?.isAnonymous,
+      tenantId: auth.currentUser?.tenantId,
+      providerInfo: auth.currentUser?.providerData?.map(provider => ({
+        providerId: provider.providerId,
+        email: provider.email,
+      })) || []
+    },
+    operationType,
+    path
+  };
+  console.error('Firestore Error: ', JSON.stringify(errInfo));
+  throw new Error(JSON.stringify(errInfo));
+}
+
 export async function testFirestoreConnection(): Promise<boolean> {
   try {
     await getDocFromServer(doc(db, 'test', 'connection'));
     return true;
-  } catch (err) {
-    // If test/connection doc doesn't exist, permission denied or offline still indicates connectivity or Firestore responsiveness
+  } catch (error) {
+    if (error instanceof Error && error.message.includes('the client is offline')) {
+      console.warn('Firebase configuration or internet offline.');
+      return false;
+    }
     return true;
   }
 }
+
+// Initial connection test on boot
+testFirestoreConnection();
 
 export async function signInWithGoogle(): Promise<User | null> {
   try {
@@ -48,6 +101,7 @@ export async function logoutUser(): Promise<void> {
 
 export async function saveUserSettingsToCloud(userId: string, settings: { cityName: string; madhhab: string; lang: string; darkMode: boolean }) {
   if (!userId) return;
+  const path = `users/${userId}/settings/preferences`;
   try {
     const ref = doc(db, 'users', userId, 'settings', 'preferences');
     await setDoc(ref, {
@@ -59,12 +113,13 @@ export async function saveUserSettingsToCloud(userId: string, settings: { cityNa
       updatedAt: serverTimestamp()
     }, { merge: true });
   } catch (err) {
-    console.error('Error saving settings to cloud:', err);
+    handleFirestoreError(err, OperationType.WRITE, path);
   }
 }
 
 export async function loadUserSettingsFromCloud(userId: string): Promise<any | null> {
   if (!userId) return null;
+  const path = `users/${userId}/settings/preferences`;
   try {
     const ref = doc(db, 'users', userId, 'settings', 'preferences');
     const snap = await getDoc(ref);
@@ -73,13 +128,13 @@ export async function loadUserSettingsFromCloud(userId: string): Promise<any | n
     }
     return null;
   } catch (err) {
-    console.error('Error loading settings from cloud:', err);
-    return null;
+    handleFirestoreError(err, OperationType.GET, path);
   }
 }
 
 export async function saveUserProgressToCloud(userId: string, dataType: string, payload: any) {
   if (!userId) return;
+  const path = `users/${userId}/progress/${dataType}`;
   try {
     const ref = doc(db, 'users', userId, 'progress', dataType);
     await setDoc(ref, {
@@ -89,12 +144,13 @@ export async function saveUserProgressToCloud(userId: string, dataType: string, 
       updatedAt: serverTimestamp()
     }, { merge: true });
   } catch (err) {
-    console.error('Error saving progress to cloud:', err);
+    handleFirestoreError(err, OperationType.WRITE, path);
   }
 }
 
 export async function loadUserProgressFromCloud(userId: string, dataType: string): Promise<any | null> {
   if (!userId) return null;
+  const path = `users/${userId}/progress/${dataType}`;
   try {
     const ref = doc(db, 'users', userId, 'progress', dataType);
     const snap = await getDoc(ref);
@@ -104,7 +160,6 @@ export async function loadUserProgressFromCloud(userId: string, dataType: string
     }
     return null;
   } catch (err) {
-    console.error('Error loading progress from cloud:', err);
-    return null;
+    handleFirestoreError(err, OperationType.GET, path);
   }
 }

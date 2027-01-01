@@ -37,7 +37,6 @@ const VALID_SCHOOL_IDS = new Set<FiqhSchoolId>([
   'maliki',
   'shafii',
   'hanbali',
-  'jafari',
 ]);
 
 function normalizeSchoolFilter(m: string): FiqhSchoolId | 'all' {
@@ -119,8 +118,8 @@ export default function FiqhTab({
             </div>
             <p className={`text-xs sm:text-sm ${mutedText}`}>
               {isArabic
-                ? `مرجع مقارن موثّق (${FIQH_TOPICS.length} مسألة أساسية) في الطهارة والصلاة والزكاة والصيام والحج والمعاملات والأسرة وفق المذاهب الخمسة المعتمدة`
-                : `Documented comparative guide (${FIQH_TOPICS.length} core issues) across Purification, Prayer, Zakat, Fasting, Hajj, Contracts & Family across 5 classical schools`}
+                ? `مرجع مقارن موثّق (${FIQH_TOPICS.length} مسألة أساسية) في الطهارة والصلاة والزكاة والصيام والحج والمعاملات والأسرة وفق المذاهب الأربعة المعتمدة`
+                : `Documented comparative guide (${FIQH_TOPICS.length} core issues) across Purification, Prayer, Zakat, Fasting, Hajj, Contracts & Family across 4 classical schools`}
             </p>
           </div>
 
@@ -163,7 +162,7 @@ export default function FiqhTab({
               }`}
             >
               {schoolView === 'all' && <Check className="w-3.5 h-3.5" />}
-              <span>{isArabic ? 'مقارنة المذاهب الخمسة' : 'Compare All 5 Madhhabs'}</span>
+              <span>{isArabic ? 'مقارنة المذاهب الأربعة' : 'Compare All 4 Madhhabs'}</span>
             </button>
 
             {FIQH_SCHOOLS.map((school) => {
@@ -276,14 +275,14 @@ export default function FiqhTab({
             <>
               <strong className="text-amber-500">أمانة النقل العلمي: </strong>
               تعرض هذه المسائل <strong>ملخصات موثّقة للأقوال المعتمدة والمشهورة</strong> من أمهات كتب
-              المذاهب الخمسة مع ذكر المصدر لكل قول، دون اجتهاد شخصي أو ترجيح أو اختلاق، وتُنصح
+              المذاهب الأربعة مع ذكر المصدر لكل قول، دون اجتهاد شخصي أو ترجيح أو اختلاق، وتُنصح
               في النوازل الخاصة والفتوى الفردية بمراجعة أهل العلم المعتمدين في مذهبك.
             </>
           ) : (
             <>
               <strong className="text-amber-500">Source Integrity Notice: </strong>
               Each entry summarizes established <strong>mu’tamad / prevailing rulings</strong> cited
-              directly from classical reference manuals across all five schools, with no personal
+              directly from classical reference manuals across all four schools, with no personal
               ijtihad or invented rulings. Consult qualified scholars for specific personal fatwas.
             </>
           )}

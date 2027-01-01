@@ -1,4 +1,4 @@
-export type FiqhSchoolId = 'hanafi' | 'maliki' | 'shafii' | 'hanbali' | 'jafari';
+export type FiqhSchoolId = 'hanafi' | 'maliki' | 'shafii' | 'hanbali';
 
 export type FiqhCategory =
   | 'taharah'
@@ -84,17 +84,6 @@ export const FIQH_SCHOOLS: FiqhSchoolMeta[] = [
     methodologyAr: 'يقف بقوة مع النصوص المرفوعة وأقوال الصحابة ولا يلجأ للقياس إلا عند الضرورة مع سعة في باب الشروط والعقود.',
     methodologyEn: 'Closely adheres to primary Quran/Sunnah texts and Sahabah rulings; broad validity in contracts.',
   },
-  {
-    id: 'jafari',
-    nameAr: 'المذهب الجعفري الاثنا عشري',
-    nameEn: 'Twelver Ja’fari Madhhab',
-    founderAr: 'الإمام جعفر بن محمد الصادق (ت ١٤٨ هـ)',
-    founderEn: 'Imam Ja’far al-Sadiq (d. 148 AH)',
-    keyBooksAr: 'شرائع الإسلام للمحقق الحلي • جواهر الكلام للنجفي • العروة الوثقى • منهاج الصالحين',
-    keyBooksEn: 'Shara’i al-Islam, Jawahir al-Kalam, Al-Urwah al-Wuthqa, Minhaj al-Salihin',
-    methodologyAr: 'يعتمد على الكتاب والسنة النبوية المروية عن طريق أئمة أهل البيت والعقل والإجماع الكاشف.',
-    methodologyEn: 'Relies on Quran, Sunnah transmitted via Ahl al-Bayt, reasoned intellect (Aql), and Ijma’.',
-  },
 ];
 
 export const FIQH_CATEGORIES: Array<{ id: FiqhCategory | 'all'; labelAr: string; labelEn: string }> = [
@@ -146,13 +135,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الماء إما مطلق (جاري، كُرّ، قليل، مطر، بئر) أو مضاف (لا يرفع الحدث ولا الخبث). الماء الكُرّ (نحو ٣٨٤ لتراً أو ٣٦ شبراً مكعباً في المشهور) والجاري والمطر لا ينجس إلا بالتغير؛ أما القليل فينجس بمجرد ملاقاة النجاسة على المشهور.',
-        rulingEn: 'Absolute vs. added water. Kurr water (~384 L), running water, and rain remain pure unless altered; small still water (less than Kurr) becomes impure on contact in the prevailing view.',
-        sourceBookAr: 'شرائع الإسلام والعروة الوثقى',
-        sourceBookEn: 'Shara’i al-Islam & Al-Urwah al-Wuthqa',
-      },
     },
   },
   {
@@ -192,13 +174,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: '6 pillars: face (including mouth/nose rinse), arms, entire head with ears, feet, strict order, continuity; Niyyah is a condition and Basmalah is obligatory when remembered.',
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الوضوء غسلتان ومسحتان: غسل الوجه طولاً وعرضاً، وغسل اليدين من المرفقين إلى أطراف الأصابع نُزولاً، ثم مسح مقدم الرأس وظاهر القدمين إلى الكعبين (قبة القدم) ببلل ماء الوضوء لا بماء جديد، مع النية والترتيب والموالاة والمباشرة.',
-        rulingEn: 'Two washes (face, arms top-down) and two wipes (front of head and tops of feet to the arch/instep) using remaining Wudu wetness, plus Niyyah, order, and continuity.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },
@@ -240,13 +215,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'الروض المربع والمغني',
         sourceBookEn: 'Al-Rawd al-Murbi’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'ينتقض بالبول والغائط والريح والنوم الغالب على السمع والبصر معاً وكل ما يزيل العقل (كالإغماء والسكر) والاستحاضة. ولا ينتقض بلمس المرأة ولا بخروج الدم من الجرح ولا بالقيء ولا بلحم الإبل.',
-        rulingEn: 'Broken by bodily discharges, sleep overcoming both hearing and sight, loss of consciousness, and Istihadah; NOT by skin touch, wound blood, vomit, or camel meat.',
-        sourceBookAr: 'العروة الوثقى ومنهاج الصالحين',
-        sourceBookEn: 'Al-Urwah al-Wuthqa & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -286,13 +254,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Ghusl requires mouth/nose rinse and whole body. Tayammum is 1 strike (face and hands to wrists). Khuff and thick socks wipe valid (1/3 days).',
         sourceBookAr: 'زاد المستقنع وكشاف القناع',
         sourceBookEn: 'Zad al-Mustaqni’ & Kashshaf al-Qina’',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الغسل ترتيبي (الرأس والرقبة، ثم الجانب الأيمن فالأيسر) أو ارتماسي مع النية (ولا يجب المضمضة والاستنشاق). والتيمم ضربة واحدة للجبهة وظاهر الكفين إلى الزندين. ولا يُجزئ المسح على الخفين في الوضوء بل يجب المسح على البشرة إلا عند التقية أو الجبيرة والضرورة.',
-        rulingEn: 'Ghusl is sequential (head/neck, right side, left side) or immersion. Tayammum is 1 strike to forehead and backs of hands. Wiping over Khuff is invalid in Wudu except under necessity/Taqiyyah or medical splint.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },
@@ -336,13 +297,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والروض المربع',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Rawd al-Murbi’',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الواجبات أحد عشر: خمسة منها أركان تبطل الصلاة بزيادتها أو نقصانها ولو سهواً (النية، تكبيرة الإحرام، القيام حال التكبير والمتصل بالركوع، الركوع، السجدتان معاً في الركعة الواحدة). والبقية غير أركان (كالقراءة والذكر والتشهد والتسليم والترتيب والموالاة) فلا تبطل بتركها سهواً.',
-        rulingEn: '11 obligations, 5 of which are Arkan (invalidating prayer even by error if omitted or added): Niyyah, Takbir, standing at Takbir/pre-Ruku, Ruku, and both Sujuds together.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -382,13 +336,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Asr from 1× shadow until sunset (preferred until yellowing). Maghrib until red dusk ends; Isha preferred to first third of night.',
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الظهر والعصر مشتركتان بين الزوال والغروب (مع اختصاص أول الوقت بالظهر وآخره بالعصر قدر أدائها). والمغرب والعشاء مشتركتان من المغرب الشرعي (زوال الحمرة المشرقية لا مجرد استتار القرص) إلى منتصف الليل الشرعي اختياراً.',
-        rulingEn: 'Dhuhr/Asr share midday-to-sunset; Maghrib/Isha share true dusk (disappearance of eastern redness) to Islamic midnight.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },
@@ -430,13 +377,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'كشاف القناع وزاد المستقنع',
         sourceBookEn: 'Kashshaf al-Qina’ & Zad al-Mustaqni’',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'البسملة جزء من كل سورة عدا التوبة ويجب الجهر بها في الجهرية ويستحب في السرية. تسقط القراءة عن المأموم في الركعتين الأوليين فقط. ويحرم قول «آمين» عمداً في الصلاة. ويجب إرسال اليدين ويحرم التكتف (التكفير) عمداً.',
-        rulingEn: 'Basmalah mandatory and aloud; follower omits recitation in first 2 rak’ahs; saying "Amin" invalidates prayer; hands hang at sides (Sadl).',
-        sourceBookAr: 'جواهر الكلام ومنهاج الصالحين',
-        sourceBookEn: 'Jawahir al-Kalam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -477,13 +417,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الجماعة مستحبة مؤكدة. والجمعة تجب تخييراً في عصر الغيبة عند توافر خمسة رجال بالإمام (أو سبعة احتياطاً) بدون تعدد في أقل من فرسخ. ويجب القصر في السفر الشرعي (ثمانية فراسخ ≈ ٤٤ كم ذهاباً أو ملفقاً)، ويجوز الجمع بين الظهرين وبين العشاءين مطلقاً في السفر والحضر.',
-        rulingEn: 'Congregation strongly recommended; Jumu’ah optional-obligation (5–7 men min.); Qasr is obligatory at ~44 km; combining Dhuhr/Asr and Maghrib/Isha allowed always.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -523,13 +456,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Witr is Sunnah Mu’akkadah; Qunut in Witr after Ruku (Fajr only during calamities). Sujud al-Sahw generally before Salam (after Salam in specific cases).',
         sourceBookAr: 'المغني والروض المربع',
         sourceBookEn: 'Al-Mughni & Al-Rawd al-Murbi’',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'الوتر ركعة واحدة من نافلة الليل (مستحبة). والقنوت مستحب في الركعة الثانية من كل فريضة ونافلة قبل الركوع. وسجدتا السهو تجبان لأسباب محددة (كالكلام سهواً أو نسيان سجدة أو تشهد) وتُؤدَّيان بعد السلام.',
-        rulingEn: 'Witr is a recommended 1-rak’ah night prayer. Qunut is recommended before Ruku in the 2nd rak’ah of every prayer. Sujud al-Sahw is performed after Salam for specific lapses.',
-        sourceBookAr: 'منهاج الصالحين وشرائع الإسلام',
-        sourceBookEn: 'Minhaj al-Salihin & Shara’i al-Islam',
       },
     },
   },
@@ -573,13 +499,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'لا تجب الزكاة في الذهب والفضة غير المسكوكين (غير النقدين)، ويدخل الفائض السنوي في الخمس (٢٠٪). وتكفي النية الإجمالية للشهر كله أو تجديدها كل ليلة، والإمساك يمتد للمغرب الشرعي.',
-        rulingEn: 'Zakat applies only to coined gold/silver (surplus falls under 20% Khums); monthly or nightly intention is valid; Iftar at true dusk.',
-        sourceBookAr: 'العروة الوثقى وشرائع الإسلام',
-        sourceBookEn: 'Al-Urwah al-Wuthqa & Shara’i al-Islam',
-      },
     },
   },
   {
@@ -619,13 +538,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Food is required for Zakat al-Fitr in standard texts (cash permitted for need by Ibn Taymiyyah); giving Zakat to a single recipient category is valid.',
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'تجب الزكاة في تسعة أعيان فقط (الذهب والفضة المسكوكان، الأنعام الثلاثة، الغلات الأربع: الحنطة والشعير والتمر والزبيب). ويجوز دفع القيمة نقداً في زكاة الفطر (صاع نحو ٣ كجم). ولا يشترط استيعاب الأصناف الثمانية، وما سواها من الأرباح الفائضة فيه الخمس.',
-        rulingEn: 'Zakat covers 9 specific items (coined gold/silver, 3 livestock, 4 crops), while surplus earnings incur Khums. Cash value is valid for Zakat al-Fitr (~3 kg staple).',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },
@@ -667,13 +579,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'يثبت الهلال بالرؤية الشخصية أو شاهدين عدلين أو الشياع أو إكمال العدة. ومن المفطرات الخاصة في المذهب: البقاء على الجنابة والحيض والنفاس عمداً حتى طلوع الفجر، والارتماس بالماء كله (أحوط وجوباً أو كراهة شديدة)، والغبار الغليظ، وتعمّد الكذب على الله ورسوله والأئمة.',
-        rulingEn: 'Requires personal sighting, 2 upright witnesses, or completion of 30 days. Unique breakers include deliberately remaining Junub past Fajr, full head immersion, thick dust, and fabricated attribution to Allah/Prophet.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -713,13 +618,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Sequential Kaffarah only for intentional intercourse (both spouses if willing). Unexcused delay of Qada adds a one-time feeding penalty per missed day.',
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'تجب الكفارة بتعمّد أي مفطر في رمضان، وهي على التخيير (عتق، صيام شهرين متتابعين، إطعام ٦٠ مسكيناً)، وفي الإفطار بالحرام تجب كفارة الجمع على الأحوط. ومن أخّر القضاء بلا عذر حتى رمضان آخر وجبت فدية مُدّ (نحو ٧٥٠ جم) لكل يوم.',
-        rulingEn: 'Kaffarah is optional (choose 1 of 3) for any intentional fast-breaker; combined Kaffarah applies for unlawful acts. Delaying Qada adds a Mud (~750g) Fidyah per day.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },
@@ -763,13 +661,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'حج الإسلام واجب على الفور مرة في العمر، وكذلك العمرة المفردة عند الاستطاعة (إن لم يحج). وحج التمتع هو المتعيّن على النائي (من يبعد أهله عن مكة ١٦ فرسخاً ≈ ٨٨ كم فأكثر)؛ وللتمتع أركان منها: النية بعمرة وحج، الوقوف بعرفة والمشعر، وطواف الحج وصلاته والسعي.',
-        rulingEn: 'Hajj al-Tamattu’ is obligatory for non-residents (~88 km+ from Mecca), immediately upon capability. Core pillars include Niyyah, Arafah, Muzdalifah stay, Tawaf + prayer, and Sa’y.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -809,13 +700,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Marriage contract and proposal forbidden in Ihram. Aqabah stoning from Eid midnight; Tashriq after Zawal (can combine remaining before end of 13th).',
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'لا يجوز تجاوز الميقات دون إحرام أو نذر إحرام قبله. وللإحرام ٢٥ محظوراً تقريباً منها: الصيد، الجماع، الطيب، المخيط للرجل، النظر في المرآة للتزيّن، التظليل للرجل أثناء المسير نهاراً في السفر اختياراً (على المشهور)، وإسالة الدم، والجدال بقول لا والله وبلى والله. والرمي يوم النحر وأيام التشريق من طلوع الشمس إلى الغروب.',
-        rulingEn: 'Forbids ~25 acts including overhead shade for men while traveling by day, mirrors for adornment, blood-drawing, and swearing oaths (Jadl). Stoning allowed sunrise-to-sunset.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },
@@ -859,13 +743,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'زاد المستقنع والمغني',
         sourceBookEn: 'Zad al-Mustaqni’ & Al-Mughni',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'ينعقد البيع بالإيجاب والقبول اللفظي (والمعاطاة تفيد الملك اللازم في المشهور عند المتأخرين). وعلة الربا المعاوضي كون المبيعين مكيلين أو موزونين ومن جنس واحد (ولا يشمل المعدودات). ويثبت خيار المجلس لكل منهما ما لم يتفرقا.',
-        rulingEn: 'Verbal or handover sale transfers ownership. Riba Illah is identical species sold by weight/volume (excludes counted items). Khiyar al-Majlis applies until parting.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -906,13 +783,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         sourceBookAr: 'المغني وزاد المستقنع',
         sourceBookEn: 'Al-Mughni & Zad al-Mustaqni’',
       },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'تستقل البالغة الرشيدة الثيّب بالعقد دون ولي، وفي البكر يُشترط إذن الأب أو الجد على الأشهر احتياطاً. ولا يُشترط الإشهاد في صحة عقد النكاح بل يستحب الإعلان، ولا حدّ لأقل الصداق (ما تمول شرعاً).',
-        rulingEn: 'Previously married adult woman contracts independently (virgin requires father/grandfather permission on prevailing view). Witnesses are NOT required for Nikah validity (unlike divorce). No fixed min. Mahr.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
-      },
     },
   },
   {
@@ -952,13 +822,6 @@ export const FIQH_TOPICS: FiqhTopic[] = [
         rulingEn: 'Standard view counts triple utterance as 3 (Ibn Taymiyyah: counts as 1); no witnesses required; Quru’ = 3 menstrual cycles.',
         sourceBookAr: 'المغني والإنصاف',
         sourceBookEn: 'Al-Mughni & Al-Insaf',
-      },
-      jafari: {
-        schoolId: 'jafari',
-        rulingAr: 'للطلاق شروط صحة صارمة: وقوعه في طهر لم يجامعها فيه، بصيغة صريحة معينة، وبحضور شاهدين رجلين عدلين سامعين، ولا يقع طلاق الغضبان غير القاصد. والطلاق الثلاث بلفظ واحد باطل (أو يقع طلقة واحدة فقط بشروطه). والقرء ثلاثة أطهار.',
-        rulingEn: 'Strict validity rules: purity without intercourse, explicit formula, AND two upright male witnesses present simultaneously. Triple utterance in one phrase never counts as 3. Quru’ = 3 purity periods.',
-        sourceBookAr: 'شرائع الإسلام ومنهاج الصالحين',
-        sourceBookEn: 'Shara’i al-Islam & Minhaj al-Salihin',
       },
     },
   },

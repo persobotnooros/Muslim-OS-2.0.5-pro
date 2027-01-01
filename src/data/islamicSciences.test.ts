@@ -67,9 +67,9 @@ test('Nahw Al-Ajurrumiyyah dataset includes all 26 chapters, 6 groups, verbatim 
   }
 });
 
-test('Fiqh comparative dataset covers all 5 Madhhabs across 18 detailed topics with source books', () => {
-  const schoolIds: FiqhSchoolId[] = ['hanafi', 'maliki', 'shafii', 'hanbali', 'jafari'];
-  assert.equal(FIQH_SCHOOLS.length, 5);
+test('Fiqh comparative dataset covers all 4 Madhhabs across 18 detailed topics with source books', () => {
+  const schoolIds: FiqhSchoolId[] = ['hanafi', 'maliki', 'shafii', 'hanbali'];
+  assert.equal(FIQH_SCHOOLS.length, 4);
   assert.deepEqual(
     FIQH_CATEGORIES.map((c) => c.id),
     ['all', 'taharah', 'salah', 'zakah_siyam', 'hajj', 'muamalat_family']

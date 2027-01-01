@@ -196,8 +196,8 @@ export default function ZakatMawarithTab({
         </div>
         <p className={`text-xs sm:text-sm leading-relaxed ${mutedText}`}>
           {isArabic
-            ? 'مرجع علمي مبوّب ومفصل يضم الآيات القرآنية وتفسيرها حسب أشهر التفاسير (الطبري، ابن كثير، القرطبي، السعدي)، والأحاديث الصحيحة بأرقامها، وجداول الأنصبة والفروض المقدرة، دون اختلاق ودون حاسبة آلية.'
-            : 'Structured scholarly reference featuring exact Quranic verses with major tafsirs (Tabari, Ibn Kathir, Qurtubi, Sa’di), verified hadiths, Nisab & fixed-share tables, and primary classical books — no automated calculator.'}
+            ? 'مرجع علمي مبوّب ومفصل يضم الآيات القرآنية وتفسيرها حسب أشهر التفاسير (الطبري، ابن كثير، القرطبي، السعدي)، والأحاديث الصحيحة بأرقامها، وجداول الأنصبة والفروض المقدرة، وأمهات الكتب المعتمدة.'
+            : 'Structured scholarly reference featuring exact Quranic verses with major tafsirs (Tabari, Ibn Kathir, Qurtubi, Sa’di), verified hadiths, Nisab & fixed-share tables, and primary classical books.'}
         </p>
       </div>
 

@@ -1,5 +1,5 @@
 export interface MadhhabOption {
-  id: 'hanafi' | 'maliki' | 'shafii' | 'hanbali' | 'jafari' | 'general';
+  id: 'hanafi' | 'maliki' | 'shafii' | 'hanbali' | 'general';
   nameEn: string;
   nameAr: string;
   description: string;
@@ -41,13 +41,6 @@ export const MADHHABS: MadhhabOption[] = [
     nameAr: 'المذهب الحنبلي',
     description: 'Founded by Imam Ahmad ibn Hanbal. Strict reliance on Quran, Sunnah, Sahabah statements, and hadith.',
     descriptionAr: 'مذهب الإمام أحمد بن حنبل. يعتمد بشدة على النصوص من القرآن والسنة وأقوال الصحابة.',
-  },
-  {
-    id: 'jafari',
-    nameEn: 'Twelver Ja\'fari School',
-    nameAr: 'المذهب الجعفري الاثنا عشري',
-    description: 'Twelver Shia jurisprudence based on the teachings of Ja\'far al-Sadiq and the Ahl al-Bayt.',
-    descriptionAr: 'الفقه الجعفري الاثنا عشري المستند إلى تعاليم الإمام جعفر الصادق وأهل البيت.',
   },
 ];
 

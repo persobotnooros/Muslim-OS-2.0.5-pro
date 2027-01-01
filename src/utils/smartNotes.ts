@@ -5,8 +5,10 @@ export type AppSectionId =
   | 'tajweed'
   | 'mutun'
   | 'nahw'
+  | 'sarf'
   | 'fiqh'
   | 'aqidah'
+  | 'sects'
   | 'balaghah'
   | 'arud'
   | 'adhkar'
@@ -21,8 +23,10 @@ export type NoteCategory =
   | 'tajweed'
   | 'mutun'
   | 'nahw'
+  | 'sarf'
   | 'fiqh'
   | 'aqidah'
+  | 'sects'
   | 'balaghah'
   | 'arud'
   | 'prayer'
@@ -150,6 +154,15 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     syncTitleAr: 'ملاحظات وتذكيرات النحو والإعراب',
   },
   {
+    id: 'sarf',
+    labelEn: 'Arabic Morphology (Ilm al-Sarf)',
+    labelAr: 'علم الصرف والتصريف',
+    shortEn: 'Sarf',
+    shortAr: 'الصرف',
+    syncTitleEn: 'Synced Sarf & Morphology Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات علم الصرف',
+  },
+  {
     id: 'fiqh',
     labelEn: 'Madhhab Fiqh',
     labelAr: 'الفقه المذهبي المقارن',
@@ -166,6 +179,15 @@ export const SYNCABLE_SECTIONS: SectionMeta[] = [
     shortAr: 'العقيدة',
     syncTitleEn: 'Synced Aqidah & Creed Notes',
     syncTitleAr: 'ملاحظات وتذكيرات علم العقيدة',
+  },
+  {
+    id: 'sects',
+    labelEn: 'Islamic Sects, Schools & Sufism',
+    labelAr: 'الفرق الإسلامية والمذاهب والتصوف',
+    shortEn: 'Sects & Schools',
+    shortAr: 'الفرق والمذاهب',
+    syncTitleEn: 'Synced Islamic Sects & Schools Notes',
+    syncTitleAr: 'ملاحظات وتذكيرات الفرق والمذاهب',
   },
   {
     id: 'balaghah',
@@ -476,6 +498,34 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
     ],
   },
   {
+    section: 'sarf',
+    keywords: [
+      'صرف',
+      'تصريف',
+      'ميزان صرفي',
+      'مجرد',
+      'مزيد',
+      'معتل',
+      'اجوف',
+      'ناقص',
+      'لفيف',
+      'اعلال',
+      'ابدال',
+      'ادغام صرفي',
+      'مصدر',
+      'مشتق',
+      'اسم فاعل',
+      'اسم مفعول',
+      'تصغير',
+      'نسب',
+      'شافية',
+      'لامية الافعال',
+      'sarf',
+      'morphology',
+      'tasrif',
+    ],
+  },
+  {
     section: 'fiqh',
     keywords: [
       'فقه',
@@ -484,7 +534,6 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'مالكي',
       'شافعي',
       'حنبلي',
-      'جعفري',
       'وضوء',
       'طهاره',
       'قنوت',
@@ -494,7 +543,33 @@ const SECTION_KEYWORDS: Array<{ section: Exclude<AppSectionId, 'dashboard'>; key
       'maliki',
       'shafii',
       'hanbali',
-      'jafari',
+    ],
+  },
+  {
+    section: 'sects',
+    keywords: [
+      'فرق اسلاميه',
+      'معتزله',
+      'اشاعره',
+      'ماتريديه',
+      'خوارج',
+      'اباضيه',
+      'مرجئه',
+      'جهميه',
+      'قدريه',
+      'صوفيه',
+      'طرق صوفيه',
+      'شاذليه',
+      'قادريه',
+      'نقشبنديه',
+      'ظاهريه',
+      'الملل والنحل',
+      'sects',
+      'mutazila',
+      'khawarij',
+      'ashari',
+      'maturidi',
+      'sufism',
     ],
   },
   {

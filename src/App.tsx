@@ -45,6 +45,8 @@ import {
   Music,
   Cloud,
   Landmark,
+  Layers,
+  History,
 } from 'lucide-react';
 import {
   MADHHABS,
@@ -67,8 +69,10 @@ import MutunTab from './components/MutunTab';
 import ContactDeveloperTab from './components/ContactDeveloperTab';
 import ZakatMawarithTab from './components/ZakatMawarithTab';
 import NahwTab from './components/NahwTab';
+import SarfTab from './components/SarfTab';
 import FiqhTab from './components/FiqhTab';
 import AqidahTab from './components/AqidahTab';
+import IslamicSectsTab from './components/IslamicSectsTab';
 import BalaghahTab from './components/BalaghahTab';
 import ArudTab from './components/ArudTab';
 import StudyToolkitTab from './components/StudyToolkitTab';
@@ -115,17 +119,20 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'fiqh' | 'aqidah' | 'balaghah' | 'arud' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'balaghah' | 'arud' | 'study' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'fiqh', 'aqidah', 'balaghah', 'arud', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'balaghah', 'arud', 'study', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
     }
     return 'dashboard';
   });
-  const [madhhab, setMadhhab] = useState<string>(() => localStorage.getItem('muslim_os_madhhab') || 'general');
+  const [madhhab, setMadhhab] = useState<string>(() => {
+    const saved = localStorage.getItem('muslim_os_madhhab') || 'general';
+    return saved === 'jafari' ? 'general' : saved;
+  });
   const [cityName, setCityName] = useState<string>(() => localStorage.getItem('muslim_os_city') || 'Tunis, Tunisia');
   const [lang, setLang] = useState<LanguageCode>(() => normalizeLanguageCode(localStorage.getItem('muslim_os_lang')));
   const hadSavedLangOnMountRef = useRef<boolean>(
@@ -187,6 +194,25 @@ export default function App() {
   const selectedCityLabel = isArabic ? selectedCity.nameAr : selectedCity.name;
   const selectedMadhhabLabel = isArabic ? selectedMadhhab.nameAr : selectedMadhhab.nameEn;
   const qiblaInfo = calculateQiblaInfo(activeCoords);
+
+  // Periodic 30s tick for real-time prayer schedule & countdown synchronization
+  const [nowMinuteTick, setNowMinuteTick] = useState<number>(() => Date.now());
+  useEffect(() => {
+    const timer = setInterval(() => setNowMinuteTick(Date.now()), 30000);
+    return () => clearInterval(timer);
+  }, []);
+
+  const currentPrayerTimes = React.useMemo(() => {
+    return calculatePrayerTimes({
+      date: new Date(nowMinuteTick),
+      lat: activeCoords.lat,
+      lng: activeCoords.lng,
+      timezone: selectedCity.timezone,
+      isHanafiAsr: madhhab === 'hanafi',
+      countryEn: selectedCity.countryEn,
+      region: selectedCity.region,
+    });
+  }, [nowMinuteTick, activeCoords.lat, activeCoords.lng, selectedCity, madhhab]);
 
   const handleSelectManualCity = (nextCityName: string) => {
     setCityName(nextCityName);
@@ -748,23 +774,31 @@ export default function App() {
       <nav className={`sticky top-0 lg:top-[73px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto lg:overflow-x-visible`}>
         <div className="max-w-7xl mx-auto px-3 sm:px-4 flex gap-1.5 lg:flex-wrap lg:justify-center py-2 min-w-max lg:min-w-0">
           {[
+            // 1. الرئيسية
             { id: 'dashboard', label: t.nav.dashboard, icon: Sparkles },
+            // 2. العبادات الأساسية والقرآن الكريم
             { id: 'prayer', label: t.nav.prayer, icon: Clock },
             { id: 'quran', label: t.nav.quran, icon: BookOpen },
             { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
-            { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
-            { id: 'nahw', label: t.nav.nahw, icon: PenTool },
-            { id: 'balaghah', label: t.nav.balaghah, icon: Feather },
-            { id: 'arud', label: t.nav.arud, icon: Music },
-            { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
-            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
-            { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
-            { id: 'finance', label: t.nav.finance, icon: BookMarked },
+            // 3. العقيدة والحديث والفقه والمتون
+            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
             { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
-            { id: 'mosques', label: t.nav.mosques, icon: MapPin },
+            { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
+            { id: 'finance', label: t.nav.finance, icon: BookMarked },
+            { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
+            // 4. علوم اللغة العربية
+            { id: 'nahw', label: t.nav.nahw, icon: PenTool },
+            { id: 'sarf', label: t.nav.sarf, icon: Layers },
+            { id: 'balaghah', label: t.nav.balaghah, icon: Feather },
+            { id: 'arud', label: t.nav.arud, icon: Music },
+            // 5. الفرق والمذاهب والتراث الإسلامي
+            { id: 'sects', label: t.nav.sects, icon: History },
             { id: 'shrines', label: t.nav.shrines, icon: Landmark },
+            // 6. الأدوات والخدمات
+            { id: 'study', label: t.nav.study, icon: GraduationCap },
+            { id: 'mosques', label: t.nav.mosques, icon: MapPin },
             { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
             { id: 'ai', label: t.nav.ai, icon: BotIcon },
             { id: 'contact', label: t.nav.contact, icon: MessageCircle },
@@ -907,7 +941,7 @@ export default function App() {
                 <div className="flex justify-between items-center py-3 border-y border-emerald-500/10 gap-3">
                   <div>
                     <p className="text-2xl font-bold text-amber-500">
-                      {isArabic ? 'العصر' : 'Asr (العصر)'}
+                      {isArabic ? currentPrayerTimes.nextPrayerNameAr : currentPrayerTimes.nextPrayerNameEn}
                     </p>
                     <p className={`text-xs ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/75'}`}>
                       {isArabic
@@ -917,11 +951,17 @@ export default function App() {
                   </div>
                   <div className="text-end shrink-0">
                     <p className="text-xl font-mono font-bold inline-flex items-baseline gap-1.5 justify-end">
-                      <span dir="ltr">02:45</span>
-                      <span className="text-sm font-sans font-semibold text-amber-500">{isArabic ? 'م' : 'PM'}</span>
+                      <span dir="ltr">{currentPrayerTimes.nextPrayerTime.split(' ')[0]}</span>
+                      <span className="text-sm font-sans font-semibold text-amber-500">
+                        {isArabic
+                          ? currentPrayerTimes.nextPrayerTime.endsWith('AM')
+                            ? 'ص'
+                            : 'م'
+                          : currentPrayerTimes.nextPrayerTime.split(' ')[1]}
+                      </span>
                     </p>
                     <p className="text-xs text-emerald-600 dark:text-emerald-400">
-                      {isArabic ? 'بعد 1 س 20 د' : 'in 1h 20m'}
+                      {isArabic ? currentPrayerTimes.timeRemainingAr : currentPrayerTimes.timeRemainingEn}
                     </p>
                   </div>
                 </div>
@@ -1070,34 +1110,33 @@ export default function App() {
                   <h2 className="text-2xl font-bold">{t.prayer.title}</h2>
                   <p className={`text-xs mt-1 ${darkMode ? 'text-emerald-200/75' : 'text-emerald-800/80'}`}>
                     {isArabic
-                      ? `الموقع: ${selectedCityLabel} • المذهب الفقهي لصلاة العصر: ${selectedMadhhabLabel}`
-                      : `Location: ${selectedCityLabel} • Madhhab Asr Rule: ${selectedMadhhabLabel}`}
+                      ? `الموقع: ${selectedCityLabel} • التوقيت المحلي للمدينة: ${currentPrayerTimes.cityLocalTime} (UTC${currentPrayerTimes.utcOffsetHours >= 0 ? '+' : ''}${currentPrayerTimes.utcOffsetHours}) • المذهب لصلاة العصر: ${selectedMadhhabLabel}`
+                      : `Location: ${selectedCityLabel} • City Local Time: ${currentPrayerTimes.cityLocalTime} (UTC${currentPrayerTimes.utcOffsetHours >= 0 ? '+' : ''}${currentPrayerTimes.utcOffsetHours}) • Madhhab Asr Rule: ${selectedMadhhabLabel}`}
+                  </p>
+                  <p className={`text-[11px] mt-0.5 ${darkMode ? 'text-amber-400/80' : 'text-emerald-700/80'}`}>
+                    {isArabic
+                      ? `طريقة الحساب المعتمدة: ${currentPrayerTimes.method.nameAr}`
+                      : `Calculation Standard: ${currentPrayerTimes.method.nameEn}`}
                   </p>
                 </div>
                 <div className="flex items-center gap-2">
                   <span className="w-3 h-3 rounded-full bg-emerald-500 animate-pulse"></span>
                   <span className="text-xs font-semibold text-emerald-600 dark:text-emerald-400">
-                    {isArabic ? 'المواقيت محدّثة حسب المدينة' : 'City Active'}
+                    {isArabic ? 'المواقيت متزامنة مع المدينة' : 'Times Synchronized'}
                   </span>
                 </div>
               </div>
 
               <div className="grid grid-cols-2 md:grid-cols-6 gap-4 mb-2">
-                {(() => {
-                  const computed = calculatePrayerTimes(new Date(), activeCoords.lat, activeCoords.lng, 1, madhhab === 'hanafi');
-                  const prayerList = [
-                    { key: 'fajr', nameAr: 'الفجر', nameEn: 'Fajr', time: computed.fajr },
-                    { key: 'sunrise', nameAr: 'الشروق', nameEn: 'Sunrise', time: computed.sunrise },
-                    { key: 'dhuhr', nameAr: 'الظهر', nameEn: 'Dhuhr', time: computed.dhuhr },
-                    { key: 'asr', nameAr: 'العصر', nameEn: 'Asr', time: computed.asr },
-                    { key: 'maghrib', nameAr: 'المغرب', nameEn: 'Maghrib', time: computed.maghrib },
-                    { key: 'isha', nameAr: 'العشاء', nameEn: 'Isha', time: computed.isha },
-                  ];
-                  return prayerList.map((p) => (
+                {currentPrayerTimes.schedule.map((p) => {
+                  const isNext = p.key === currentPrayerTimes.nextPrayerKey;
+                  return (
                     <div
                       key={p.key}
-                      className={`p-4 rounded-xl border text-center ${
-                        darkMode
+                      className={`p-4 rounded-xl border text-center transition ${
+                        isNext
+                          ? 'bg-amber-500/20 border-amber-400 ring-2 ring-amber-400/50'
+                          : darkMode
                           ? 'bg-emerald-950/60 border-emerald-800'
                           : 'bg-emerald-950 border-emerald-900'
                       }`}
@@ -1111,14 +1150,19 @@ export default function App() {
                         {isArabic ? p.nameAr : p.nameEn}
                       </h4>
                       <p className="text-sm font-mono mt-2 text-emerald-200 inline-flex items-baseline justify-center gap-1.5">
-                        <span dir="ltr">{p.time.split(' ')[0]}</span>
+                        <span dir="ltr">{p.timeEn.split(' ')[0]}</span>
                         <span className="text-xs font-sans text-amber-300">
-                          {isArabic ? (p.time.endsWith('AM') ? 'ص' : 'م') : p.time.split(' ')[1]}
+                          {isArabic ? (p.timeEn.endsWith('AM') ? 'ص' : 'م') : p.timeEn.split(' ')[1]}
                         </span>
                       </p>
+                      {isNext && (
+                        <span className="mt-2 inline-block text-[11px] font-bold text-amber-300 bg-emerald-950/80 px-2 py-0.5 rounded-full border border-amber-400/40">
+                          {isArabic ? currentPrayerTimes.timeRemainingAr : currentPrayerTimes.timeRemainingEn}
+                        </span>
+                      )}
                     </div>
-                  ));
-                })()}
+                  );
+                })}
               </div>
             </div>
 
@@ -1420,6 +1464,19 @@ export default function App() {
           />
         )}
 
+        {/* ================= SARF (ARABIC MORPHOLOGY) TAB ================= */}
+        {activeTab === 'sarf' && (
+          <SarfTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
         {/* ================= COMPARATIVE MADHHAB FIQH TAB ================= */}
         {activeTab === 'fiqh' && (
           <FiqhTab
@@ -1438,6 +1495,19 @@ export default function App() {
         {/* ================= AQIDAH & ISLAMIC CREED TAB ================= */}
         {activeTab === 'aqidah' && (
           <AqidahTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            notes={notes}
+            onToggleNoteComplete={handleToggleNoteComplete}
+            onDeleteNote={handleDeleteNote}
+            onQuickAddNote={handleQuickAddNote}
+            onOpenNotesTab={() => setActiveTab('notes')}
+          />
+        )}
+
+        {/* ================= ISLAMIC SECTS, SCHOOLS & SUFISM TAB ================= */}
+        {activeTab === 'sects' && (
+          <IslamicSectsTab
             isArabic={isArabic}
             darkMode={darkMode}
             notes={notes}
@@ -2005,11 +2075,28 @@ export default function App() {
         onClose={() => setShowGoogleSyncModal(false)}
         isArabic={isArabic}
         currentSettings={{ cityName, madhhab, lang, darkMode }}
-        onApplyCloudSettings={(s) => {
-          if (s.cityName) setCityName(s.cityName);
-          if (s.madhhab) setMadhhab(s.madhhab);
-          if (s.lang) setLang(s.lang);
-          if (typeof s.darkMode === 'boolean') setDarkMode(s.darkMode);
+        onApplyCloudSettings={(s, progress) => {
+          if (s) {
+            if (s.cityName) setCityName(s.cityName);
+            if (s.madhhab) setMadhhab(s.madhhab === 'jafari' ? 'general' : s.madhhab);
+            if (s.lang) setLang(s.lang);
+            if (typeof s.darkMode === 'boolean') setDarkMode(s.darkMode);
+          }
+          if (progress) {
+            if (progress.notes) {
+              try {
+                setNotes(JSON.parse(progress.notes));
+              } catch {}
+            }
+            if (progress.khatma) {
+              try {
+                setKhatmaPages(JSON.parse(progress.khatma));
+              } catch {}
+            }
+            if (progress.tasbih) {
+              setTasbihCount(Number(progress.tasbih) || 0);
+            }
+          }
         }}
       />
     </div>

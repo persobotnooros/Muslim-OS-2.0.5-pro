@@ -127,10 +127,10 @@ export const CONTACT_CATEGORIES: ContactCategoryOption[] = [
   },
   {
     id: 'finance',
-    labelAr: 'الزكاة والمالية الإسلامية',
+    labelAr: 'الزكاة والمواريث والفرائض',
     labelEn: 'Zakat & Islamic Finance',
-    descAr: 'حساب النصاب والزكاة',
-    descEn: 'Nisab and Zakat calculator',
+    descAr: 'أحكام النصاب والزكاة والمواريث',
+    descEn: 'Nisab, Zakat, and inheritance rulings',
   },
   {
     id: 'knowledge',

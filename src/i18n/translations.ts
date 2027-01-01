@@ -87,8 +87,10 @@ export interface TranslationSet {
     mutun: string;
     contact: string;
     nahw: string;
+    sarf: string;
     fiqh: string;
     aqidah: string;
+    sects: string;
     balaghah: string;
     arud: string;
     study: string;
@@ -234,8 +236,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Mutun Library',
       contact: 'Contact Dev',
       nahw: 'Arabic Grammar',
+      sarf: 'Sarf',
       fiqh: 'Madhhab Fiqh',
       aqidah: 'Aqidah (Creed)',
+      sects: 'Islamic Sects',
       balaghah: 'Balaghah (Rhetoric)',
       arud: 'Arud (Prosody)',
       study: 'Student Toolkit',
@@ -287,7 +291,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Daily Islamic Habits Checklist',
     },
     finance: {
-      zakatTitle: 'Zakat Center Calculator',
+      zakatTitle: 'Zakat & Inheritance Center',
       calculateZakat: 'Calculate Zakat Due',
       inheritanceTitle: 'Islamic Inheritance Center',
       calculateInheritance: 'Calculate Inheritance Shares',
@@ -383,8 +387,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'المتون والحفظ',
       contact: 'التواصل مع المطور',
       nahw: 'النحو العربي المفصل',
+      sarf: 'علم الصرف',
       fiqh: 'الفقه المذهبي',
       aqidah: 'علم العقيدة',
+      sects: 'الفرق الإسلامية',
       balaghah: 'علم البلاغة',
       arud: 'علم العروض',
       study: 'أدوات طالب العلم',
@@ -436,7 +442,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'قائمة العادات اليومية',
     },
     finance: {
-      zakatTitle: 'مركز حاسبة الزكاة',
+      zakatTitle: 'مركز الزكاة والمواريث',
       calculateZakat: 'احسب الزكاة المستحقة',
       inheritanceTitle: 'مركز المواريث الشرعية',
       calculateInheritance: 'احسب أنصبة الميراث',
@@ -532,8 +538,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Mutun (Poèmes)',
       contact: 'Contacter le dev',
       nahw: 'Grammaire (Ajurrumiyya)',
+      sarf: 'Sarf',
       fiqh: 'Fiqh comparé',
       aqidah: 'Aqîda (Dogme)',
+      sects: 'Courants islamiques',
       balaghah: 'Rhétorique (Balâgha)',
       arud: 'Prosodie (Arud)',
       study: 'Outils d’étude',
@@ -544,6 +552,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'Mosquée proche',
       notes: 'Notes',
       ai: 'Muslim IA',
+      shrines: 'Lieux saints de Tunisie',
       settings: 'Paramètres',
     },
     dashboard: {
@@ -584,7 +593,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Liste des habitudes quotidiennes',
     },
     finance: {
-      zakatTitle: 'Calculateur de Zakat',
+      zakatTitle: 'Centre de Zakat et d’héritage',
       calculateZakat: 'Calculer la Zakat',
       inheritanceTitle: 'Centre d’héritage islamique',
       calculateInheritance: 'Calculer les parts',
@@ -680,8 +689,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Tecvid Metinleri',
       contact: 'Geliştiriciye Yaz',
       nahw: 'Arapça Nahiv',
+      sarf: 'Sarf İlmi',
       fiqh: 'Mezhep Fıkhı',
       aqidah: 'Akaid (İnanç)',
+      sects: 'İslam Mezhepleri',
       balaghah: 'Belâgat (Edebiyat)',
       arud: 'Aruz (Aruz Vezni)',
       study: 'İlim Araçları',
@@ -692,6 +703,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'En Yakın Cami',
       notes: 'Notlar',
       ai: 'Müslüman YZ',
+      shrines: 'Tunus Manevi Mirası',
       settings: 'Ayarlar',
     },
     dashboard: {
@@ -732,7 +744,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Günlük İbadet Listesi',
     },
     finance: {
-      zakatTitle: 'Zekat Hesaplayıcı',
+      zakatTitle: 'Zekat ve Miras Merkezi',
       calculateZakat: 'Zekatı Hesapla',
       inheritanceTitle: 'İslami Miras Merkezi',
       calculateInheritance: 'Miras Paylarını Hesapla',
@@ -828,8 +840,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Matan Tajwid',
       contact: 'Hubungi Dev',
       nahw: 'Nahwu (Ajurumiyah)',
+      sarf: 'Ilmu Sharaf',
       fiqh: 'Fikih Mazhab',
       aqidah: 'Akidah',
+      sects: 'Aliran Islam',
       balaghah: 'Balaghah (Retorika)',
       arud: 'Arud (Matra)',
       study: 'Alat Belajar',
@@ -840,6 +854,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'Masjid Terdekat',
       notes: 'Catatan',
       ai: 'Muslim AI',
+      shrines: 'Situs & Makam Tunisia',
       settings: 'Pengaturan',
     },
     dashboard: {
@@ -880,7 +895,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Daftar Kebiasaan Harian',
     },
     finance: {
-      zakatTitle: 'Kalkulator Zakat',
+      zakatTitle: 'Pusat Zakat dan Waris',
       calculateZakat: 'Hitung Zakat',
       inheritanceTitle: 'Pusat Waris Islam',
       calculateInheritance: 'Hitung Pembagian Waris',
@@ -976,8 +991,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'متونِ تجوید',
       contact: 'ڈویلپر سے رابطہ',
       nahw: 'نحو (الآجرومیہ)',
+      sarf: 'علم الصرف',
       fiqh: 'مذاہبِ فقہ',
       aqidah: 'علمِ عقیدہ',
+      sects: 'اسلامی فرقے',
       balaghah: 'علمِ بلاغت',
       arud: 'علمِ عروض',
       study: 'طالب علم ٹول کٹ',
@@ -988,6 +1005,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'قریبی مسجد',
       notes: 'نوٹس',
       ai: 'مسلم اے آئی',
+      shrines: 'تیونس کے مزارات و مقامات',
       settings: 'ترتیبات',
     },
     dashboard: {
@@ -1028,7 +1046,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'روزانہ کی عبادات کی فہرست',
     },
     finance: {
-      zakatTitle: 'زکوٰۃ کیلکولیٹر',
+      zakatTitle: 'مرکز زکوٰۃ و میراث',
       calculateZakat: 'زکوٰۃ کا حساب لگائیں',
       inheritanceTitle: 'اسلامی وراثت سینٹر',
       calculateInheritance: 'وراثت کے حصے معلوم کریں',
@@ -1124,8 +1142,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Матны (поэмы)',
       contact: 'Связь с автором',
       nahw: 'Араб. грамматика',
+      sarf: 'Сарф',
       fiqh: 'Фикх мазхабов',
       aqidah: 'Акыда',
+      sects: 'Течения ислама',
       balaghah: 'Балага (Риторика)',
       arud: 'Аруд (Просодика)',
       study: 'Инструменты учёбы',
@@ -1136,6 +1156,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'Ближайшая мечеть',
       notes: 'Заметки',
       ai: 'Муслим ИИ',
+      shrines: 'Святыни и мечети Туниса',
       settings: 'Настройки',
     },
     dashboard: {
@@ -1176,7 +1197,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Ежедневный чек-лист',
     },
     finance: {
-      zakatTitle: 'Калькулятор закята',
+      zakatTitle: 'Центр закята и наследства',
       calculateZakat: 'Рассчитать закят',
       inheritanceTitle: 'Центр исламского наследства',
       calculateInheritance: 'Рассчитать доли',
@@ -1272,8 +1293,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: '诵读诗篇典籍',
       contact: '联系开发者',
       nahw: '阿拉伯语语法',
+      sarf: '词法学',
       fiqh: '教法学派比较',
       aqidah: '信仰学 (阿格达)',
+      sects: '伊斯兰派别',
       balaghah: '修辞学 (巴拉格)',
       arud: '格律学 (阿鲁兹)',
       study: '求学工具',
@@ -1284,6 +1307,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: '最近清真寺',
       notes: '笔记',
       ai: '穆斯林 AI',
+      shrines: '突尼斯圣迹与扎维亚',
       settings: '设置',
     },
     dashboard: {
@@ -1323,7 +1347,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: '每日善行清单',
     },
     finance: {
-      zakatTitle: '天课计算器',
+      zakatTitle: '天课与继承中心',
       calculateZakat: '计算应付天课',
       inheritanceTitle: '伊斯兰遗产分配中心',
       calculateInheritance: '计算遗产份额',
@@ -1416,8 +1440,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Mutun (Poemas)',
       contact: 'Contactar Dev',
       nahw: 'Gramática árabe',
+      sarf: 'Sarf',
       fiqh: 'Fiqh por escuelas',
       aqidah: 'Aqidah (Credo)',
+      sects: 'Escuelas islámicas',
       balaghah: 'Balaghah (Retórica)',
       arud: 'Arud (Prosodia)',
       study: 'Herramientas de estudio',
@@ -1428,6 +1454,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'Mezquita cercana',
       notes: 'Notas',
       ai: 'Muslim IA',
+      shrines: 'Lugares sagrados de Túnez',
       settings: 'Ajustes',
     },
     dashboard: {
@@ -1468,7 +1495,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Lista de hábitos diarios',
     },
     finance: {
-      zakatTitle: 'Calculadora de Zakat',
+      zakatTitle: 'Centro de Zakat y herencia',
       calculateZakat: 'Calcular Zakat',
       inheritanceTitle: 'Centro de herencia islámica',
       calculateInheritance: 'Calcular partes',
@@ -1563,8 +1590,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'Matan Tajwid',
       contact: 'Contatar Dev',
       nahw: 'Gramática Árabe',
+      sarf: 'Sarf',
       fiqh: 'Fiqh Comparado',
       aqidah: 'Aqidah (Crença)',
+      sects: 'Escolas islâmicas',
       balaghah: 'Balaghah (Retórica)',
       arud: 'Arud (Prosódia)',
       study: 'Ferramentas de Estudo',
@@ -1575,6 +1604,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: 'Mesquita próxima',
       notes: 'Notas',
       ai: 'Muslim IA',
+      shrines: 'Santuários e Zâwiyas da Tunísia',
       settings: 'Ajustes',
     },
     dashboard: {
@@ -1615,7 +1645,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: 'Lista de hábitos diários',
     },
     finance: {
-      zakatTitle: 'Calculadora de Zakat',
+      zakatTitle: 'Centro de Zakat e herança',
       calculateZakat: 'Calcular Zakat',
       inheritanceTitle: 'Centro de herança islâmica',
       calculateInheritance: 'Calcular cotas',
@@ -1710,8 +1740,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: 'ムトゥーン詩集',
       contact: '開発者に連絡',
       nahw: 'アラビア語文法',
+      sarf: '形態論',
       fiqh: '法学派別フィクフ',
       aqidah: 'アキーダ（信条）',
+      sects: 'イスラム諸派',
       balaghah: 'バラーガ（修辞学）',
       arud: 'アールード（アラビア韻律学）',
       study: '学習ツール',
@@ -1722,6 +1754,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: '近くのモスク',
       notes: 'メモ',
       ai: 'ムスリム AI',
+      shrines: 'チュニジアの聖地・霊廟',
       settings: '設定',
     },
     dashboard: {
@@ -1761,7 +1794,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: '毎日の習慣リスト',
     },
     finance: {
-      zakatTitle: 'ザカート計算機',
+      zakatTitle: 'ザカートと相続センター',
       calculateZakat: 'ザカートを計算',
       inheritanceTitle: 'イスラム相続計算',
       calculateInheritance: '相続配分を計算',
@@ -1854,8 +1887,10 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mutun: '무툰(강독 시)',
       contact: '개발자 문의',
       nahw: '아랍어 문법',
+      sarf: '형태론',
       fiqh: '학파별 피크흐',
       aqidah: '아키다 (신조)',
+      sects: '이슬람 종파',
       balaghah: '발라가 (수사학)',
       arud: '아루드 (운율학)',
       study: '학습 도구',
@@ -1866,6 +1901,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       mosques: '가까운 모스크',
       notes: '메모',
       ai: '무슬림 AI',
+      shrines: '튀니지 성지 및 자위야',
       settings: '설정',
     },
     dashboard: {
@@ -1905,7 +1941,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       habitsTitle: '일일 습관 체크리스트',
     },
     finance: {
-      zakatTitle: '자카트 계산기',
+      zakatTitle: '자카트 및 상속 센터',
       calculateZakat: '자카트 계산',
       inheritanceTitle: '이슬람 상속 계산기',
       calculateInheritance: '상속 지분 계산',
