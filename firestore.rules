@@ -19,6 +19,15 @@ service cloud.firestore {
       return isSignedIn() && request.auth.uid == userId;
     }
 
+    function isDeveloperAdmin() {
+      return isSignedIn()
+        && request.auth.token.email_verified == true
+        && (
+          request.auth.token.email == 'persobot2026@gmail.com'
+          || exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+        );
+    }
+
     function isValidUserSettings(data) {
       return data.keys().hasAll(['userId', 'cityName', 'madhhab', 'updatedAt'])
         && data.keys().hasOnly(['userId', 'cityName', 'madhhab', 'lang', 'darkMode', 'updatedAt'])
@@ -45,6 +54,31 @@ service cloud.firestore {
         && data.realVisits is int && data.realVisits >= 0 && data.realVisits <= 100000000
         && data.realDownloads is int && data.realDownloads >= 0 && data.realDownloads <= 100000000
         && data.updatedAt == request.time;
+    }
+
+    function isAllowedFeedbackSection(sectionId) {
+      return sectionId in [
+        'dashboard', 'library', 'study', 'qalun', 'masahif', 'mutun', 'tajweed',
+        'nahw', 'sarf', 'balaghah', 'arud', 'knowledge', 'arbaeen',
+        'fiqh', 'aqidah', 'seerah', 'prophets', 'sects', 'quran',
+        'prayer', 'adhkar', 'fasting', 'finance', 'shrines', 'mosques',
+        'notes', 'ai'
+      ];
+    }
+
+    function isValidSectionComment(data, sectionId) {
+      return data.keys().hasAll(['sectionId', 'category', 'authorName', 'message', 'createdAt'])
+        && data.keys().hasOnly(['sectionId', 'category', 'authorName', 'message', 'createdAt'])
+        && data.sectionId is string && data.sectionId.size() <= 32 && data.sectionId == sectionId
+        && data.category is string && data.category.size() <= 16 && data.category in ['opinion', 'benefit', 'dua', 'thanks']
+        && data.authorName is string && data.authorName.size() <= 60
+        && data.message is string && data.message.size() >= 3 && data.message.size() <= 800
+        && data.createdAt == request.time;
+    }
+
+    match /admins/{adminId} {
+      allow get: if isValidId(adminId) && isOwner(adminId);
+      allow list, create, update, delete: if false;
     }
 
     match /users/{userId} {
@@ -85,6 +119,15 @@ service cloud.firestore {
           )
         );
       allow delete: if false;
+    }
+
+    // Public section-scoped feedback comments: everyone can read and create valid entries, nobody can update, only verified developer admin can delete
+    match /section_feedback/{sectionId}/comments/{commentId} {
+      allow get: if isAllowedFeedbackSection(sectionId) && isValidId(commentId);
+      allow list: if isAllowedFeedbackSection(sectionId) && resource.data.sectionId == sectionId;
+      allow create: if isAllowedFeedbackSection(sectionId) && isValidId(commentId) && isValidSectionComment(request.resource.data, sectionId);
+      allow update: if false;
+      allow delete: if isAllowedFeedbackSection(sectionId) && isValidId(commentId) && isDeveloperAdmin();
     }
   }
 }

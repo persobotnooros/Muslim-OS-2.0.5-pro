@@ -125,8 +125,11 @@ import { NearestMosqueTab } from './components/NearestMosqueTab';
 import { TunisianShrinesTab } from './components/TunisianShrinesTab';
 import QuranTab from './components/QuranTab';
 import MushafQalunTab from './components/MushafQalunTab';
+import MasahifDirectoryTab from './components/MasahifDirectoryTab';
 import VoluntaryFastingCard from './components/VoluntaryFastingCard';
 import { VoluntaryFastingItem } from './utils/fastingUtils';
+import { SectionFeedbackPanel } from './components/SectionFeedbackPanel';
+import { isSectionFeedbackEnabled } from './utils/sectionFeedbackService';
 import {
   LANGUAGES,
   LANGUAGE_META_MAP,
@@ -141,10 +144,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'masahif' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'privacy', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'masahif', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'privacy', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -859,6 +862,7 @@ export default function App() {
             { id: 'library', label: t.nav.library || (isArabic ? 'مكتبة الطالب' : 'Student Library'), icon: Library },
             { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'qalun', label: t.nav.qalun, icon: BookMarked },
+            { id: 'masahif', label: t.nav.masahif, icon: BookOpen },
             { id: 'mutun', label: t.nav.mutun, icon: ScrollText },
             { id: 'tajweed', label: t.nav.tajweed, icon: Mic },
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
@@ -1344,6 +1348,11 @@ export default function App() {
         {/* ================= TUNISIAN QALUN MUSHAF TAB ================= */}
         {activeTab === 'qalun' && (
           <MushafQalunTab isArabic={isArabic} darkMode={darkMode} />
+        )}
+
+        {/* ================= PRINTED MASAHIF & QIRAAT GUIDE TAB ================= */}
+        {activeTab === 'masahif' && (
+          <MasahifDirectoryTab isArabic={isArabic} darkMode={darkMode} />
         )}
 
         {/* ================= ADHKAR & TASBIH TAB ================= */}
@@ -2054,6 +2063,19 @@ export default function App() {
               </div>
             </div>
           </div>
+        )}
+
+        {/* Section-scoped User Feedback Panel (Excluded in Settings, About, Privacy, and Contact) */}
+        {isSectionFeedbackEnabled(activeTab) && (
+          <SectionFeedbackPanel
+            sectionId={activeTab}
+            sectionLabel={
+              (t.nav as Record<string, string>)[activeTab] ||
+              (isArabic ? 'هذا القسم' : activeTab)
+            }
+            isArabic={isArabic}
+            darkMode={darkMode}
+          />
         )}
       </main>
 

@@ -36,6 +36,27 @@
         "updatedAt": { "type": "timestamp" }
       },
       "required": ["realVisits", "realDownloads", "updatedAt"]
+    },
+    "SectionComment": {
+      "title": "Section Feedback Comment",
+      "description": "Public user opinion, benefit note, dua, or thanks shared under a specific application section, deletable only by the verified developer admin",
+      "type": "object",
+      "properties": {
+        "sectionId": {
+          "type": "string",
+          "maxLength": 32,
+          "pattern": "^(dashboard|library|study|qalun|masahif|mutun|tajweed|nahw|sarf|balaghah|arud|knowledge|arbaeen|fiqh|aqidah|seerah|prophets|sects|quran|prayer|adhkar|fasting|finance|shrines|mosques|notes|ai)$"
+        },
+        "category": {
+          "type": "string",
+          "enum": ["opinion", "benefit", "dua", "thanks"],
+          "maxLength": 16
+        },
+        "authorName": { "type": "string", "maxLength": 60 },
+        "message": { "type": "string", "minLength": 3, "maxLength": 800 },
+        "createdAt": { "type": "timestamp" }
+      },
+      "required": ["sectionId", "category", "authorName", "message", "createdAt"]
     }
   },
   "firestore": {
@@ -50,6 +71,10 @@
     "/app_stats/{statsId}": {
       "schema": "AppStats",
       "description": "Single global aggregate document (statsId = 'global') storing real visits and real downloads counts"
+    },
+    "/section_feedback/{sectionId}/comments/{commentId}": {
+      "schema": "SectionComment",
+      "description": "Public user feedback comments scoped by app section"
     }
   }
 }

@@ -84,6 +84,7 @@ export interface TranslationSet {
     prayer: string;
     quran: string;
     qalun: string;
+    masahif: string;
     tajweed: string;
     mutun: string;
     contact: string;
@@ -240,6 +241,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Prayer & Qibla',
       quran: 'Quran & Khatma',
       qalun: 'Qalun Mushaf (Tunisia)',
+      masahif: 'Masahif & Qira’at Guide',
       tajweed: 'Tajweed (Suwayd)',
       mutun: 'Mutun Library',
       contact: 'Contact Dev',
@@ -397,6 +399,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'الصلاة والقبلة',
       quran: 'القرآن والختمة',
       qalun: 'مصحف قالون (تونس)',
+      masahif: 'دليل المصاحف والقراءات',
       tajweed: 'التجويد (أيمن سويد)',
       mutun: 'المتون والحفظ',
       contact: 'التواصل مع المطور',
@@ -555,6 +558,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Prière & Qibla',
       quran: 'Coran & Khatma',
       qalun: 'Mushaf Qalun (Tunisie)',
+      masahif: 'Guide des Masahifs & Qirâ’ât',
       tajweed: 'Tajwid (Suwayd)',
       mutun: 'Mutun (Poèmes)',
       contact: 'Contacter le dev',
@@ -712,6 +716,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Namaz & Kıble',
       quran: 'Kur’an & Hatim',
       qalun: 'Kâlûn Mushafı (Tunus)',
+      masahif: 'Mushaflar & Kıraat Rehberi',
       tajweed: 'Tecvid (Süveyd)',
       mutun: 'Tecvid Metinleri',
       contact: 'Geliştiriciye Yaz',
@@ -869,6 +874,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Salat & Kiblat',
       quran: 'Al-Qur’an & Khatam',
       qalun: 'Mushaf Qalun (Tunisia)',
+      masahif: 'Panduan Mushaf & Qiraat',
       tajweed: 'Tajwid (Suwaid)',
       mutun: 'Matan Tajwid',
       contact: 'Hubungi Dev',
@@ -1026,6 +1032,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'نماز اور قبلہ',
       quran: 'قرآن اور ختم',
       qalun: 'مصحف قالون (تیونس)',
+      masahif: 'مطبوعہ مصاحف و قراءات گائیڈ',
       tajweed: 'تجوید (ایمن سوید)',
       mutun: 'متونِ تجوید',
       contact: 'ڈویلپر سے رابطہ',
@@ -1183,6 +1190,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Намаз и Кибла',
       quran: 'Коран и Хатм',
       qalun: 'Мусхаф Калун (Тунис)',
+      masahif: 'Справочник мусхафов и кираатов',
       tajweed: 'Таджвид (Сувейд)',
       mutun: 'Матны (поэмы)',
       contact: 'Связь с автором',
@@ -1340,6 +1348,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: '礼拜与朝向',
       quran: '古兰经与诵读',
       qalun: '卡伦版古兰经（突尼斯）',
+      masahif: '古兰经印本与诵读法指南',
       tajweed: '泰吉威德诵读法',
       mutun: '诵读诗篇典籍',
       contact: '联系开发者',
@@ -1494,6 +1503,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Oración y Qibla',
       quran: 'Corán y Khatma',
       qalun: 'Mushaf Qalun (Túnez)',
+      masahif: 'Guía de Masahif y Qira’at',
       tajweed: 'Taywid (Suwayd)',
       mutun: 'Mutun (Poemas)',
       contact: 'Contactar Dev',
@@ -1650,6 +1660,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: 'Oração e Qibla',
       quran: 'Alcorão e Khatma',
       qalun: 'Mushaf Qalun (Tunísia)',
+      masahif: 'Guia de Masahif e Qira’at',
       tajweed: 'Tajwid (Suwayd)',
       mutun: 'Matan Tajwid',
       contact: 'Contatar Dev',
@@ -1806,6 +1817,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: '礼拝・キブラ',
       quran: 'クルアーン',
       qalun: 'カールーン版ムスハフ',
+      masahif: 'ムスハフ・キラーアト案内',
       tajweed: 'タジュウィード',
       mutun: 'ムトゥーン詩集',
       contact: '開発者に連絡',
@@ -1960,6 +1972,7 @@ export const TRANSLATIONS: Record<LanguageCode, TranslationSet> = {
       prayer: '예배·키블라',
       quran: '꾸란·완독',
       qalun: '칼룬 무스하프 (튀니지)',
+      masahif: '무스하프 및 키라아트 가이드',
       tajweed: '타즈위드(수웨이드)',
       mutun: '무툰(강독 시)',
       contact: '개발자 문의',
