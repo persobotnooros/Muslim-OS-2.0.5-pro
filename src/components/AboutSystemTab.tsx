@@ -75,6 +75,12 @@ export default function AboutSystemTab({
                 ? 'مفتوح المصدر • صدقة جارية مجانية لوجه الله'
                 : 'Open Source / Free Sadaqah Jariyah'}
             </span>
+            <span>
+              <strong>{isArabic ? 'تاريخ النشأة:' : 'Origin Timeline:'}</strong>{' '}
+              {isArabic
+                ? 'بدأ العمل على مخطط النظام (النسخة الورقية)، ثم برمجة هذا التطبيق من 22 أوت 2026'
+                : 'Work began on the system blueprint (paper draft), followed by programming this application from 22 August 2026'}
+            </span>
           </div>
           <div className="p-3 rounded-xl bg-amber-500/15 border border-amber-400/50 text-xs text-amber-100 leading-relaxed flex items-start gap-2">
             <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
