@@ -5,14 +5,13 @@ import {
   MapPin,
   BookOpen,
   ShieldCheck,
-  Filter,
   ExternalLink,
   Calendar,
   X,
-  Compass,
   Sparkles,
   PlusCircle,
   CheckCircle2,
+  Camera,
 } from 'lucide-react';
 import {
   TUNISIAN_RELIGIOUS_SITES,
@@ -50,10 +49,34 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<TunisianSiteCategory | 'all'>('all');
   const [selectedSite, setSelectedSite] = useState<TunisianReligiousSite | null>(null);
   const [addedNoteSiteId, setAddedNoteSiteId] = useState<string | null>(null);
+  const [brokenImageIds, setBrokenImageIds] = useState<Record<string, boolean>>({});
+
+  const zawiyaCount = useMemo(
+    () => TUNISIAN_RELIGIOUS_SITES.filter((s) => s.category === 'zawiya').length,
+    []
+  );
+  const realPhotoCount = useMemo(
+    () => TUNISIAN_RELIGIOUS_SITES.filter((s) => s.imageSourceType === 'real').length,
+    []
+  );
 
   const filteredSites = useMemo(() => {
-    return filterTunisianSites(TUNISIAN_RELIGIOUS_SITES, searchTerm, selectedRegion, selectedCategory);
+    const list = filterTunisianSites(
+      TUNISIAN_RELIGIOUS_SITES,
+      searchTerm,
+      selectedRegion,
+      selectedCategory
+    );
+    if (selectedCategory === 'zawiya') {
+      return [...list].sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+    }
+    return list;
   }, [searchTerm, selectedRegion, selectedCategory]);
+
+  const zawiyaMadaniyaSite = useMemo(
+    () => TUNISIAN_RELIGIOUS_SITES.find((s) => s.id === 'ts-zawiya-madaniya') || null,
+    []
+  );
 
   const handleQuickAddSiteNote = (site: TunisianReligiousSite) => {
     const text = isArabic
@@ -62,6 +85,33 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
     onQuickAddNote(text, 'shrines');
     setAddedNoteSiteId(site.id);
     setTimeout(() => setAddedNoteSiteId(null), 2500);
+  };
+
+  const renderImageSourceBadge = (site: TunisianReligiousSite) => {
+    const isBroken = Boolean(brokenImageIds[site.id]);
+    const isAi = site.imageSourceType === 'ai' || isBroken;
+
+    if (isAi) {
+      return (
+        <span
+          className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-950/90 backdrop-blur-md text-amber-200 text-[11px] font-bold border border-amber-400/60 shadow-md"
+          title={isArabic ? site.imageSourceLabelAr : site.imageSourceLabelEn}
+        >
+          <Sparkles className="w-3 h-3 text-amber-400 shrink-0" />
+          <span>{isArabic ? 'صورة مولدة بالذكاء الاصطناعي' : 'AI-Generated Image'}</span>
+        </span>
+      );
+    }
+
+    return (
+      <span
+        className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-emerald-950/90 backdrop-blur-md text-emerald-200 text-[11px] font-bold border border-emerald-400/50 shadow-md"
+        title={isArabic ? site.imageSourceLabelAr : site.imageSourceLabelEn}
+      >
+        <Camera className="w-3 h-3 text-emerald-300 shrink-0" />
+        <span>{isArabic ? 'صورة حقيقية' : 'Real Photo'}</span>
+      </span>
+    );
   };
 
   return (
@@ -78,7 +128,7 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
           <Landmark className="w-80 h-80 text-amber-400" />
         </div>
         <div className="relative z-10 max-w-3xl space-y-3">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-500/20 text-amber-300 text-xs font-semibold border border-amber-500/30">
             <Sparkles className="w-3.5 h-3.5" />
             <span>
               {isArabic ? 'التراث الروحي والمعماري التونسي' : 'Tunisian Spiritual & Architectural Heritage'}
@@ -87,26 +137,42 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
 
           <h2 className="text-2xl sm:text-3xl font-extrabold text-amber-100 leading-tight">
             {isArabic
-              ? 'دليل المعالم الإسلامية، المقامات والزوايا في تونس'
-              : 'Directory of Islamic Landmarks, Shrines & Zawiyas in Tunisia'}
+              ? 'دليل المعالم الإسلامية، المقامات والزوايا الصوفية في تونس'
+              : 'Directory of Islamic Landmarks, Shrines & Sufi Zawiyas in Tunisia'}
           </h2>
 
           <p className="text-xs sm:text-sm text-emerald-100/90 leading-relaxed">
             {isArabic
-              ? 'دليل موثق ومبوّب يجمع أعرق الجوامع التاريخية، والرباطات الساحلية، ومقامات الصحابة الكرام والعلماء الزهاد والزوايا الصوفية في تونس (القيروان، تونس الكبرى، الساحل: سوسة، المنستير، المهدية، الشابة العظيمة، طبلبة العريقة، وصفاقس والجنوب). جميع البيانات مستقاة من أمهات كتب التراجم والآثار دون اختلاق أي معلومة.'
-              : 'A verified, scholarly catalog of historical mosques, coastal ribats, Sahabi and saint shrines, and Sufi zawiyas across Tunisia (Kairouan, Tunis, Sahel coast including Sousse, Monastir, Mahdia, Chebba Al-Adhima, Teboulba Al-Areeqa, Sfax and the South) with citations from classical texts.'}
+              ? 'دليل موثق ومبوّب يجمع أعرق الجوامع التاريخية، والرباطات الساحلية، ومقامات الصحابة والعلماء الزهاد، والزوايا الصوفية في تونس (وفي مقدمتها الزاوية المدنية بقصيبة المديوني، والزوايا الشاذلية والتيجانية والقادرية والعيساوية والسلامية عبر القيروان وتونس الكبرى والساحل والجنوب). جميع الصور المولدة بالذكاء الاصطناعي موسومة بوضوح، والصور الميدانية موثقة من ويكيميديا كومنز.'
+              : 'A verified catalog of historical mosques, coastal ribats, Sahabi and saint shrines, and Sufi zawiyas across Tunisia (highlighting Al-Madaniya Zawiya in Ksibet El Mediouni alongside Shadhili, Tijani, Qadiri, Issaouiyya, and Salamiyya centers). Every AI-generated illustration is explicitly labeled on the image alongside real Commons photography.'}
           </p>
 
           <div className="flex flex-wrap items-center gap-2 pt-2 text-xs text-amber-200/90">
             <span className="font-semibold px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700">
-              {isArabic ? '١٣ معلماً إسلامياً موثقاً' : '13 Verified Sites'}
+              {isArabic
+                ? `${TUNISIAN_RELIGIOUS_SITES.length} معلماً إسلامياً موثقاً`
+                : `${TUNISIAN_RELIGIOUS_SITES.length} Verified Sites`}
             </span>
             <span className="font-semibold px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700">
-              {isArabic ? '٤ أقاليم جغرافية' : '4 Regions'}
+              {isArabic ? `${zawiyaCount} زاوية صوفية` : `${zawiyaCount} Sufi Zawiyas`}
             </span>
             <span className="font-semibold px-2.5 py-1 rounded-lg bg-emerald-950/60 border border-emerald-700">
-              {isArabic ? 'موثق من أمهات المصادر التاريخية' : 'Classical Citations'}
+              {isArabic ? `${realPhotoCount} صورة حقيقية موثقة` : `${realPhotoCount} Verified Real Photos`}
             </span>
+            {zawiyaMadaniyaSite && (
+              <button
+                type="button"
+                onClick={() => {
+                  setSelectedCategory('zawiya');
+                  setSelectedSite(zawiyaMadaniyaSite);
+                }}
+                className="font-bold px-3 py-1 rounded-lg bg-amber-500 text-emerald-950 hover:bg-amber-400 transition shadow-sm"
+              >
+                {isArabic
+                  ? 'الزاوية المدنية — قصيبة المديوني'
+                  : 'Al-Madaniya Zawiya — Ksibet El Mediouni'}
+              </button>
+            )}
           </div>
         </div>
       </div>
@@ -125,8 +191,8 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
               type="text"
               placeholder={
                 isArabic
-                  ? 'بحث بالاسم، المدينة (الشابة، طبلبة، القيروان...)، الولاية، أو النص التاريخي...'
-                  : 'Search by site name, city (Chebba, Teboulba, Kairouan...), governorate...'
+                  ? 'بحث بالاسم أو المدينة (قصيبة المديوني، الشابة، طبلبة، القيروان، توزر...)'
+                  : 'Search by site name, city (Ksibet El Mediouni, Chebba, Kairouan...), governorate...'
               }
               value={searchTerm}
               onChange={(e) => setSearchTerm(e.target.value)}
@@ -159,10 +225,14 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
           </div>
         </div>
 
-        {/* Category Filter Pills */}
+        {/* Category Filter Buttons */}
         <div className="flex flex-wrap gap-2 pt-2 border-t border-emerald-500/10">
           {TUNISIAN_SITE_CATEGORIES.map((cat) => {
             const isActive = selectedCategory === cat.id;
+            const count =
+              cat.id === 'all'
+                ? TUNISIAN_RELIGIOUS_SITES.length
+                : TUNISIAN_RELIGIOUS_SITES.filter((s) => s.category === cat.id).length;
             return (
               <button
                 key={cat.id}
@@ -176,7 +246,7 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
                     : 'bg-slate-50 border-emerald-100 text-emerald-900 hover:border-amber-400'
                 }`}
               >
-                {isArabic ? cat.labelAr : cat.labelEn}
+                {isArabic ? cat.labelAr : cat.labelEn} ({count})
               </button>
             );
           })}
@@ -211,7 +281,11 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
           <div
             key={site.id}
             className={`group rounded-2xl overflow-hidden cursor-pointer transition-all duration-300 hover:-translate-y-1 ${
-              darkMode
+              site.featured
+                ? darkMode
+                  ? 'bg-emerald-900/70 border-2 border-amber-500/70 hover:border-amber-400'
+                  : 'bg-white border-2 border-amber-400 hover:border-amber-500'
+                : darkMode
                 ? 'bg-emerald-900/50 border border-emerald-800 hover:border-amber-500/60'
                 : 'bg-white border border-emerald-100 hover:border-amber-500/60'
             } shadow-md hover:shadow-xl flex flex-col justify-between`}
@@ -223,31 +297,36 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
                 <img
                   src={site.imageUrl}
                   alt={isArabic ? site.imageAltAr : site.imageAltEn}
+                  referrerPolicy="no-referrer"
                   className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
                   loading="lazy"
                   onError={(e) => {
-                    // Graceful fallback to default asset if network or bundle drops image
                     const target = e.currentTarget;
                     if (!target.src.endsWith('/icons/icon-512.png')) {
+                      setBrokenImageIds((prev) => ({ ...prev, [site.id]: true }));
                       target.src = '/icons/icon-512.png';
                     }
                   }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-black/20" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/15 to-black/30" />
 
-                {/* Badges on Image */}
+                {/* Top Badges on Image */}
                 <div className="absolute top-3 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
-                  <span className="px-2.5 py-1 rounded-full bg-emerald-950/80 backdrop-blur-md text-amber-300 text-[11px] font-bold border border-amber-400/40">
+                  <span className="px-2.5 py-1 rounded-lg bg-emerald-950/85 backdrop-blur-md text-amber-300 text-[11px] font-bold border border-amber-400/40">
                     {isArabic ? site.categoryAr : site.categoryEn}
                   </span>
-                  <span className="px-2.5 py-1 rounded-full bg-black/60 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1">
-                    <MapPin className="w-3 h-3 text-amber-400" />
-                    <span>{isArabic ? site.cityAr : site.cityEn}</span>
+                  <span className="px-2.5 py-1 rounded-lg bg-black/65 backdrop-blur-md text-white text-[11px] font-medium flex items-center gap-1 max-w-[55%] truncate">
+                    <MapPin className="w-3 h-3 text-amber-400 shrink-0" />
+                    <span className="truncate">{isArabic ? site.cityAr : site.cityEn}</span>
                   </span>
                 </div>
 
-                <div className="absolute bottom-2 left-3 right-3 text-amber-200 text-xs font-medium truncate pointer-events-none">
-                  <span>{isArabic ? site.governorateAr : site.governorateEn}</span>
+                {/* Bottom Overlay: Governorate + Explicit Image Source Badge (Real vs AI-Generated) */}
+                <div className="absolute bottom-2.5 left-3 right-3 flex items-center justify-between gap-2 pointer-events-none">
+                  <span className="text-amber-200 text-[11px] font-medium truncate">
+                    {isArabic ? site.governorateAr : site.governorateEn}
+                  </span>
+                  {renderImageSourceBadge(site)}
                 </div>
               </div>
 
@@ -280,7 +359,7 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
             {/* Footer with Details button */}
             <div className="p-4 pt-3 border-t border-emerald-500/10 flex items-center justify-between text-xs font-semibold">
               <span className="text-slate-400 dark:text-emerald-400 text-[11px]">
-                {site.scholarlyReferencesAr.length} {isArabic ? 'مراجع كلاسيكية' : 'citations'}
+                {site.scholarlyReferencesAr.length} {isArabic ? 'مراجع تاريخية' : 'citations'}
               </span>
               <span className="inline-flex items-center gap-1 text-amber-600 dark:text-amber-400 group-hover:underline">
                 <span>{isArabic ? 'التفاصيل والمصادر' : 'View Details'}</span>
@@ -320,13 +399,19 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
             }`}
           >
             {/* Modal Image & Header */}
-            <div className="relative aspect-[16/9] max-h-64 overflow-hidden bg-emerald-950 shrink-0">
+            <div className="relative aspect-[16/9] max-h-72 overflow-hidden bg-emerald-950 shrink-0">
               <img
                 src={selectedSite.imageUrl}
                 alt={isArabic ? selectedSite.imageAltAr : selectedSite.imageAltEn}
+                referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/40 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/85 via-black/35 to-black/25" />
+
+              {/* Image Provenance Label visibly stamped on modal image */}
+              <div className="absolute top-4 left-4">
+                {renderImageSourceBadge(selectedSite)}
+              </div>
 
               <button
                 type="button"
@@ -339,7 +424,7 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
 
               <div className="absolute bottom-4 left-5 right-5 space-y-1 text-white">
                 <div className="flex flex-wrap items-center gap-2 mb-1">
-                  <span className="px-2.5 py-0.5 rounded-full bg-amber-500 text-emerald-950 text-xs font-extrabold">
+                  <span className="px-2.5 py-0.5 rounded-lg bg-amber-500 text-emerald-950 text-xs font-extrabold">
                     {isArabic ? selectedSite.categoryAr : selectedSite.categoryEn}
                   </span>
                   <span className="text-xs text-amber-200 flex items-center gap-1 font-semibold">
@@ -359,6 +444,28 @@ export const TunisianShrinesTab: React.FC<TunisianShrinesTabProps> = ({
 
             {/* Modal Body */}
             <div className="p-6 overflow-y-auto space-y-5 text-xs sm:text-sm leading-relaxed">
+              {/* Transparent Image Source Notice */}
+              <div
+                className={`px-4 py-2.5 rounded-xl border text-xs font-medium flex items-center gap-2 ${
+                  selectedSite.imageSourceType === 'ai'
+                    ? darkMode
+                      ? 'bg-amber-950/50 border-amber-700/60 text-amber-200'
+                      : 'bg-amber-50 border-amber-200 text-amber-900'
+                    : darkMode
+                    ? 'bg-emerald-950/60 border-emerald-800 text-emerald-200'
+                    : 'bg-emerald-50 border-emerald-200 text-emerald-900'
+                }`}
+              >
+                {selectedSite.imageSourceType === 'ai' ? (
+                  <Sparkles className="w-4 h-4 text-amber-500 shrink-0" />
+                ) : (
+                  <Camera className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+                )}
+                <span>
+                  {isArabic ? selectedSite.imageSourceLabelAr : selectedSite.imageSourceLabelEn}
+                </span>
+              </div>
+
               {/* Historical Overview */}
               <div>
                 <h4 className="font-bold text-amber-600 dark:text-amber-400 mb-1.5 flex items-center gap-2 text-sm sm:text-base">
