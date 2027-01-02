@@ -143,9 +143,16 @@ export default function AboutSystemTab({
               <span className="font-bold text-amber-500 block mb-0.5">
                 {isArabic ? 'المستودع الرسمي / المصدر' : 'Official Repository / Source'}
               </span>
-              <span dir="ltr" className="font-mono">
-                [Repository URL] • v2.5.0 Pro
-              </span>
+              <a
+                href="https://github.com/nizartech/Muslim-OS-2.0.5-pro"
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="font-mono text-amber-500 hover:underline break-all"
+              >
+                github.com/nizartech/Muslim-OS-2.0.5-pro
+              </a>
+              <span dir="ltr" className="font-mono opacity-75"> • v2.5.0 Pro</span>
             </div>
           </div>
 
@@ -288,7 +295,15 @@ export default function AboutSystemTab({
                   <br />
                   Official App: MUSLIM OS (نظام المسلم) • Package ID: com.elaybanizar.muslimos
                   <br />
-                  WhatsApp: 0021653991109 • Repository: [Repository URL]
+                  WhatsApp: 0021653991109 • Repository:{' '}
+                  <a
+                    href="https://github.com/nizartech/Muslim-OS-2.0.5-pro"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-amber-500 hover:underline break-all"
+                  >
+                    https://github.com/nizartech/Muslim-OS-2.0.5-pro
+                  </a>
                 </p>
                 <ul className="list-disc list-inside space-y-1 text-xs">
                   <li>Licensed under the Apache License, Version 2.0 (see root <code>LICENSE</code> and <code>NOTICE</code> files).</li>

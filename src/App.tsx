@@ -150,6 +150,12 @@ import { VoluntaryFastingItem } from './utils/fastingUtils';
 import { SectionFeedbackPanel } from './components/SectionFeedbackPanel';
 import { isSectionFeedbackEnabled } from './utils/sectionFeedbackService';
 import FocusPomodoroGuard from './components/FocusPomodoroGuard';
+import SelfUpdatePanel from './components/SelfUpdatePanel';
+import {
+  SelfUpdateState,
+  loadSelfUpdateState,
+  runSelfUpdateCheck,
+} from './utils/selfUpdateService';
 import {
   LANGUAGES,
   LANGUAGE_META_MAP,
@@ -183,6 +189,25 @@ export default function App() {
   const [focusChapterId, setFocusChapterId] = useState<string | null>(null);
   const [focusSearchQuery, setFocusSearchQuery] = useState<string | null>(null);
   const [headerSearchQuery, setHeaderSearchQuery] = useState<string>('');
+  const [selfUpdateState, setSelfUpdateState] = useState<SelfUpdateState>(() => loadSelfUpdateState());
+  const [showAutoUpdateToast, setShowAutoUpdateToast] = useState<boolean>(false);
+
+  // Automatic silent check: runs a network update ONLY if > 700 days have passed since the last update
+  useEffect(() => {
+    let active = true;
+    void runSelfUpdateCheck({ force: false }).then((res) => {
+      if (!active) return;
+      if (res.didRunNetworkCheck) {
+        setSelfUpdateState(res.state);
+        if (res.wasUpdated) {
+          setShowAutoUpdateToast(true);
+        }
+      }
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
 
   const handleCrossNavigate = (tab: string, focusId?: string) => {
     const resolvedTab = tab === 'smart-search' ? 'ai' : tab;
@@ -2254,6 +2279,14 @@ export default function App() {
                   )}
                 </form>
 
+                {/* Automatic 700-Day Self-Update Panel */}
+                <SelfUpdatePanel
+                  isArabic={isArabic}
+                  darkMode={darkMode}
+                  state={selfUpdateState}
+                  onStateChange={setSelfUpdateState}
+                />
+
                 <button
                   type="button"
                   onClick={() => {
@@ -2397,6 +2430,33 @@ export default function App() {
         isArabic={isArabic}
         darkMode={darkMode}
       />
+
+      {/* Discreet toast shown only when an automatic 700-day self-update completes */}
+      {showAutoUpdateToast && (
+        <div
+          data-testid="auto-update-toast"
+          className={`fixed top-20 end-4 z-[70] max-w-sm rounded-2xl border p-3.5 shadow-2xl flex items-start gap-2.5 text-xs ${
+            darkMode
+              ? 'bg-emerald-950/95 border-amber-400/60 text-amber-50'
+              : 'bg-white border-emerald-300 text-emerald-950'
+          }`}
+        >
+          <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
+          <p className="leading-relaxed flex-1 font-semibold">
+            {isArabic
+              ? 'تم التحديث الذاتي للروابط والمصادر الرسمية بنجاح بعد مرور أكثر من 700 يوم على آخر تحديث.'
+              : 'Official links and verified sources were automatically refreshed after 700+ days.'}
+          </p>
+          <button
+            type="button"
+            onClick={() => setShowAutoUpdateToast(false)}
+            className="text-amber-500 hover:opacity-80 font-bold"
+            aria-label={isArabic ? 'إغلاق' : 'Close'}
+          >
+            ×
+          </button>
+        </div>
+      )}
     </div>
   );
 }

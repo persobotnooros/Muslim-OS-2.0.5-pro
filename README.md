@@ -9,7 +9,7 @@ An open-source, free, ad-free Islamic life and sacred knowledge platform created
 - **Android Package ID / معرّف التطبيق:** `com.elaybanizar.muslimos`
 - **Version / الإصدار:** `2.5.0 Pro`
 - **Contact / التواصل (WhatsApp):** `0021653991109`
-- **Official Repository / المستودع الرسمي:** `[Repository URL]`
+- **Official Repository / المستودع الرسمي:** [https://github.com/nizartech/Muslim-OS-2.0.5-pro](https://github.com/nizartech/Muslim-OS-2.0.5-pro)
 
 ---
 

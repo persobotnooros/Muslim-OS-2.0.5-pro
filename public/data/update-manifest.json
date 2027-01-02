@@ -1,0 +1,64 @@
+{
+  "schemaVersion": 1,
+  "appVersion": "2.5.0",
+  "manifestUpdatedAt": "2027-01-01T00:00:00.000Z",
+  "updateCycleDays": 700,
+  "officialRepoUrl": "https://github.com/nizartech/Muslim-OS-2.0.5-pro",
+  "noticeAr": "هذا الملف يُحدَّث دورياً من المستودع الرسمي لضمان استمرار عمل الروابط والمصادر الموثوقة تلقائياً كل 700 يوم.",
+  "noticeEn": "This manifest is maintained in the official repository so links and verified sources refresh automatically after 700 days.",
+  "links": {
+    "quranApi": "https://api.alquran.cloud/v1",
+    "kingFahdComplex": "https://qurancomplex.gov.sa",
+    "shamela": "https://shamela.ws",
+    "waqfeya": "https://waqfeya.net",
+    "dorar": "https://dorar.net",
+    "islamqa": "https://islamqa.info",
+    "binbaz": "https://binbaz.org.sa",
+    "sunnah": "https://sunnah.com",
+    "archiveIslamic": "https://archive.org"
+  },
+  "sources": [
+    {
+      "id": "king-fahd-complex",
+      "labelAr": "مجمع الملك فهد لطباعة المصحف الشريف",
+      "labelEn": "King Fahd Complex for the Printing of the Holy Quran",
+      "url": "https://qurancomplex.gov.sa",
+      "category": "quran"
+    },
+    {
+      "id": "shamela-library",
+      "labelAr": "المكتبة الشاملة",
+      "labelEn": "Al-Maktaba Al-Shamela",
+      "url": "https://shamela.ws",
+      "category": "library"
+    },
+    {
+      "id": "waqfeya-library",
+      "labelAr": "المكتبة الوقفية للكتب المصورة",
+      "labelEn": "Al-Waqfeya Digital Library",
+      "url": "https://waqfeya.net",
+      "category": "library"
+    },
+    {
+      "id": "dorar-sunnah",
+      "labelAr": "الدرر السنية — الموسوعة الحديثية والفقهية",
+      "labelEn": "Al-Dorar Al-Saniyyah",
+      "url": "https://dorar.net",
+      "category": "hadith"
+    },
+    {
+      "id": "sunnah-com",
+      "labelAr": "موسوعة السنة النبوية (Sunnah.com)",
+      "labelEn": "Sunnah.com Hadith Collection",
+      "url": "https://sunnah.com",
+      "category": "hadith"
+    },
+    {
+      "id": "alquran-cloud",
+      "labelAr": "واجهة القرآن الكريم الرقمية (AlQuran Cloud)",
+      "labelEn": "AlQuran Cloud API",
+      "url": "https://api.alquran.cloud/v1",
+      "category": "api"
+    }
+  ]
+}
