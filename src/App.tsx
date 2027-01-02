@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026-2027 Elayba Nizar - Tunisia (MUSLIM OS / نظام المسلم)
+
 import React, { useState, useEffect, useRef } from 'react';
 import {
   Compass,
@@ -2290,6 +2293,42 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Compact Persistent Attribution & License Footer (Web & Android APK) */}
+      <footer
+        data-testid="app-license-footer"
+        className={`mt-8 border-t text-xs py-4 px-4 pb-16 sm:pb-4 ${
+          darkMode
+            ? 'border-emerald-800/70 bg-emerald-950/60 text-emerald-200/80'
+            : 'border-emerald-200/80 bg-emerald-50/60 text-emerald-900/80'
+        }`}
+      >
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-2 text-center sm:text-start">
+          <p className="font-medium">
+            <span dir="ltr" className="font-mono">
+              © 2026-2027 MUSLIM OS
+            </span>{' '}
+            {isArabic ? '(نظام المسلم) • المطوِّر الأصلي:' : '• Original Creator:'}{' '}
+            <span dir="ltr" className="font-semibold text-amber-500">
+              Elayba Nizar - Tunisia
+            </span>{' '}
+            <span dir="ltr" className="font-mono opacity-80">
+              • Apache-2.0
+            </span>
+          </p>
+          <button
+            type="button"
+            onClick={() => handleCrossNavigate('about')}
+            className={`px-3 py-1 rounded-lg border font-bold text-[11px] transition whitespace-nowrap ${
+              darkMode
+                ? 'border-amber-500/40 text-amber-300 hover:bg-amber-500/15'
+                : 'border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+            }`}
+          >
+            {isArabic ? 'التعريف والترخيص (Apache 2.0)' : 'About & License (Apache 2.0)'}
+          </button>
+        </div>
+      </footer>
 
       {/* Bidirectional Hijri <-> Gregorian Date Converter Modal */}
       <DateConverterModal

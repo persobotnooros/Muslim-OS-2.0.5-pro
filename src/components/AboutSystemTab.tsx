@@ -1,5 +1,8 @@
-import React from 'react';
-import { AlertTriangle, Info, ShieldCheck } from 'lucide-react';
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026-2027 Elayba Nizar - Tunisia (MUSLIM OS / نظام المسلم)
+
+import React, { useState } from 'react';
+import { AlertTriangle, FileText, Info, Scale, ShieldCheck, X } from 'lucide-react';
 
 interface AboutSystemTabProps {
   isArabic: boolean;
@@ -14,6 +17,8 @@ export default function AboutSystemTab({
   aboutBody,
   fiqhDisclaimer,
 }: AboutSystemTabProps) {
+  const [showLicenseModal, setShowLicenseModal] = useState(false);
+
   const cardBg = darkMode
     ? 'bg-emerald-900/60 border border-emerald-800'
     : 'bg-white border border-emerald-100';
@@ -86,6 +91,69 @@ export default function AboutSystemTab({
             <ShieldCheck className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
             <span>{fiqhDisclaimer}</span>
           </div>
+        </div>
+
+        {/* Apache License 2.0, Attribution & Brand Identity Card */}
+        <div
+          className={`p-5 rounded-2xl border space-y-3 ${
+            darkMode
+              ? 'bg-emerald-950/75 border-emerald-700/80 text-emerald-50'
+              : 'bg-emerald-50/70 border-emerald-200 text-emerald-950'
+          }`}
+          data-testid="about-license-card"
+        >
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div className="flex items-center gap-2.5">
+              <div className="p-2 rounded-xl bg-amber-500/15 border border-amber-500/35 text-amber-500">
+                <Scale className="w-5 h-5" />
+              </div>
+              <div>
+                <h3 className="text-sm sm:text-base font-extrabold">
+                  {isArabic
+                    ? 'الترخيص المفتوح والملكية الفكرية (Apache License 2.0)'
+                    : 'Open-Source License & Attribution (Apache License 2.0)'}
+                </h3>
+                <p className={`text-[11px] font-mono ${darkMode ? 'text-emerald-300/80' : 'text-emerald-800/80'}`} dir="ltr">
+                  SPDX: Apache-2.0 • com.elaybanizar.muslimos
+                </p>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              data-testid="open-license-dialog-btn"
+              onClick={() => setShowLicenseModal(true)}
+              className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs inline-flex items-center gap-1.5 shadow-sm transition whitespace-nowrap"
+            >
+              <FileText className="w-3.5 h-3.5 shrink-0" />
+              <span>{isArabic ? 'عرض نص LICENSE و NOTICE' : 'View License & NOTICE'}</span>
+            </button>
+          </div>
+
+          <div className={`grid grid-cols-1 sm:grid-cols-2 gap-2.5 text-xs ${darkMode ? 'text-emerald-100/90' : 'text-emerald-900'}`}>
+            <div className={`p-3 rounded-xl border ${darkMode ? 'bg-emerald-950/60 border-emerald-800' : 'bg-white border-emerald-100'}`}>
+              <span className="font-bold text-amber-500 block mb-0.5">
+                {isArabic ? 'المطوِّر الأصلي وحقوق النشر' : 'Original Creator & Copyright'}
+              </span>
+              <span dir="ltr" className="font-mono font-semibold">
+                © 2026-2027 Elayba Nizar - Tunisia
+              </span>
+            </div>
+            <div className={`p-3 rounded-xl border ${darkMode ? 'bg-emerald-950/60 border-emerald-800' : 'bg-white border-emerald-100'}`}>
+              <span className="font-bold text-amber-500 block mb-0.5">
+                {isArabic ? 'المستودع الرسمي / المصدر' : 'Official Repository / Source'}
+              </span>
+              <span dir="ltr" className="font-mono">
+                [Repository URL] • v2.5.0 Pro
+              </span>
+            </div>
+          </div>
+
+          <p className={`text-xs leading-relaxed ${darkMode ? 'text-emerald-100/90' : 'text-emerald-900'}`}>
+            {isArabic
+              ? 'هذا التطبيق مفتوح المصدر بموجب رخصة Apache License 2.0، مما يتيح لأي شخص استخدام الكود وتعديله بحرية للخير، بشرط الإبقاء على إشعارات حقوق النشر ونسبة الفضل للمطوِّر الأصلي (Elayba Nizar - Tunisia) وملفَي LICENSE وNOTICE في كل نسخة ويب أو APK، والتصريح الواضح بأي تعديل دون استخدام اسم التطبيق أو شعاره للإيحاء بأنه نسخة رسمية.'
+              : 'This project is open source under the Apache License 2.0. Anyone may freely use, modify, and redistribute it, provided all copyright, patent, trademark, and attribution notices crediting Elayba Nizar - Tunisia (plus LICENSE and NOTICE) remain intact in every web and Android APK build. Forks must clearly state they are modified versions and must not use the official name, logo, or package ID to imply endorsement.'}
+          </p>
         </div>
 
         {/* Prominent Original Developer Attribution & Quranic Warning Notice (moved from Settings) */}
@@ -177,6 +245,82 @@ export default function AboutSystemTab({
           </div>
         </div>
       </div>
+
+      {/* License & NOTICE Dialog */}
+      {showLicenseModal && (
+        <div
+          className="fixed inset-0 z-[90] bg-black/70 backdrop-blur-sm flex items-center justify-center p-4"
+          role="dialog"
+          aria-modal="true"
+          data-testid="license-notice-modal"
+          onClick={() => setShowLicenseModal(false)}
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className={`w-full max-w-2xl max-h-[88vh] overflow-y-auto rounded-3xl border shadow-2xl p-6 space-y-5 ${
+              darkMode
+                ? 'bg-[#04231c] border-emerald-700 text-amber-50'
+                : 'bg-[#fdfbf7] border-emerald-200 text-emerald-950'
+            }`}
+          >
+            <div className="flex items-start justify-between gap-3 border-b border-emerald-500/20 pb-3">
+              <div className="flex items-center gap-2.5">
+                <Scale className="w-5 h-5 text-amber-500 shrink-0" />
+                <h3 className="text-lg font-extrabold">
+                  {isArabic ? 'إشعار Apache License 2.0 و NOTICE الرسمي' : 'Apache License 2.0 & Official NOTICE'}
+                </h3>
+              </div>
+              <button
+                type="button"
+                onClick={() => setShowLicenseModal(false)}
+                aria-label={isArabic ? 'إغلاق' : 'Close'}
+                className="p-1.5 rounded-xl hover:bg-emerald-500/15 transition"
+              >
+                <X className="w-5 h-5" />
+              </button>
+            </div>
+
+            <div className="space-y-4 text-xs sm:text-sm leading-relaxed">
+              <div className={`p-4 rounded-2xl border space-y-2 ${darkMode ? 'bg-emerald-950/75 border-emerald-800' : 'bg-white border-emerald-200'}`} dir="ltr">
+                <p className="font-bold text-amber-500">Apache License — Version 2.0 (SPDX: Apache-2.0)</p>
+                <p className="font-mono text-xs">
+                  Copyright 2026-2027 Elayba Nizar - Tunisia
+                  <br />
+                  Official App: MUSLIM OS (نظام المسلم) • Package ID: com.elaybanizar.muslimos
+                  <br />
+                  WhatsApp: 0021653991109 • Repository: [Repository URL]
+                </p>
+                <ul className="list-disc list-inside space-y-1 text-xs">
+                  <li>Licensed under the Apache License, Version 2.0 (see root <code>LICENSE</code> and <code>NOTICE</code> files).</li>
+                  <li>Modified versions and forks are permitted, provided all original copyright, patent, trademark, and attribution notices remain intact.</li>
+                  <li>Modified files must prominently state that they were changed.</li>
+                  <li>Forks must not claim original authorship or use the official name, logo, or package ID to imply official endorsement.</li>
+                </ul>
+              </div>
+
+              <div className={`p-4 rounded-2xl border space-y-2 ${darkMode ? 'bg-emerald-950/75 border-emerald-800' : 'bg-white border-emerald-200'}`} dir="rtl">
+                <p className="font-bold text-amber-500">إشعار النِّسبة الرسمية وحماية الهوية (العربية)</p>
+                <ul className="list-disc list-inside space-y-1 text-xs">
+                  <li>هذا العمل الأصلي هو تطبيق <strong>MUSLIM OS (نظام المسلم)</strong> للمطوِّر <strong>Elayba Nizar - Tunisia</strong>، صدقة جارية مجانية لوجه الله تعالى.</li>
+                  <li>يُسمح باستخدام الكود وتعديله وتوزيعه وفق رخصة <strong>Apache License 2.0</strong> مع إلزامية الإبقاء على ملفَي <code>LICENSE</code> و<code>NOTICE</code> وجميع إشعارات الحقوق في نسخ الويب وAPK.</li>
+                  <li>يجب التصريح بوضوح بأي تعديلات تُجرى على الملفات أو النسخ المشتقة (Forks).</li>
+                  <li>يُمنع ادّعاء ملكية العمل الأصلي أو استخدام الاسم أو الشعار أو معرّف الحزمة الرسمي للإيحاء بأن النسخة المعدَّلة رسمية أو معتمدة.</li>
+                </ul>
+              </div>
+            </div>
+
+            <div className="flex justify-end pt-1">
+              <button
+                type="button"
+                onClick={() => setShowLicenseModal(false)}
+                className="px-5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs transition"
+              >
+                {isArabic ? 'إغلاق' : 'Close'}
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }

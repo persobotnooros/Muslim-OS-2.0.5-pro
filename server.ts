@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026-2027 Elayba Nizar - Tunisia (MUSLIM OS / نظام المسلم)
+
 import express from 'express';
 import { GoogleGenAI } from '@google/genai';
 import path from 'path';

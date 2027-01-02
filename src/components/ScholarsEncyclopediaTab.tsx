@@ -1,3 +1,6 @@
+// SPDX-License-Identifier: Apache-2.0
+// Copyright 2026-2027 Elayba Nizar - Tunisia (MUSLIM OS / نظام المسلم)
+
 import React, { useEffect, useMemo, useState } from 'react';
 import { BookOpen, Compass, GraduationCap, Info, MapPin, Network, Search, UserCheck, Users } from 'lucide-react';
 import {
