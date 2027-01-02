@@ -188,7 +188,10 @@ export default function App() {
   const [focusPlaceId, setFocusPlaceId] = useState<string | null>(null);
   const [focusChapterId, setFocusChapterId] = useState<string | null>(null);
   const [focusSearchQuery, setFocusSearchQuery] = useState<string | null>(null);
+  const [searchNonce, setSearchNonce] = useState<number>(0);
   const [headerSearchQuery, setHeaderSearchQuery] = useState<string>('');
+  const [headerSearchFocused, setHeaderSearchFocused] = useState<boolean>(false);
+  const [headerSearchComposing, setHeaderSearchComposing] = useState<boolean>(false);
   const [selfUpdateState, setSelfUpdateState] = useState<SelfUpdateState>(() => loadSelfUpdateState());
   const [showAutoUpdateToast, setShowAutoUpdateToast] = useState<boolean>(false);
 
@@ -216,7 +219,10 @@ export default function App() {
     else if (resolvedTab === 'sciences-tree') setFocusScienceId(focusId || null);
     else if (resolvedTab === 'islamic-atlas') setFocusPlaceId(focusId || null);
     else if (resolvedTab === 'quran-encyclopedia') setFocusChapterId(focusId || null);
-    else if (resolvedTab === 'ai') setFocusSearchQuery(focusId || null);
+    else if (resolvedTab === 'ai') {
+      setFocusSearchQuery(focusId || null);
+      setSearchNonce((n) => n + 1);
+    }
     setActiveTab(resolvedTab as any);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -939,6 +945,14 @@ export default function App() {
               data-testid="top-smart-search-input"
               value={headerSearchQuery}
               onChange={(e) => setHeaderSearchQuery(e.target.value)}
+              onInput={(e) => setHeaderSearchQuery(e.currentTarget.value)}
+              onFocus={() => setHeaderSearchFocused(true)}
+              onBlur={() => setHeaderSearchFocused(false)}
+              onCompositionStart={() => setHeaderSearchComposing(true)}
+              onCompositionEnd={(e) => {
+                setHeaderSearchComposing(false);
+                setHeaderSearchQuery(e.currentTarget.value);
+              }}
               aria-label={isArabic ? 'محرك البحث الإسلامي الذكي' : 'Smart Islamic Search Engine'}
               className={`w-full ps-11 sm:ps-12 pe-10 py-2.5 sm:py-3 rounded-full border-2 text-sm sm:text-base transition focus:outline-none focus:ring-2 focus:ring-amber-500/40 shadow-inner ${
                 darkMode
@@ -946,7 +960,7 @@ export default function App() {
                   : 'bg-white border-emerald-700/40 text-emerald-950 focus:border-amber-500'
               }`}
             />
-            {headerSearchQuery.length === 0 && (
+            {!headerSearchFocused && !headerSearchComposing && headerSearchQuery.length === 0 && (
               <span
                 aria-hidden="true"
                 className={`pointer-events-none absolute top-1/2 -translate-y-1/2 start-11 sm:start-12 end-10 truncate text-sm sm:text-base font-bold animate-pulse select-none ${
@@ -1953,6 +1967,7 @@ export default function App() {
             lang={lang}
             madhhab={madhhab}
             initialQuery={focusSearchQuery}
+            searchNonce={searchNonce}
             onNavigateTab={handleCrossNavigate}
           />
         )}
