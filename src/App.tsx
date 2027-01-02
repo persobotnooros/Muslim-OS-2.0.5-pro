@@ -53,6 +53,10 @@ import {
   Star,
   Info,
   HardDriveDownload,
+  HeartHandshake,
+  Users,
+  Network,
+  LayoutGrid,
 } from 'lucide-react';
 import {
   MADHHABS,
@@ -82,7 +86,19 @@ import IslamicSectsTab from './components/IslamicSectsTab';
 import ArbaeenTab from './components/ArbaeenTab';
 import SeerahTab from './components/SeerahTab';
 import ProphetsTab from './components/ProphetsTab';
-import GoogleSearchTab from './components/GoogleSearchTab';
+import SmartIslamicSearchTab from './components/SmartIslamicSearchTab';
+import FamilyGuideTab from './components/FamilyGuideTab';
+import ScholarsEncyclopediaTab from './components/ScholarsEncyclopediaTab';
+import IslamicSciencesTreeTab from './components/IslamicSciencesTreeTab';
+import IslamicAtlasTab from './components/IslamicAtlasTab';
+import QuranSciencesEncyclopediaTab from './components/QuranSciencesEncyclopediaTab';
+import MyMuslimOsDashboard from './components/MyMuslimOsDashboard';
+import {
+  MY_DASHBOARD_STORAGE_KEY,
+  MyMuslimOsState,
+  loadMyMuslimOsState,
+  saveMyMuslimOsState,
+} from './utils/myMuslimOsLayout';
 import AboutSystemTab from './components/AboutSystemTab';
 import UserProtectionTab from './components/UserProtectionTab';
 import BalaghahTab from './components/BalaghahTab';
@@ -130,6 +146,7 @@ import VoluntaryFastingCard from './components/VoluntaryFastingCard';
 import { VoluntaryFastingItem } from './utils/fastingUtils';
 import { SectionFeedbackPanel } from './components/SectionFeedbackPanel';
 import { isSectionFeedbackEnabled } from './utils/sectionFeedbackService';
+import FocusPomodoroGuard from './components/FocusPomodoroGuard';
 import {
   LANGUAGES,
   LANGUAGE_META_MAP,
@@ -144,16 +161,39 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'masahif' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'masahif' | 'quran-encyclopedia' | 'sciences-tree' | 'scholars' | 'islamic-atlas' | 'family' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'masahif', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'privacy', 'settings'];
+      if (paramTab === 'smart-search') return 'ai';
+      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'masahif', 'quran-encyclopedia', 'sciences-tree', 'scholars', 'islamic-atlas', 'family', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'privacy', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
     }
     return 'dashboard';
   });
+  const [myOsState, setMyOsState] = useState<MyMuslimOsState>(() => loadMyMuslimOsState());
+  const [focusTopicId, setFocusTopicId] = useState<string | null>(null);
+  const [focusScholarId, setFocusScholarId] = useState<string | null>(null);
+  const [focusScienceId, setFocusScienceId] = useState<string | null>(null);
+  const [focusPlaceId, setFocusPlaceId] = useState<string | null>(null);
+  const [focusChapterId, setFocusChapterId] = useState<string | null>(null);
+  const [focusSearchQuery, setFocusSearchQuery] = useState<string | null>(null);
+  const [headerSearchQuery, setHeaderSearchQuery] = useState<string>('');
+
+  const handleCrossNavigate = (tab: string, focusId?: string) => {
+    const resolvedTab = tab === 'smart-search' ? 'ai' : tab;
+    if (resolvedTab === 'family') setFocusTopicId(focusId || null);
+    else if (resolvedTab === 'scholars') setFocusScholarId(focusId || null);
+    else if (resolvedTab === 'sciences-tree') setFocusScienceId(focusId || null);
+    else if (resolvedTab === 'islamic-atlas') setFocusPlaceId(focusId || null);
+    else if (resolvedTab === 'quran-encyclopedia') setFocusChapterId(focusId || null);
+    else if (resolvedTab === 'ai') setFocusSearchQuery(focusId || null);
+    setActiveTab(resolvedTab as any);
+    if (typeof window !== 'undefined') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+  };
   const [madhhab, setMadhhab] = useState<string>(() => {
     const saved = localStorage.getItem('muslim_os_madhhab') || 'general';
     return saved === 'jafari' ? 'general' : saved;
@@ -537,6 +577,7 @@ export default function App() {
     localStorage.setItem('muslim_os_khatma', JSON.stringify(khatmaPages));
     localStorage.setItem('muslim_os_habits_' + new Date().toDateString(), JSON.stringify(habits));
     localStorage.setItem(NOTES_STORAGE_KEY, JSON.stringify(notes));
+    saveMyMuslimOsState(myOsState);
     if (typeof document !== 'undefined') {
       document.documentElement.lang = lang;
       document.documentElement.dir = getDirection(lang);
@@ -553,7 +594,7 @@ export default function App() {
       }
       return prev;
     });
-  }, [madhhab, cityName, lang, isArabic, darkMode, tasbihCount, khatmaPages, habits, notes]);
+  }, [madhhab, cityName, lang, isArabic, darkMode, tasbihCount, khatmaPages, habits, notes, myOsState]);
 
   // Auto-detect language by IP on first visit when user has not saved/chosen one
   useEffect(() => {
@@ -569,11 +610,13 @@ export default function App() {
     return () => window.removeEventListener('gmp-quota-exceeded', onQuotaExceeded);
   }, []);
 
-  // Keep notes synchronized across browser tabs / windows
+  // Keep notes and customizable dashboard synchronized across browser tabs / windows
   useEffect(() => {
     const onStorage = (e: StorageEvent) => {
       if (e.key === NOTES_STORAGE_KEY) {
         setNotes(loadSavedNotes());
+      } else if (e.key === MY_DASHBOARD_STORAGE_KEY) {
+        setMyOsState(loadMyMuslimOsState());
       }
     };
     window.addEventListener('storage', onStorage);
@@ -852,14 +895,69 @@ export default function App() {
         </div>
       </header>
 
+      {/* Google-style Smart Islamic Search Bar ABOVE the Navigation Menu */}
+      <div className={`border-b ${darkMode ? 'border-emerald-800/80 bg-emerald-950/95' : 'border-emerald-200/80 bg-[#f6f1e6]/95'} backdrop-blur px-4 py-2.5 shadow-sm`}>
+        <form
+          onSubmit={(e) => {
+            e.preventDefault();
+            handleCrossNavigate('ai', headerSearchQuery.trim() || undefined);
+          }}
+          className="max-w-3xl mx-auto flex items-center gap-2"
+        >
+          <div className="relative flex-1">
+            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none z-10" />
+            <input
+              type="text"
+              data-testid="top-smart-search-input"
+              value={headerSearchQuery}
+              onChange={(e) => setHeaderSearchQuery(e.target.value)}
+              aria-label={isArabic ? 'محرك البحث الإسلامي الذكي' : 'Smart Islamic Search Engine'}
+              className={`w-full ps-11 sm:ps-12 pe-10 py-2.5 sm:py-3 rounded-full border-2 text-sm sm:text-base transition focus:outline-none focus:ring-2 focus:ring-amber-500/40 shadow-inner ${
+                darkMode
+                  ? 'bg-emerald-900/90 border-amber-500/50 text-amber-50 focus:border-amber-400'
+                  : 'bg-white border-emerald-700/40 text-emerald-950 focus:border-amber-500'
+              }`}
+            />
+            {headerSearchQuery.length === 0 && (
+              <span
+                aria-hidden="true"
+                className={`pointer-events-none absolute top-1/2 -translate-y-1/2 start-11 sm:start-12 end-10 truncate text-sm sm:text-base font-bold animate-pulse select-none ${
+                  darkMode ? 'text-amber-300/90' : 'text-emerald-800/80'
+                }`}
+              >
+                {isArabic ? 'محرك البحث الاسلامي الذكي' : 'Smart Islamic Search Engine'}
+              </span>
+            )}
+            {headerSearchQuery.length > 0 && (
+              <button
+                type="button"
+                onClick={() => setHeaderSearchQuery('')}
+                aria-label={isArabic ? 'مسح البحث' : 'Clear search'}
+                className="absolute top-1/2 -translate-y-1/2 end-3.5 text-xs font-bold text-amber-500 hover:text-amber-400 px-1.5 py-0.5 rounded-full"
+              >
+                ×
+              </button>
+            )}
+          </div>
+          <button
+            type="submit"
+            data-testid="top-smart-search-submit"
+            className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs sm:text-sm shadow-md transition whitespace-nowrap flex items-center gap-1.5 shrink-0"
+          >
+            <Search className="w-4 h-4 shrink-0" />
+            <span className="hidden sm:inline">{isArabic ? 'بحث' : 'Search'}</span>
+          </button>
+        </form>
+      </div>
+
       {/* Navigation Tabs */}
       <nav className={`sticky top-0 lg:top-[98px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto lg:overflow-x-visible`}>
         <div className="max-w-7xl mx-auto px-3 sm:px-4 flex gap-1.5 lg:flex-wrap lg:justify-center py-2 min-w-max lg:min-w-0">
           {[
             // 1. الرئيسية
             { id: 'dashboard', label: t.nav.dashboard, icon: Sparkles },
-            // 2. ما يخص طالب العلم والعلوم الشرعية واللغوية (في أول القائمة بعد الرئيسية)
-            { id: 'library', label: t.nav.library || (isArabic ? 'مكتبة الطالب' : 'Student Library'), icon: Library },
+            // 2. الترتيب الدقيق المطلوب بعد الرئيسية
+            { id: 'sciences-tree', label: t.nav.sciencesTree, icon: Network },
             { id: 'study', label: t.nav.study, icon: GraduationCap },
             { id: 'qalun', label: t.nav.qalun, icon: BookMarked },
             { id: 'masahif', label: t.nav.masahif, icon: BookOpen },
@@ -868,26 +966,29 @@ export default function App() {
             { id: 'nahw', label: t.nav.nahw, icon: PenTool },
             { id: 'sarf', label: t.nav.sarf, icon: Layers },
             { id: 'balaghah', label: t.nav.balaghah, icon: Feather },
-            { id: 'arud', label: t.nav.arud, icon: Music },
+            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
+            { id: 'quran-encyclopedia', label: t.nav.quranEncyclopedia, icon: BookOpen },
+            { id: 'library', label: t.nav.library || (isArabic ? 'مكتبة الطالب' : 'Student Library'), icon: Library },
+            // 3. باقي العلوم والأدوات مرتبة حسب أهميتها في حياة الطالب
             { id: 'knowledge', label: t.nav.knowledge, icon: BookMarked },
             { id: 'arbaeen', label: t.nav.arbaeen, icon: BookText },
             { id: 'fiqh', label: t.nav.fiqh, icon: Scale },
-            { id: 'aqidah', label: t.nav.aqidah, icon: ShieldCheck },
+            { id: 'arud', label: t.nav.arud, icon: Music },
+            { id: 'scholars', label: t.nav.scholars, icon: Users },
+            { id: 'islamic-atlas', label: t.nav.islamicAtlas, icon: Globe },
             { id: 'seerah', label: t.nav.seerah, icon: Compass },
             { id: 'prophets', label: t.nav.prophets, icon: Star },
             { id: 'sects', label: t.nav.sects, icon: History },
-            // 3. العبادات الأساسية والقرآن الكريم
             { id: 'quran', label: t.nav.quran, icon: BookOpen },
             { id: 'prayer', label: t.nav.prayer, icon: Clock },
             { id: 'adhkar', label: t.nav.adhkar, icon: Heart },
             { id: 'fasting', label: t.nav.fasting, icon: Flame },
+            { id: 'family', label: t.nav.family, icon: HeartHandshake },
             { id: 'finance', label: t.nav.finance, icon: BookMarked },
-            // 4. الأدوات والخدمات والمعالم
+            { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
             { id: 'shrines', label: t.nav.shrines, icon: Landmark },
             { id: 'mosques', label: t.nav.mosques, icon: MapPin },
-            { id: 'notes', label: t.nav.notes, icon: StickyNote, badge: activeReminderCount },
-            { id: 'ai', label: t.nav.ai, icon: Search },
-            // 5. الإعدادات والمعلومات الرسمية في نهاية القائمة
+            // 4. الإعدادات والمعلومات الرسمية في نهاية القائمة
             { id: 'settings', label: t.nav.settings, icon: Settings },
             { id: 'contact', label: t.nav.contact, icon: MessageCircle, blinkType: 'contact' },
             { id: 'about', label: t.nav.about, icon: Info, blinkType: 'about' },
@@ -954,14 +1055,73 @@ export default function App() {
         {/* ================= DASHBOARD TAB ================= */}
         {activeTab === 'dashboard' && (
           <div className="space-y-6">
+            {/* Personalization Switch: Default vs My Muslim OS */}
+            <div className={`p-3.5 rounded-2xl border flex flex-wrap items-center justify-between gap-3 ${darkMode ? 'bg-emerald-900/50 border-emerald-800/80' : 'bg-white border-emerald-200'} shadow-sm`}>
+              <div className="flex items-center gap-2.5 text-xs sm:text-sm">
+                <LayoutGrid className="w-4 h-4 text-amber-500 shrink-0" />
+                <span className="font-bold">
+                  {myOsState.mode === 'custom'
+                    ? isArabic
+                      ? 'وضع صفحتي الشخصية (My Muslim OS) مفعّل — اسحب ورتّب بطاقاتك بحرية'
+                      : 'My Muslim OS custom layout active'
+                    : isArabic
+                    ? 'الصفحة الرئيسية الافتراضية الكاملة'
+                    : 'Default classic dashboard'}
+                </span>
+              </div>
+              <div className="flex items-center gap-2 flex-wrap">
+                {myOsState.mode === 'default' ? (
+                  <button
+                    type="button"
+                    data-testid="toggle-my-muslim-os-btn"
+                    onClick={() => setMyOsState((prev) => ({ ...prev, mode: 'custom' }))}
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs shadow transition"
+                  >
+                    <LayoutGrid className="w-3.5 h-3.5" />
+                    <span>{isArabic ? 'تخصيص صفحتي (My Muslim OS)' : 'Customize My Page'}</span>
+                  </button>
+                ) : (
+                  <button
+                    type="button"
+                    data-testid="restore-default-dashboard-btn"
+                    onClick={() => setMyOsState((prev) => ({ ...prev, mode: 'default' }))}
+                    className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border text-xs font-bold transition ${darkMode ? 'bg-emerald-950 border-emerald-700 text-amber-300 hover:bg-emerald-800' : 'bg-emerald-50 border-emerald-300 text-emerald-900 hover:bg-emerald-100'}`}
+                  >
+                    <RotateCcw className="w-3.5 h-3.5" />
+                    <span>{isArabic ? 'العودة للصفحة الافتراضية' : 'Back to Default View'}</span>
+                  </button>
+                )}
+              </div>
+            </div>
+
+            {myOsState.mode === 'custom' ? (
+              <MyMuslimOsDashboard
+                isArabic={isArabic}
+                darkMode={darkMode}
+                state={myOsState}
+                onUpdateState={setMyOsState}
+                completedJuzCount={Math.round((khatmaPages.length / 604) * 30)}
+                tasbihCount={tasbihCount}
+                onIncrementTasbih={incrementTasbih}
+                nextPrayerLabelAr={currentPrayerTimes.nextPrayerNameAr}
+                nextPrayerLabelEn={currentPrayerTimes.nextPrayerNameEn}
+                nextPrayerTime={currentPrayerTimes.nextPrayerTime}
+                qiblaDeg={qiblaInfo.bearingDegrees}
+                selectedCityLabel={selectedCityLabel}
+                notesCount={notes.length}
+                activeReminderCount={activeReminderCount}
+                onNavigateTab={handleCrossNavigate}
+              />
+            ) : (
+              <>
             {/* Welcome Banner */}
-            <div className={`p-6 rounded-3xl bg-gradient-to-r ${darkMode ? 'from-emerald-900 to-emerald-950 border border-emerald-800' : 'from-emerald-900 to-emerald-800 text-amber-50'} shadow-xl relative overflow-hidden`}>
+            <div className={`p-6 sm:p-8 rounded-3xl bg-gradient-to-r ${darkMode ? 'from-emerald-900 to-emerald-950 border border-emerald-800' : 'from-emerald-900 to-emerald-800 text-amber-50'} shadow-xl relative overflow-hidden`}>
               <div className="absolute right-0 top-0 translate-x-8 -translate-y-8 opacity-10 pointer-events-none">
                 <Compass className="w-72 h-72 text-amber-400" />
               </div>
-              <div className="relative z-10 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6">
-                <div className="max-w-2xl">
-                  <div className="flex items-center gap-3 flex-wrap">
+              <div className="relative z-10 flex flex-col items-center justify-center text-center">
+                <div className="max-w-3xl mx-auto flex flex-col items-center">
+                  <div className="flex items-center justify-center gap-3 flex-wrap">
                     <img
                       src="/icons/icon-192.png"
                       alt={isArabic ? 'شعار نظام المسلم' : 'MUSLIM OS logo'}
@@ -971,37 +1131,22 @@ export default function App() {
                       {t.dashboard.badge}
                     </span>
                   </div>
-                  <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 text-amber-100 flex flex-wrap items-center gap-x-3 gap-y-1">
+                  <h2 className="text-2xl sm:text-3xl font-extrabold mt-3 text-amber-100 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
                     <span>{t.dashboard.welcome}</span>
                     <span className="text-sm sm:text-base font-bold text-amber-300 bg-amber-500/15 border border-amber-400/35 px-2.5 py-0.5 rounded-lg" dir={isArabic ? 'ltr' : 'rtl'}>
                       {isArabic ? 'MUSLIM OS' : 'نظام المسلم'}
                     </span>
                   </h2>
-                  <p className="text-sm text-emerald-100/90 mt-2 leading-relaxed">
+                  <p className="text-sm text-emerald-100/90 mt-2 leading-relaxed max-w-2xl mx-auto">
                     {t.dashboard.intro}
                   </p>
-                  <div className="mt-4 flex gap-3 flex-wrap">
+                  <div className="mt-5 flex gap-3 flex-wrap justify-center">
                     <button
                       type="button"
                       onClick={() => setActiveTab('prayer')}
                       className="px-4 py-2 rounded-xl bg-amber-500 text-emerald-950 font-bold text-sm hover:bg-amber-400 transition shadow"
                     >
                       {t.dashboard.prayerBtn}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('quran')}
-                      className="px-4 py-2 rounded-xl bg-emerald-800 text-amber-200 font-semibold text-sm hover:bg-emerald-700 transition border border-emerald-600"
-                    >
-                      {t.dashboard.quranBtn}
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => setActiveTab('mosques')}
-                      className="px-4 py-2 rounded-xl bg-emerald-950/70 text-amber-200 font-semibold text-sm hover:bg-emerald-800 transition border border-amber-500/40 flex items-center gap-1.5"
-                    >
-                      <MapPin className="w-4 h-4 text-amber-400" />
-                      <span>{t.dashboard.mosquesBtn}</span>
                     </button>
                     <button
                       type="button"
@@ -1013,7 +1158,7 @@ export default function App() {
                     </button>
                   </div>
                   {gpsStatusMsg && (
-                    <div className="mt-3 text-xs font-semibold text-amber-300 bg-emerald-950/70 border border-amber-500/30 px-3 py-1.5 rounded-xl inline-flex items-center gap-1.5">
+                    <div className="mt-3 text-xs font-semibold text-amber-300 bg-emerald-950/70 border border-amber-500/30 px-3 py-1.5 rounded-xl inline-flex items-center justify-center gap-1.5">
                       <Navigation className="w-3.5 h-3.5 text-amber-400" />
                       <span>{gpsStatusMsg}</span>
                     </div>
@@ -1214,6 +1359,8 @@ export default function App() {
                 ))}
               </div>
             </div>
+              </>
+            )}
           </div>
         )}
 
@@ -1758,9 +1905,67 @@ export default function App() {
           />
         )}
 
-        {/* ================= GOOGLE TOPIC SEARCH TAB ================= */}
+        {/* ================= SMART ISLAMIC SEARCH & AI RESEARCH TAB (Replaces Google Topic Search) ================= */}
         {activeTab === 'ai' && (
-          <GoogleSearchTab isArabic={isArabic} darkMode={darkMode} lang={lang} />
+          <SmartIslamicSearchTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            lang={lang}
+            madhhab={madhhab}
+            initialQuery={focusSearchQuery}
+            onNavigateTab={handleCrossNavigate}
+          />
+        )}
+
+        {/* ================= QURAN SCIENCES GRAND ENCYCLOPEDIA TAB ================= */}
+        {activeTab === 'quran-encyclopedia' && (
+          <QuranSciencesEncyclopediaTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            focusChapterId={focusChapterId}
+            onNavigateTab={handleCrossNavigate}
+          />
+        )}
+
+        {/* ================= INTERACTIVE ISLAMIC SCIENCES TREE TAB ================= */}
+        {activeTab === 'sciences-tree' && (
+          <IslamicSciencesTreeTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            focusScienceId={focusScienceId}
+            onNavigateTab={handleCrossNavigate}
+          />
+        )}
+
+        {/* ================= ISLAMIC SCHOLARS ENCYCLOPEDIA TAB ================= */}
+        {activeTab === 'scholars' && (
+          <ScholarsEncyclopediaTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            focusScholarId={focusScholarId}
+            onNavigateTab={handleCrossNavigate}
+          />
+        )}
+
+        {/* ================= INTERACTIVE ISLAMIC ATLAS TAB ================= */}
+        {activeTab === 'islamic-atlas' && (
+          <IslamicAtlasTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            focusPlaceId={focusPlaceId}
+            onNavigateTab={handleCrossNavigate}
+          />
+        )}
+
+        {/* ================= MUSLIM FAMILY GUIDE TAB ================= */}
+        {activeTab === 'family' && (
+          <FamilyGuideTab
+            isArabic={isArabic}
+            darkMode={darkMode}
+            activeMadhhab={madhhab}
+            focusTopicId={focusTopicId}
+            onNavigateTab={handleCrossNavigate}
+          />
         )}
 
         {/* ================= CONTACT DEVELOPER TAB ================= */}
@@ -2070,6 +2275,13 @@ export default function App() {
           <SectionFeedbackPanel
             sectionId={activeTab}
             sectionLabel={
+              ({
+                'quran-encyclopedia': t.nav.quranEncyclopedia,
+                'sciences-tree': t.nav.sciencesTree,
+                'islamic-atlas': t.nav.islamicAtlas,
+                family: t.nav.family,
+                scholars: t.nav.scholars,
+              } as Record<string, string>)[activeTab] ||
               (t.nav as Record<string, string>)[activeTab] ||
               (isArabic ? 'هذا القسم' : activeTab)
             }
@@ -2116,8 +2328,35 @@ export default function App() {
             if (progress.tasbih) {
               setTasbihCount(Number(progress.tasbih) || 0);
             }
+            if (progress.myDashboard) {
+              try {
+                localStorage.setItem(MY_DASHBOARD_STORAGE_KEY, progress.myDashboard);
+              } catch {}
+              setMyOsState(loadMyMuslimOsState());
+            } else {
+              setMyOsState(loadMyMuslimOsState());
+            }
           }
         }}
+      />
+
+      {/* Fixed Non-Intrusive Anti-Distraction Pomodoro Timer */}
+      <FocusPomodoroGuard
+        currentTab={activeTab}
+        getTabLabel={(tabId) =>
+          ({
+            'quran-encyclopedia': t.nav.quranEncyclopedia,
+            'sciences-tree': t.nav.sciencesTree,
+            'islamic-atlas': t.nav.islamicAtlas,
+            family: t.nav.family,
+            scholars: t.nav.scholars,
+          } as Record<string, string>)[tabId] ||
+          (t.nav as Record<string, string>)[tabId] ||
+          tabId
+        }
+        onRestoreTab={(tabId) => setActiveTab(tabId as any)}
+        isArabic={isArabic}
+        darkMode={darkMode}
       />
     </div>
   );

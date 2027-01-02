@@ -45,7 +45,7 @@
         "sectionId": {
           "type": "string",
           "maxLength": 32,
-          "pattern": "^(dashboard|library|study|qalun|masahif|mutun|tajweed|nahw|sarf|balaghah|arud|knowledge|arbaeen|fiqh|aqidah|seerah|prophets|sects|quran|prayer|adhkar|fasting|finance|shrines|mosques|notes|ai)$"
+          "pattern": "^(dashboard|library|study|qalun|masahif|quran-encyclopedia|sciences-tree|scholars|islamic-atlas|family|mutun|tajweed|nahw|sarf|balaghah|arud|knowledge|arbaeen|fiqh|aqidah|seerah|prophets|sects|quran|prayer|adhkar|fasting|finance|shrines|mosques|notes|ai)$"
         },
         "category": {
           "type": "string",

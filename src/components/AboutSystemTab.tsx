@@ -72,8 +72,8 @@ export default function AboutSystemTab({
             <span>
               <strong>{isArabic ? 'الترخيص:' : 'License:'}</strong>{' '}
               {isArabic
-                ? 'مفتوح المصدر • صدقة جارية مجانية لوجه الله'
-                : 'Open Source / Free Sadaqah Jariyah'}
+                ? 'مفتوح المصدر • صدقة جارية مجانية لوجه الله على روح أبي وجميع موتى وشهداء المسلمين، وعن من لا يستطيع التصدق'
+                : 'Open Source • Free Sadaqah Jariyah for the sake of Allah, dedicated to the soul of my father, all deceased Muslims and martyrs, and on behalf of those unable to give charity'}
             </span>
             <span>
               <strong>{isArabic ? 'تاريخ النشأة:' : 'Origin Timeline:'}</strong>{' '}

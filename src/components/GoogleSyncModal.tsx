@@ -199,6 +199,8 @@ export const GoogleSyncModal: React.FC<GoogleSyncModalProps> = ({
           '[]',
         arbaeen: localStorage.getItem('muslim_os_arbaeen_memorized_v1') || '[]',
         fastingAlerts: localStorage.getItem('muslim_os_fasting_alerts_v1') || '{}',
+        myDashboard: localStorage.getItem('muslim_os_my_dashboard_v1') || '',
+        quranEncQuiz: localStorage.getItem('muslim_os_quran_enc_quiz_v1') || '{}',
         allEntriesJson: JSON.stringify(localEntries),
       };
       await saveUserProgressToCloud(user.uid, 'app_state', localProgress);
@@ -264,6 +266,12 @@ export const GoogleSyncModal: React.FC<GoogleSyncModalProps> = ({
         if (cloudProgress.arbaeen) localStorage.setItem('muslim_os_arbaeen_memorized_v1', cloudProgress.arbaeen);
         if (cloudProgress.fastingAlerts) {
           localStorage.setItem('muslim_os_fasting_alerts_v1', cloudProgress.fastingAlerts);
+        }
+        if (cloudProgress.myDashboard) {
+          localStorage.setItem('muslim_os_my_dashboard_v1', cloudProgress.myDashboard);
+        }
+        if (cloudProgress.quranEncQuiz) {
+          localStorage.setItem('muslim_os_quran_enc_quiz_v1', cloudProgress.quranEncQuiz);
         }
       }
 

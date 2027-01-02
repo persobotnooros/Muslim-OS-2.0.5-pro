@@ -58,7 +58,9 @@ service cloud.firestore {
 
     function isAllowedFeedbackSection(sectionId) {
       return sectionId in [
-        'dashboard', 'library', 'study', 'qalun', 'masahif', 'mutun', 'tajweed',
+        'dashboard', 'library', 'study', 'qalun', 'masahif',
+        'quran-encyclopedia', 'sciences-tree', 'scholars', 'islamic-atlas', 'family',
+        'mutun', 'tajweed',
         'nahw', 'sarf', 'balaghah', 'arud', 'knowledge', 'arbaeen',
         'fiqh', 'aqidah', 'seerah', 'prophets', 'sects', 'quran',
         'prayer', 'adhkar', 'fasting', 'finance', 'shrines', 'mosques',

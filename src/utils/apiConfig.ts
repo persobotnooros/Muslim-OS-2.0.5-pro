@@ -91,3 +91,11 @@ export function getDetectLanguageEndpoint(): string {
   return resolveApiUrl('/api/detect-language', getSavedApiBaseUrl(), envUrl);
 }
 
+export function getIslamicResearchEndpoint(): string {
+  const envUrl =
+    typeof import.meta !== 'undefined' && import.meta.env
+      ? (import.meta.env.VITE_API_BASE_URL as string | undefined)
+      : undefined;
+  return resolveApiUrl('/api/islamic-research', getSavedApiBaseUrl(), envUrl);
+}
+

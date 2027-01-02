@@ -9,17 +9,22 @@ import {
   validateFeedbackInput,
 } from './sectionFeedbackService';
 
-test('Excluded tabs never enable section feedback and all other 27 sections are enabled', () => {
+test('Excluded tabs never enable section feedback and all other 32 sections are enabled', () => {
   for (const excluded of ['settings', 'about', 'privacy', 'contact']) {
     assert.equal(EXCLUDED_FEEDBACK_TABS.has(excluded), true);
     assert.equal(isSectionFeedbackEnabled(excluded), false);
   }
 
-  assert.equal(INCLUDED_FEEDBACK_SECTIONS.length, 27);
+  assert.equal(INCLUDED_FEEDBACK_SECTIONS.length, 32);
   for (const section of INCLUDED_FEEDBACK_SECTIONS) {
     assert.equal(isSectionFeedbackEnabled(section), true);
   }
   assert.equal(isSectionFeedbackEnabled('masahif'), true);
+  assert.equal(isSectionFeedbackEnabled('quran-encyclopedia'), true);
+  assert.equal(isSectionFeedbackEnabled('sciences-tree'), true);
+  assert.equal(isSectionFeedbackEnabled('scholars'), true);
+  assert.equal(isSectionFeedbackEnabled('islamic-atlas'), true);
+  assert.equal(isSectionFeedbackEnabled('family'), true);
 
   assert.equal(isSectionFeedbackEnabled('unknown_tab'), false);
 });
