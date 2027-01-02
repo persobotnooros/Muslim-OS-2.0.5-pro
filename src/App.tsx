@@ -1207,9 +1207,21 @@ export default function App() {
                   </h4>
                   <p className={`text-xs sm:text-sm leading-relaxed ${darkMode ? 'text-emerald-100/90' : 'text-emerald-900/90'}`}>
                     {isArabic
-                      ? 'رغم قدرة المطور على إنشاء موقع خاص ومستقل للتطبيق، إلا أنه فُضِّل استضافته على سحابة Cloudflare و GitHub لضمان أعلى معايير الحماية والأمان وبقاء التطبيق مجانياً بالكامل ومتاحاً لجميع المسلمين بلا إعلانات ولا رسوم. وبما أن الأعمار بيد الله، فإن قَدَرَ الله وتوفي المطور يوماً، فإن تكاليف استضافات المواقع الخاصة تتوقف ويتوقف معها التطبيق، أما الاستضافة على GitHub و Cloudflare فتضمن بقاء التطبيق مستمراً وحياً لخدمة الأمة كصدقة جارية بفضل الله.'
-                      : 'Though capable of setting up a private standalone website, hosting on Cloudflare and GitHub was chosen for superior security, robust protection, and keeping the app 100% free forever. As life is in Allah’s hands, if the developer passes away, private server maintenance fees would cease and the app would shut down. Hosting via GitHub and Cloudflare ensures the app remains permanently active and freely available as an ongoing charity (Sadaqah Jariyah).'}
+                      ? 'رغم قدرة المطور على إنشاء موقع خاص ومستقل للتطبيق، إلا أنه فُضِّل استضافته على سحابة Cloudflare و GitHub لضمان أعلى معايير الحماية والأمان وبقاء التطبيق مجانياً بالكامل ومتاحاً لجميع المسلمين بلا إعلانات ولا رسوم. وبما أن الأعمار بيد الله، فإن قَدَرَ الله وتوفي المطور يوماً، فإن تكاليف استضافات المواقع الخاصة تتوقف ويتوقف معها التطبيق، أما الاستضافة على GitHub و Cloudflare فتضمن بقاء التطبيق مستمراً وحياً لخدمة الأمة كصدقة جارية بفضل الله. كما يمكن للمستخدم تحديث التطبيق (الروابط والمصادر الرسمية) في أي وقت من قسم الإعدادات، فضلاً عن التحديث الذاتي كل 700 يوم.'
+                      : 'Though capable of setting up a private standalone website, hosting on Cloudflare and GitHub was chosen for superior security, robust protection, and keeping the app 100% free forever. As life is in Allah’s hands, if the developer passes away, private server maintenance fees would cease and the app would shut down. Hosting via GitHub and Cloudflare ensures the app remains permanently active and freely available as an ongoing charity (Sadaqah Jariyah). Users can also manually update the app’s official links and sources at any time from the Settings section, alongside automatic updates every 700 days.'}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => setActiveTab('settings')}
+                    className={`mt-1 inline-flex items-center gap-1.5 text-xs font-bold px-3 py-1.5 rounded-lg border transition ${
+                      darkMode
+                        ? 'bg-emerald-900/70 border-amber-400/40 text-amber-300 hover:bg-emerald-800'
+                        : 'bg-white border-emerald-300 text-emerald-900 hover:bg-emerald-100'
+                    }`}
+                  >
+                    <Settings className="w-3.5 h-3.5" />
+                    <span>{isArabic ? 'الانتقال إلى قسم الإعدادات للتحديث' : 'Open Settings to Update'}</span>
+                  </button>
                 </div>
               </div>
             </div>

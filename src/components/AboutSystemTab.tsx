@@ -71,8 +71,9 @@ export default function AboutSystemTab({
           </div>
           <p className="text-gray-200 leading-relaxed text-xs sm:text-sm">{aboutBody}</p>
           <div className="pt-2 border-t border-emerald-800 flex flex-col gap-1 text-xs text-amber-300">
-            <span className="font-semibold text-start">
-              <span dir="ltr">Dev by Elayba Nizar-Tunisia</span>
+            <span className="font-semibold text-center w-full block">
+              <span dir="ltr">Dev by Elayba Nizar - Chebba-Tunisia</span>{' '}
+              <span dir="rtl">(الشابة - الجمهورية التونسية)</span>
             </span>
             <span>
               <strong>{isArabic ? 'الترخيص:' : 'License:'}</strong>{' '}
@@ -136,7 +137,10 @@ export default function AboutSystemTab({
                 {isArabic ? 'المطوِّر الأصلي وحقوق النشر' : 'Original Creator & Copyright'}
               </span>
               <span dir="ltr" className="font-mono font-semibold">
-                © 2026-2027 Elayba Nizar - Tunisia
+                © 2026-2027 Elayba Nizar - Chebba-Tunisia
+              </span>
+              <span className="block text-[11px] opacity-80" dir="rtl">
+                (الشابة - الجمهورية التونسية)
               </span>
             </div>
             <div className={`p-3 rounded-xl border ${darkMode ? 'bg-emerald-950/60 border-emerald-800' : 'bg-white border-emerald-100'}`}>
@@ -158,8 +162,8 @@ export default function AboutSystemTab({
 
           <p className={`text-xs leading-relaxed ${darkMode ? 'text-emerald-100/90' : 'text-emerald-900'}`}>
             {isArabic
-              ? 'هذا التطبيق مفتوح المصدر بموجب رخصة Apache License 2.0، مما يتيح لأي شخص استخدام الكود وتعديله بحرية للخير، بشرط الإبقاء على إشعارات حقوق النشر ونسبة الفضل للمطوِّر الأصلي (Elayba Nizar - Tunisia) وملفَي LICENSE وNOTICE في كل نسخة ويب أو APK، والتصريح الواضح بأي تعديل دون استخدام اسم التطبيق أو شعاره للإيحاء بأنه نسخة رسمية.'
-              : 'This project is open source under the Apache License 2.0. Anyone may freely use, modify, and redistribute it, provided all copyright, patent, trademark, and attribution notices crediting Elayba Nizar - Tunisia (plus LICENSE and NOTICE) remain intact in every web and Android APK build. Forks must clearly state they are modified versions and must not use the official name, logo, or package ID to imply endorsement.'}
+              ? 'هذا التطبيق مفتوح المصدر بموجب رخصة Apache License 2.0، مما يتيح لأي شخص استخدام الكود وتعديله بحرية للخير، بشرط الإبقاء على إشعارات حقوق النشر ونسبة الفضل للمطوِّر الأصلي (Elayba Nizar - Chebba-Tunisia / الشابة - الجمهورية التونسية) وملفَي LICENSE وNOTICE في كل نسخة ويب أو APK، والتصريح الواضح بأي تعديل دون استخدام اسم التطبيق أو شعاره للإيحاء بأنه نسخة رسمية.'
+              : 'This project is open source under the Apache License 2.0. Anyone may freely use, modify, and redistribute it, provided all copyright, patent, trademark, and attribution notices crediting Elayba Nizar - Chebba-Tunisia (الشابة - الجمهورية التونسية) plus LICENSE and NOTICE remain intact in every web and Android APK build. Forks must clearly state they are modified versions and must not use the official name, logo, or package ID to imply endorsement.'}
           </p>
         </div>
 
@@ -193,8 +197,8 @@ export default function AboutSystemTab({
               </h3>
               <p className="text-sm sm:text-base font-bold leading-relaxed">
                 {isArabic
-                  ? 'أي مطوّر آخر يريد إضافة جزء للتطبيق أو تعديله أو البناء عليه، يجب عليه المحافظة على اسم ومعلومات المطور الأصلي كاملةً (Dev by Elayba Nizar - Tunisia • واتساب: 0021653991109). وإلا فإن ذلك يُعدّ سرقةً وتعدّياً على حق غيره، وإثمها كبير، لأن هذا التطبيق أُنشئ خالصاً لوجه الله تعالى وصدقةً جاريةً للمسلمين.'
-                  : 'Any other developer who wishes to add a section to or build upon this app must preserve the original developer’s name and contact details (Dev by Elayba Nizar - Tunisia • WhatsApp: 0021653991109). Removing or hiding them is considered theft and a grave sin, as this app was created purely for the sake of Allah as a free Sadaqah Jariyah.'}
+                  ? 'أي مطوّر آخر يريد إضافة جزء للتطبيق أو تعديله أو البناء عليه، يجب عليه المحافظة على اسم ومعلومات المطور الأصلي كاملةً (Dev by Elayba Nizar - Chebba-Tunisia / الشابة - الجمهورية التونسية • واتساب: 0021653991109). وإلا فإن ذلك يُعدّ سرقةً وتعدّياً على حق غيره، وإثمها كبير، لأن هذا التطبيق أُنشئ خالصاً لوجه الله تعالى وصدقةً جاريةً للمسلمين.'
+                  : 'Any other developer who wishes to add a section to or build upon this app must preserve the original developer’s name and contact details (Dev by Elayba Nizar - Chebba-Tunisia (الشابة - الجمهورية التونسية) • WhatsApp: 0021653991109). Removing or hiding them is considered theft and a grave sin, as this app was created purely for the sake of Allah as a free Sadaqah Jariyah.'}
               </p>
             </div>
           </div>
@@ -245,7 +249,10 @@ export default function AboutSystemTab({
                 : 'border-red-300 text-emerald-900'
             }`}
           >
-            <span dir="ltr">Dev by Elayba Nizar - Tunisia</span>
+            <span className="text-center">
+              <span dir="ltr">Dev by Elayba Nizar - Chebba-Tunisia</span>{' '}
+              <span dir="rtl">(الشابة - الجمهورية التونسية)</span>
+            </span>
             <span dir="ltr" className="font-mono">
               WhatsApp: 0021653991109
             </span>
@@ -291,7 +298,7 @@ export default function AboutSystemTab({
               <div className={`p-4 rounded-2xl border space-y-2 ${darkMode ? 'bg-emerald-950/75 border-emerald-800' : 'bg-white border-emerald-200'}`} dir="ltr">
                 <p className="font-bold text-amber-500">Apache License — Version 2.0 (SPDX: Apache-2.0)</p>
                 <p className="font-mono text-xs">
-                  Copyright 2026-2027 Elayba Nizar - Tunisia
+                  Copyright 2026-2027 Elayba Nizar - Chebba-Tunisia (الشابة - الجمهورية التونسية)
                   <br />
                   Official App: MUSLIM OS (نظام المسلم) • Package ID: com.elaybanizar.muslimos
                   <br />
@@ -316,7 +323,7 @@ export default function AboutSystemTab({
               <div className={`p-4 rounded-2xl border space-y-2 ${darkMode ? 'bg-emerald-950/75 border-emerald-800' : 'bg-white border-emerald-200'}`} dir="rtl">
                 <p className="font-bold text-amber-500">إشعار النِّسبة الرسمية وحماية الهوية (العربية)</p>
                 <ul className="list-disc list-inside space-y-1 text-xs">
-                  <li>هذا العمل الأصلي هو تطبيق <strong>MUSLIM OS (نظام المسلم)</strong> للمطوِّر <strong>Elayba Nizar - Tunisia</strong>، صدقة جارية مجانية لوجه الله تعالى.</li>
+                  <li>هذا العمل الأصلي هو تطبيق <strong>MUSLIM OS (نظام المسلم)</strong> للمطوِّر <strong>Elayba Nizar - Chebba-Tunisia (الشابة - الجمهورية التونسية)</strong>، صدقة جارية مجانية لوجه الله تعالى.</li>
                   <li>يُسمح باستخدام الكود وتعديله وتوزيعه وفق رخصة <strong>Apache License 2.0</strong> مع إلزامية الإبقاء على ملفَي <code>LICENSE</code> و<code>NOTICE</code> وجميع إشعارات الحقوق في نسخ الويب وAPK.</li>
                   <li>يجب التصريح بوضوح بأي تعديلات تُجرى على الملفات أو النسخ المشتقة (Forks).</li>
                   <li>يُمنع ادّعاء ملكية العمل الأصلي أو استخدام الاسم أو الشعار أو معرّف الحزمة الرسمي للإيحاء بأن النسخة المعدَّلة رسمية أو معتمدة.</li>
