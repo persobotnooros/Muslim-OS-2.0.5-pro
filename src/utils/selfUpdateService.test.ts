@@ -7,9 +7,11 @@ import {
   DEFAULT_UPDATE_MANIFEST,
   SELF_UPDATE_THRESHOLD_DAYS,
   daysSinceLastUpdate,
+  isManifestNewer,
   isSafeHttpsUrl,
   isSelfUpdateDue,
   mergeLinks,
+  shouldRunStartupUpdateCheck,
   validateUpdateManifest,
 } from './selfUpdateService.ts';
 
@@ -84,3 +86,48 @@ test('mergeLinks preserves bundled defaults when incoming link is invalid', () =
   assert.equal(merged.waqfeya, 'https://waqfeya.net');
   assert.equal(merged.dorar, 'https://dorar.net');
 });
+
+test('shouldRunStartupUpdateCheck respects auto/manual modes while always enforcing 700-day override', () => {
+  const baseMs = Date.parse('2027-01-01T00:00:00.000Z');
+  const baseIso = '2027-01-01T00:00:00.000Z';
+  const day = 86_400_000;
+
+  assert.deepEqual(
+    shouldRunStartupUpdateCheck('auto', baseIso, SELF_UPDATE_THRESHOLD_DAYS, baseMs + 10 * day),
+    { shouldCheck: true, reason: 'auto_mode' }
+  );
+  assert.deepEqual(
+    shouldRunStartupUpdateCheck('manual', baseIso, SELF_UPDATE_THRESHOLD_DAYS, baseMs + 10 * day),
+    { shouldCheck: false, reason: 'manual_skipped' }
+  );
+  assert.deepEqual(
+    shouldRunStartupUpdateCheck('manual', baseIso, SELF_UPDATE_THRESHOLD_DAYS, baseMs + 700 * day),
+    { shouldCheck: false, reason: 'manual_skipped' }
+  );
+  assert.deepEqual(
+    shouldRunStartupUpdateCheck('manual', baseIso, SELF_UPDATE_THRESHOLD_DAYS, baseMs + 701 * day),
+    { shouldCheck: true, reason: 'threshold_700_days' }
+  );
+  assert.deepEqual(
+    shouldRunStartupUpdateCheck('auto', baseIso, SELF_UPDATE_THRESHOLD_DAYS, baseMs + 701 * day),
+    { shouldCheck: true, reason: 'threshold_700_days' }
+  );
+});
+
+test('isManifestNewer detects newer appVersion or manifestUpdatedAt timestamp', () => {
+  const current = DEFAULT_UPDATE_MANIFEST;
+  assert.equal(isManifestNewer({ ...current }, current), false);
+  assert.equal(
+    isManifestNewer({ ...current, manifestUpdatedAt: '2026-01-01T00:00:00.000Z' }, current),
+    false
+  );
+  assert.equal(
+    isManifestNewer({ ...current, manifestUpdatedAt: '2028-01-01T00:00:00.000Z' }, current),
+    true
+  );
+  assert.equal(
+    isManifestNewer({ ...current, appVersion: '2.6.0' }, current),
+    true
+  );
+});
+

@@ -193,17 +193,19 @@ export default function App() {
   const [headerSearchFocused, setHeaderSearchFocused] = useState<boolean>(false);
   const [headerSearchComposing, setHeaderSearchComposing] = useState<boolean>(false);
   const [selfUpdateState, setSelfUpdateState] = useState<SelfUpdateState>(() => loadSelfUpdateState());
-  const [showAutoUpdateToast, setShowAutoUpdateToast] = useState<boolean>(false);
+  const [autoUpdateToastReason, setAutoUpdateToastReason] = useState<
+    'auto_mode' | 'threshold_700_days' | null
+  >(null);
 
-  // Automatic silent check: runs a network update ONLY if > 700 days have passed since the last update
+  // Startup check: honors user's auto/manual mode, while always running after > 700 days
   useEffect(() => {
     let active = true;
     void runSelfUpdateCheck({ force: false }).then((res) => {
       if (!active) return;
       if (res.didRunNetworkCheck) {
         setSelfUpdateState(res.state);
-        if (res.wasUpdated) {
-          setShowAutoUpdateToast(true);
+        if (res.wasUpdated && (res.reason === 'auto_mode' || res.reason === 'threshold_700_days')) {
+          setAutoUpdateToastReason(res.reason);
         }
       }
     });
@@ -2458,8 +2460,8 @@ export default function App() {
         darkMode={darkMode}
       />
 
-      {/* Discreet toast shown only when an automatic 700-day self-update completes */}
-      {showAutoUpdateToast && (
+      {/* Discreet toast shown only when an automatic GitHub or 700-day self-update completes */}
+      {autoUpdateToastReason && (
         <div
           data-testid="auto-update-toast"
           className={`fixed top-20 end-4 z-[70] max-w-sm rounded-2xl border p-3.5 shadow-2xl flex items-start gap-2.5 text-xs ${
@@ -2470,13 +2472,17 @@ export default function App() {
         >
           <Sparkles className="w-4 h-4 text-amber-500 shrink-0 mt-0.5" />
           <p className="leading-relaxed flex-1 font-semibold">
-            {isArabic
-              ? 'تم التحديث الذاتي للروابط والمصادر الرسمية بنجاح بعد مرور أكثر من 700 يوم على آخر تحديث.'
-              : 'Official links and verified sources were automatically refreshed after 700+ days.'}
+            {autoUpdateToastReason === 'threshold_700_days'
+              ? isArabic
+                ? 'تم التحديث الذاتي للروابط والمصادر الرسمية من GitHub بعد مرور أكثر من 700 يوم على آخر تحديث.'
+                : 'Official links and verified sources were automatically refreshed from GitHub after 700+ days.'
+              : isArabic
+              ? 'تم تحديث الروابط والمصادر الرسمية تلقائياً من المستودع الرسمي على GitHub.'
+              : 'Official links and verified sources were automatically updated from the official GitHub repository.'}
           </p>
           <button
             type="button"
-            onClick={() => setShowAutoUpdateToast(false)}
+            onClick={() => setAutoUpdateToastReason(null)}
             className="text-amber-500 hover:opacity-80 font-bold"
             aria-label={isArabic ? 'إغلاق' : 'Close'}
           >

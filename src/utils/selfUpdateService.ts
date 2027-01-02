@@ -30,9 +30,11 @@ export interface UpdateManifest {
   sources: UpdatableSourceItem[];
 }
 
+export type SelfUpdateMode = 'auto' | 'manual';
 export type SelfUpdateStatus = 'idle' | 'up_to_date' | 'updated' | 'offline_fallback';
 
 export interface SelfUpdateState {
+  updateMode: SelfUpdateMode;
   lastUpdatedAt: string;
   lastCheckedAt: string | null;
   lastStatus: SelfUpdateStatus;
@@ -43,6 +45,7 @@ export interface SelfUpdateState {
 export interface SelfUpdateCheckResult {
   didRunNetworkCheck: boolean;
   wasUpdated: boolean;
+  reason: 'forced' | 'auto_mode' | 'threshold_700_days' | 'manual_skipped';
   source: 'remote_github' | 'local_manifest' | 'none';
   daysElapsed: number;
   daysRemaining: number;
@@ -146,6 +149,31 @@ export function isSelfUpdateDue(
   return daysSinceLastUpdate(lastUpdatedAtIso, nowMs) > thresholdDays;
 }
 
+export function shouldRunStartupUpdateCheck(
+  mode: SelfUpdateMode,
+  lastUpdatedAtIso: string,
+  thresholdDays: number = SELF_UPDATE_THRESHOLD_DAYS,
+  nowMs: number = Date.now()
+): { shouldCheck: boolean; reason: 'auto_mode' | 'threshold_700_days' | 'manual_skipped' } {
+  if (isSelfUpdateDue(lastUpdatedAtIso, thresholdDays, nowMs)) {
+    return { shouldCheck: true, reason: 'threshold_700_days' };
+  }
+  if (mode === 'auto') {
+    return { shouldCheck: true, reason: 'auto_mode' };
+  }
+  return { shouldCheck: false, reason: 'manual_skipped' };
+}
+
+export function isManifestNewer(incoming: UpdateManifest, current: UpdateManifest): boolean {
+  if (incoming.appVersion !== current.appVersion) return true;
+  const inTs = Date.parse(incoming.manifestUpdatedAt);
+  const curTs = Date.parse(current.manifestUpdatedAt);
+  if (Number.isFinite(inTs) && Number.isFinite(curTs)) {
+    return inTs > curTs;
+  }
+  return false;
+}
+
 export function mergeLinks(
   baseLinks: Record<string, string>,
   incomingLinks: Record<string, string>
@@ -239,6 +267,7 @@ export function validateUpdateManifest(raw: unknown): UpdateManifest | null {
 
 export function loadSelfUpdateState(): SelfUpdateState {
   const fallback: SelfUpdateState = {
+    updateMode: 'auto',
     lastUpdatedAt: DEFAULT_BASELINE_UPDATED_AT,
     lastCheckedAt: null,
     lastStatus: 'idle',
@@ -250,6 +279,7 @@ export function loadSelfUpdateState(): SelfUpdateState {
     if (!raw) return fallback;
     const parsed = JSON.parse(raw) as Partial<SelfUpdateState>;
     const validManifest = validateUpdateManifest(parsed.manifest) || DEFAULT_UPDATE_MANIFEST;
+    const updateMode: SelfUpdateMode = parsed.updateMode === 'manual' ? 'manual' : 'auto';
     const lastUpdatedAt =
       typeof parsed.lastUpdatedAt === 'string' && Number.isFinite(Date.parse(parsed.lastUpdatedAt))
         ? new Date(parsed.lastUpdatedAt).toISOString()
@@ -265,6 +295,7 @@ export function loadSelfUpdateState(): SelfUpdateState {
         ? parsed.lastStatus
         : 'idle';
     return {
+      updateMode,
       lastUpdatedAt,
       lastCheckedAt,
       lastStatus,
@@ -274,6 +305,16 @@ export function loadSelfUpdateState(): SelfUpdateState {
   } catch {
     return fallback;
   }
+}
+
+export function setSelfUpdateMode(mode: SelfUpdateMode): SelfUpdateState {
+  const current = loadSelfUpdateState();
+  const next: SelfUpdateState = {
+    ...current,
+    updateMode: mode,
+  };
+  saveSelfUpdateState(next);
+  return next;
 }
 
 export function saveSelfUpdateState(state: SelfUpdateState): void {
@@ -325,12 +366,15 @@ export async function runSelfUpdateCheck(options?: {
   const nowMs = options?.nowMs ?? Date.now();
   const current = loadSelfUpdateState();
   const elapsed = daysSinceLastUpdate(current.lastUpdatedAt, nowMs);
-  const due = isSelfUpdateDue(current.lastUpdatedAt, SELF_UPDATE_THRESHOLD_DAYS, nowMs);
+  const decision = force
+    ? { shouldCheck: true, reason: 'forced' as const }
+    : shouldRunStartupUpdateCheck(current.updateMode, current.lastUpdatedAt, SELF_UPDATE_THRESHOLD_DAYS, nowMs);
 
-  if (!force && !due) {
+  if (!decision.shouldCheck) {
     return {
       didRunNetworkCheck: false,
       wasUpdated: false,
+      reason: decision.reason,
       source: 'none',
       daysElapsed: elapsed,
       daysRemaining: Math.max(0, SELF_UPDATE_THRESHOLD_DAYS - elapsed),
@@ -356,22 +400,48 @@ export async function runSelfUpdateCheck(options?: {
   const nowIso = new Date(nowMs).toISOString();
 
   if (validManifest) {
-    await clearStaleCachesSafely();
-    const nextState: SelfUpdateState = {
-      lastUpdatedAt: nowIso,
+    const mustApply =
+      force ||
+      decision.reason === 'threshold_700_days' ||
+      isManifestNewer(validManifest, current.manifest);
+
+    if (mustApply) {
+      await clearStaleCachesSafely();
+      const nextState: SelfUpdateState = {
+        ...current,
+        lastUpdatedAt: nowIso,
+        lastCheckedAt: nowIso,
+        lastStatus: 'updated',
+        updatesAppliedCount: current.updatesAppliedCount + 1,
+        manifest: validManifest,
+      };
+      saveSelfUpdateState(nextState);
+      return {
+        didRunNetworkCheck: true,
+        wasUpdated: true,
+        reason: decision.reason,
+        source,
+        daysElapsed: 0,
+        daysRemaining: SELF_UPDATE_THRESHOLD_DAYS,
+        state: nextState,
+      };
+    }
+
+    // Already on latest version during background auto check — update lastCheckedAt without resetting or alerting
+    const checkedState: SelfUpdateState = {
+      ...current,
       lastCheckedAt: nowIso,
-      lastStatus: 'updated',
-      updatesAppliedCount: current.updatesAppliedCount + 1,
-      manifest: validManifest,
+      lastStatus: 'up_to_date',
     };
-    saveSelfUpdateState(nextState);
+    saveSelfUpdateState(checkedState);
     return {
       didRunNetworkCheck: true,
-      wasUpdated: true,
+      wasUpdated: false,
+      reason: decision.reason,
       source,
-      daysElapsed: 0,
-      daysRemaining: SELF_UPDATE_THRESHOLD_DAYS,
-      state: nextState,
+      daysElapsed: elapsed,
+      daysRemaining: Math.max(0, SELF_UPDATE_THRESHOLD_DAYS - elapsed),
+      state: checkedState,
     };
   }
 
@@ -384,6 +454,7 @@ export async function runSelfUpdateCheck(options?: {
   return {
     didRunNetworkCheck: true,
     wasUpdated: false,
+    reason: decision.reason,
     source: 'none',
     daysElapsed: elapsed,
     daysRemaining: Math.max(0, SELF_UPDATE_THRESHOLD_DAYS - elapsed),
