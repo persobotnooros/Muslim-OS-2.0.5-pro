@@ -17,7 +17,6 @@ import {
   Volume2,
   CheckCircle2,
   ChevronRight,
-  Search,
   RefreshCw,
   Award,
   GraduationCap,
@@ -89,7 +88,6 @@ import IslamicSectsTab from './components/IslamicSectsTab';
 import ArbaeenTab from './components/ArbaeenTab';
 import SeerahTab from './components/SeerahTab';
 import ProphetsTab from './components/ProphetsTab';
-import SmartIslamicSearchTab from './components/SmartIslamicSearchTab';
 import FamilyGuideTab from './components/FamilyGuideTab';
 import ScholarsEncyclopediaTab from './components/ScholarsEncyclopediaTab';
 import IslamicSciencesTreeTab from './components/IslamicSciencesTreeTab';
@@ -125,7 +123,6 @@ import { calculatePrayerTimes } from './utils/prayerTimesUtils';
 import {
   API_BASE_URL_STORAGE_KEY,
   getDetectLanguageEndpoint,
-  getMuslimAiEndpoint,
   getSavedApiBaseUrl,
   isNativePlatform,
   normalizeApiBaseUrl,
@@ -170,11 +167,10 @@ import { countryCodeToLanguage, languageFromAcceptLanguage } from './i18n/ipLang
 
 export default function App() {
   // Navigation & State
-  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'masahif' | 'quran-encyclopedia' | 'sciences-tree' | 'scholars' | 'islamic-atlas' | 'family' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'ai' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
+  const [activeTab, setActiveTab] = useState<'dashboard' | 'prayer' | 'quran' | 'qalun' | 'masahif' | 'quran-encyclopedia' | 'sciences-tree' | 'scholars' | 'islamic-atlas' | 'family' | 'tajweed' | 'mutun' | 'nahw' | 'sarf' | 'fiqh' | 'aqidah' | 'sects' | 'arbaeen' | 'seerah' | 'prophets' | 'balaghah' | 'arud' | 'study' | 'library' | 'adhkar' | 'fasting' | 'finance' | 'knowledge' | 'mosques' | 'shrines' | 'notes' | 'contact' | 'about' | 'privacy' | 'settings'>(() => {
     if (typeof window !== 'undefined') {
       const paramTab = new URLSearchParams(window.location.search).get('tab');
-      if (paramTab === 'smart-search') return 'ai';
-      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'masahif', 'quran-encyclopedia', 'sciences-tree', 'scholars', 'islamic-atlas', 'family', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'ai', 'contact', 'about', 'privacy', 'settings'];
+      const allowed = ['dashboard', 'prayer', 'quran', 'qalun', 'masahif', 'quran-encyclopedia', 'sciences-tree', 'scholars', 'islamic-atlas', 'family', 'tajweed', 'mutun', 'nahw', 'sarf', 'fiqh', 'aqidah', 'sects', 'arbaeen', 'seerah', 'prophets', 'balaghah', 'arud', 'study', 'library', 'adhkar', 'fasting', 'finance', 'knowledge', 'mosques', 'shrines', 'notes', 'contact', 'about', 'privacy', 'settings'];
       if (paramTab && allowed.includes(paramTab)) {
         return paramTab as 'dashboard';
       }
@@ -187,11 +183,6 @@ export default function App() {
   const [focusScienceId, setFocusScienceId] = useState<string | null>(null);
   const [focusPlaceId, setFocusPlaceId] = useState<string | null>(null);
   const [focusChapterId, setFocusChapterId] = useState<string | null>(null);
-  const [focusSearchQuery, setFocusSearchQuery] = useState<string | null>(null);
-  const [searchNonce, setSearchNonce] = useState<number>(0);
-  const [headerSearchQuery, setHeaderSearchQuery] = useState<string>('');
-  const [headerSearchFocused, setHeaderSearchFocused] = useState<boolean>(false);
-  const [headerSearchComposing, setHeaderSearchComposing] = useState<boolean>(false);
   const [selfUpdateState, setSelfUpdateState] = useState<SelfUpdateState>(() => loadSelfUpdateState());
   const [autoUpdateToastReason, setAutoUpdateToastReason] = useState<
     'auto_mode' | 'threshold_700_days' | null
@@ -215,17 +206,12 @@ export default function App() {
   }, []);
 
   const handleCrossNavigate = (tab: string, focusId?: string) => {
-    const resolvedTab = tab === 'smart-search' ? 'ai' : tab;
-    if (resolvedTab === 'family') setFocusTopicId(focusId || null);
-    else if (resolvedTab === 'scholars') setFocusScholarId(focusId || null);
-    else if (resolvedTab === 'sciences-tree') setFocusScienceId(focusId || null);
-    else if (resolvedTab === 'islamic-atlas') setFocusPlaceId(focusId || null);
-    else if (resolvedTab === 'quran-encyclopedia') setFocusChapterId(focusId || null);
-    else if (resolvedTab === 'ai') {
-      setFocusSearchQuery(focusId || null);
-      setSearchNonce((n) => n + 1);
-    }
-    setActiveTab(resolvedTab as any);
+    if (tab === 'family') setFocusTopicId(focusId || null);
+    else if (tab === 'scholars') setFocusScholarId(focusId || null);
+    else if (tab === 'sciences-tree') setFocusScienceId(focusId || null);
+    else if (tab === 'islamic-atlas') setFocusPlaceId(focusId || null);
+    else if (tab === 'quran-encyclopedia') setFocusChapterId(focusId || null);
+    setActiveTab(tab as any);
     if (typeof window !== 'undefined') {
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -473,18 +459,6 @@ export default function App() {
     }
   });
 
-  // Muslim AI chat state
-  const getAiGreeting = (arabic: boolean) =>
-    arabic
-      ? 'السلام عليكم! أنا مساعد مسلم الذكي في تطبيق نظام المسلم (MUSLIM OS). كيف يمكنني مساعدتك اليوم في فهم أحكام الفقه أو معاني القرآن أو العبادات اليومية؟'
-      : 'Assalamu Alaikum! I am MUSLIM AI, your intelligent assistant in MUSLIM OS. How can I help you understand Islamic jurisprudence, Quranic meanings, or daily worship today?';
-
-  const [aiPrompt, setAiPrompt] = useState<string>('');
-  const [aiMessages, setAiMessages] = useState<Array<{ role: 'user' | 'assistant'; text: string }>>(() => [
-    { role: 'assistant', text: getAiGreeting(normalizeLanguageCode(localStorage.getItem('muslim_os_lang')) === 'ar') }
-  ]);
-  const [aiLoading, setAiLoading] = useState<boolean>(false);
-
   // Android APK / Remote AI Server URL State
   const [apiBaseUrlInput, setApiBaseUrlInput] = useState<string>(() => getSavedApiBaseUrl());
   const [apiBaseUrlStatus, setApiBaseUrlStatus] = useState<{ type: 'idle' | 'saved' | 'error'; text: string }>({
@@ -621,15 +595,6 @@ export default function App() {
         ? 'نظام المسلم — MUSLIM OS | نظام تشغيل الحياة الإسلامية'
         : 'MUSLIM OS — نظام المسلم | The Complete Islamic Life Operating System';
     }
-    setAiMessages((prev) => {
-      if (prev.length === 1 && prev[0].role === 'assistant') {
-        const expected = getAiGreeting(isArabic);
-        if (prev[0].text !== expected) {
-          return [{ role: 'assistant', text: expected }];
-        }
-      }
-      return prev;
-    });
   }, [madhhab, cityName, lang, isArabic, darkMode, tasbihCount, khatmaPages, habits, notes, myOsState]);
 
   // Auto-detect language by IP on first visit when user has not saved/chosen one
@@ -658,65 +623,6 @@ export default function App() {
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);
   }, []);
-
-  // Handle AI Submission
-  const handleSendAi = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!aiPrompt.trim() || aiLoading) return;
-
-    const userText = aiPrompt.trim();
-    setAiPrompt('');
-    setAiMessages(prev => [...prev, { role: 'user', text: userText }]);
-    setAiLoading(true);
-
-    const endpoint = getMuslimAiEndpoint();
-    if (isNativePlatform() && endpoint.startsWith('/')) {
-      setAiMessages(prev => [
-        ...prev,
-        {
-          role: 'assistant',
-          text: t.ai.apkNotice,
-        },
-      ]);
-      setAiLoading(false);
-      return;
-    }
-
-    try {
-      const res = await fetch(endpoint, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ prompt: userText, madhhab, lang }),
-      });
-      const data = await res.json();
-      if (data.answer) {
-        setAiMessages(prev => [...prev, { role: 'assistant', text: data.answer }]);
-      } else {
-        setAiMessages(prev => [
-          ...prev,
-          {
-            role: 'assistant',
-            text: isArabic
-              ? 'أعتذر، تعذر الحصول على إجابة موثقة في الوقت الحالي.'
-              : 'I apologize, I could not retrieve a verified answer at this moment.',
-          },
-        ]);
-      }
-    } catch (err) {
-      console.error(err);
-      setAiMessages(prev => [
-        ...prev,
-        {
-          role: 'assistant',
-          text: isArabic
-            ? 'تعذر الاتصال بخادم مساعد مسلم الذكي حالياً.'
-            : 'Network connection error with Muslim AI server.',
-        },
-      ]);
-    } finally {
-      setAiLoading(false);
-    }
-  };
 
   return (
     <div className={`min-h-screen ${darkMode ? 'bg-emerald-950 text-amber-50' : 'bg-[#fdfbf7] text-emerald-950'} font-sans transition-colors duration-300`} dir={isRtl ? 'rtl' : 'ltr'}>
@@ -930,69 +836,6 @@ export default function App() {
           </div>
         </div>
       </header>
-
-      {/* Google-style Smart Islamic Search Bar ABOVE the Navigation Menu */}
-      <div className={`border-b ${darkMode ? 'border-emerald-800/80 bg-emerald-950/95' : 'border-emerald-200/80 bg-[#f6f1e6]/95'} backdrop-blur px-4 py-2.5 shadow-sm`}>
-        <form
-          onSubmit={(e) => {
-            e.preventDefault();
-            handleCrossNavigate('ai', headerSearchQuery.trim() || undefined);
-          }}
-          className="max-w-3xl mx-auto flex items-center gap-2"
-        >
-          <div className="relative flex-1">
-            <Search className="w-4 h-4 sm:w-5 sm:h-5 text-amber-500 absolute top-1/2 -translate-y-1/2 start-4 pointer-events-none z-10" />
-            <input
-              type="text"
-              data-testid="top-smart-search-input"
-              value={headerSearchQuery}
-              onChange={(e) => setHeaderSearchQuery(e.target.value)}
-              onInput={(e) => setHeaderSearchQuery(e.currentTarget.value)}
-              onFocus={() => setHeaderSearchFocused(true)}
-              onBlur={() => setHeaderSearchFocused(false)}
-              onCompositionStart={() => setHeaderSearchComposing(true)}
-              onCompositionEnd={(e) => {
-                setHeaderSearchComposing(false);
-                setHeaderSearchQuery(e.currentTarget.value);
-              }}
-              aria-label={isArabic ? 'محرك البحث الإسلامي الذكي' : 'Smart Islamic Search Engine'}
-              className={`w-full ps-11 sm:ps-12 pe-10 py-2.5 sm:py-3 rounded-full border-2 text-sm sm:text-base transition focus:outline-none focus:ring-2 focus:ring-amber-500/40 shadow-inner ${
-                darkMode
-                  ? 'bg-emerald-900/90 border-amber-500/50 text-amber-50 focus:border-amber-400'
-                  : 'bg-white border-emerald-700/40 text-emerald-950 focus:border-amber-500'
-              }`}
-            />
-            {!headerSearchFocused && !headerSearchComposing && headerSearchQuery.length === 0 && (
-              <span
-                aria-hidden="true"
-                className={`pointer-events-none absolute top-1/2 -translate-y-1/2 start-11 sm:start-12 end-10 truncate text-sm sm:text-base font-bold animate-pulse select-none ${
-                  darkMode ? 'text-amber-300/90' : 'text-emerald-800/80'
-                }`}
-              >
-                {isArabic ? 'محرك البحث الاسلامي الذكي' : 'Smart Islamic Search Engine'}
-              </span>
-            )}
-            {headerSearchQuery.length > 0 && (
-              <button
-                type="button"
-                onClick={() => setHeaderSearchQuery('')}
-                aria-label={isArabic ? 'مسح البحث' : 'Clear search'}
-                className="absolute top-1/2 -translate-y-1/2 end-3.5 text-xs font-bold text-amber-500 hover:text-amber-400 px-1.5 py-0.5 rounded-full"
-              >
-                ×
-              </button>
-            )}
-          </div>
-          <button
-            type="submit"
-            data-testid="top-smart-search-submit"
-            className="px-4 sm:px-5 py-2.5 sm:py-3 rounded-full bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs sm:text-sm shadow-md transition whitespace-nowrap flex items-center gap-1.5 shrink-0"
-          >
-            <Search className="w-4 h-4 shrink-0" />
-            <span className="hidden sm:inline">{isArabic ? 'بحث' : 'Search'}</span>
-          </button>
-        </form>
-      </div>
 
       {/* Navigation Tabs */}
       <nav className={`sticky top-0 lg:top-[98px] z-40 border-b ${darkMode ? 'border-emerald-900 bg-emerald-950/95' : 'border-emerald-100 bg-white/95'} backdrop-blur shadow-sm overflow-x-auto lg:overflow-x-visible`}>
@@ -1958,19 +1801,6 @@ export default function App() {
             onDeleteNote={handleDeleteNote}
             onUpdateNote={handleUpdateNote}
             onNavigateSection={(sec) => setActiveTab(sec)}
-          />
-        )}
-
-        {/* ================= SMART ISLAMIC SEARCH & AI RESEARCH TAB (Replaces Google Topic Search) ================= */}
-        {activeTab === 'ai' && (
-          <SmartIslamicSearchTab
-            isArabic={isArabic}
-            darkMode={darkMode}
-            lang={lang}
-            madhhab={madhhab}
-            initialQuery={focusSearchQuery}
-            searchNonce={searchNonce}
-            onNavigateTab={handleCrossNavigate}
           />
         )}
 

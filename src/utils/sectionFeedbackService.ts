@@ -54,7 +54,6 @@ export const INCLUDED_FEEDBACK_SECTIONS = [
   'shrines',
   'mosques',
   'notes',
-  'ai',
 ] as const;
 
 export type FeedbackSectionId = (typeof INCLUDED_FEEDBACK_SECTIONS)[number];

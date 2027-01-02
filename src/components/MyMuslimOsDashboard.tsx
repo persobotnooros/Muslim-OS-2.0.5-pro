@@ -20,7 +20,6 @@ import {
   Minimize2,
   Network,
   Plus,
-  Search,
   Sparkles,
   StickyNote,
   Trash2,
@@ -83,7 +82,6 @@ export default function MyMuslimOsDashboard({
   const [showOnboardingWizard, setShowOnboardingWizard] = useState(false);
   const [wizardInterests, setWizardInterests] = useState<UserInterestProfileId[]>(['daily_worship', 'quran_student']);
   const [newLayoutName, setNewLayoutName] = useState('');
-  const [quickSearchQuery, setQuickSearchQuery] = useState('');
   const [draggedWidgetId, setDraggedWidgetId] = useState<MyOsWidgetId | null>(null);
 
   const activeLayout: MyOsSavedLayout =
@@ -196,40 +194,6 @@ export default function MyMuslimOsDashboard({
 
   const renderWidgetBody = (widgetId: MyOsWidgetId) => {
     switch (widgetId) {
-      case 'smart_search_quick':
-        return (
-          <div className="space-y-3">
-            <p className={`text-xs ${mutedText}`}>
-              {isArabic
-                ? 'ابحث فوراً في القرآن والحديث والمذاهب الخمسة وعلوم القرآن والأعلام.'
-                : 'Search Quran, Hadith, 5 Madhhabs, Quran Sciences & Scholars.'}
-            </p>
-            <div className="flex gap-2">
-              <input
-                type="text"
-                value={quickSearchQuery}
-                onChange={(e) => setQuickSearchQuery(e.target.value)}
-                onKeyDown={(e) => {
-                  if (e.key === 'Enter') {
-                    onNavigateTab('smart-search', quickSearchQuery.trim() || undefined);
-                  }
-                }}
-                placeholder={isArabic ? 'اكتب كلمة البحث وانتقل لمحرك البحث...' : 'Type search term...'}
-                className={`flex-1 px-3 py-2 rounded-xl border text-xs focus:outline-none ${
-                  darkMode ? 'bg-emerald-950/70 border-emerald-800 text-amber-50' : 'bg-[#fdfbf7] border-emerald-200'
-                }`}
-              />
-              <button
-                type="button"
-                onClick={() => onNavigateTab('smart-search', quickSearchQuery.trim() || undefined)}
-                className="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-400 text-emerald-950 font-bold text-xs whitespace-nowrap"
-              >
-                {isArabic ? 'بحث شامل' : 'Search'}
-              </button>
-            </div>
-          </div>
-        );
-
       case 'prayer_qibla':
         return (
           <div className="space-y-2.5">

@@ -3,7 +3,6 @@ export type MyOsWidgetSize = 'compact' | 'wide' | 'full';
 export type MyOsWidgetId =
   | 'prayer_qibla'
   | 'quran_khatma'
-  | 'smart_search_quick'
   | 'tasbih_counter'
   | 'adhkar_daily'
   | 'fasting_sunnah'
@@ -81,7 +80,7 @@ export const USER_INTEREST_OPTIONS: Array<{
     id: 'fiqh_researcher',
     labelAr: 'طالب العلم والبحث الفقهي',
     labelEn: 'Islamic Scholarship & Fiqh',
-    subtitleAr: 'البحث الإسلامي الذكي، شجرة العلوم، والمذاهب الخمسة',
+    subtitleAr: 'شجرة العلوم الشرعية والمذاهب الخمسة وأصول الفقه',
   },
   {
     id: 'family_life',
@@ -98,16 +97,6 @@ export const USER_INTEREST_OPTIONS: Array<{
 ];
 
 export const MY_OS_WIDGET_CATALOG: MyOsWidgetCatalogItem[] = [
-  {
-    id: 'smart_search_quick',
-    titleAr: 'البحث الإسلامي الذكي السريع',
-    titleEn: 'Quick Smart Islamic Search',
-    descriptionAr: 'بحث فوري داخل القرآن والحديث والفقه وعلوم القرآن والأعلام.',
-    descriptionEn: 'Instant semantic lookup across all primary sources.',
-    defaultSize: 'wide',
-    targetTab: 'smart-search',
-    interests: ['fiqh_researcher', 'quran_student', 'family_life'],
-  },
   {
     id: 'prayer_qibla',
     titleAr: 'مواقيت الصلاة والقبلة',
